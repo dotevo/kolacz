@@ -1,0 +1,77 @@
+[
+  {
+    "text": "bpm(140)\nsong(\n  [8, \"intro\"],\n  [8, \"build\"],\n  [16, \"drop\"],\n  [8, \"break\"],\n  [16, \"drop2\"],\n  [8, \"outro\"]\n)\nconst KEY = scale(\"a\", \"minor\", 2)\nconst PROG = \"0 5 2 6\"\n"
+  },
+  {
+    "lang:pl": "// Jedna progresja i jeden rytm basu — reszta to filtry i maski.",
+    "lang:en": "// One progression and one bass rhythm — everything else is filters and masks.",
+    "lang:de": "// Eine Progression und ein Bassrhythmus — alles andere sind Filter und Masken.",
+    "lang:es": "// Una progresión y un ritmo de bajo: todo lo demás son filtros y máscaras.",
+    "lang:fr": "// Une progression et un rythme de basse — tout le reste, ce sont des filtres et des masques.",
+    "lang:pt": "// Uma progressão e um ritmo de baixo — todo o resto são filtros e máscaras.",
+    "lang:eo": "// Unu progresio kaj unu basa ritmo — ĉio alia estas filtriloj kaj maskoj."
+  },
+  {
+    "text": "\nconst BASSLINE = \"<[~ 0 0 0]*4 [~ 5 5 5]*4 [~ 2 2 2]*4 [~ 6 6 6]*4>\"\n\n"
+  },
+  {
+    "lang:pl": "// TRANCECORE ANTHEM — 64 takty = 1:49 @ 140 BPM",
+    "lang:en": "// TRANCECORE ANTHEM — 64 bars = 1:49 @ 140 BPM",
+    "lang:de": "// TRANCECORE-HYMNE — 64 Takte = 1:49 @ 140 BPM",
+    "lang:es": "// HIMNO TRANCECORE — 64 compases = 1:49 @ 140 BPM",
+    "lang:fr": "// HYMNE TRANCECORE — 64 mesures = 1:49 @ 140 BPM",
+    "lang:pt": "// HINO TRANCECORE — 64 compassos = 1:49 @ 140 BPM",
+    "lang:eo": "// TRANCECORE-HIMNO — 64 taktoj = 1:49 @ 140 BPM"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Sześć sekcji: intro, build, drop, break, drop2, outro.",
+    "lang:en": "// Six sections: intro, build, drop, break, drop2, outro.",
+    "lang:de": "// Sechs Abschnitte: intro, build, drop, break, drop2, outro.",
+    "lang:es": "// Seis secciones: intro, build, drop, break, drop2, outro.",
+    "lang:fr": "// Six sections : intro, build, drop, break, drop2, outro.",
+    "lang:pt": "// Seis seções: intro, build, drop, break, drop2, outro.",
+    "lang:eo": "// Ses sekcioj: intro, build, drop, break, drop2, outro."
+  },
+  {
+    "text": "\n\n$KICK: s({\n  intro:  \"<[bd ~ ~ ~]!3 [bd ~ bd ~]>\",\n  build:  \"bd*4\",\n  break:  \"~\",\n  outro:  \"<bd*4 [bd ~ bd ~]>\",\n  _:      \"bd*4\"\n}).duck({ intro: 0.2, _: 0.55 }).gain(0.92)\n\n$SNARE: s({\n  build: \"<[~ ~ ~ ~]!3 [~ sd ~ [sd sd]]>\",\n  drop:  \"<[~ sd ~ sd]!3 [~ sd [sd sd] sd]>\",\n  drop2: \"<[~ sd ~ sd]!3 [~ sd [sd sd] sd]>\",\n  _:     \"~\"\n}).room(0.3).gain(0.72)\n\n"
+  },
+  {
+    "lang:pl": "// not(): osiem hi-hatów bez dwóch uderzeń — szesnastkowy puls z przerwami",
+    "lang:en": "// not(): eight hats minus two hits — a sixteenth pulse with gaps",
+    "lang:de": "// not(): acht Hi-Hats minus zwei Schläge — ein Sechzehntel-Puls mit Lücken",
+    "lang:es": "// not(): ocho hi-hats menos dos golpes: un pulso de semicorcheas con huecos",
+    "lang:fr": "// not() : huit charlestons moins deux frappes — une pulsation en doubles croches avec des trous",
+    "lang:pt": "// not(): oito hi-hats menos duas batidas — um pulso de semicolcheias com falhas",
+    "lang:eo": "// not(): ok hi-hat minus du batoj — dekses-ona pulso kun truoj"
+  },
+  {
+    "text": "\n$HAT: s(not(\"[hh*8]\", \"x ~ ~ ~ x ~ ~ ~\"))\n  .only(\"build\", \"drop\", \"drop2\")\n  .pan(pingpong(0.3, 0.7)).gain(0.26)\n$OH: s(\"[~ oh]*2\").only(\"drop\", \"drop2\").gain(0.3)\n\n$BASS: deg(BASSLINE)\n  .only(\"build\", \"drop\", \"drop2\")\n  .scale(KEY).oct(-1).i(\"bass\")\n  .lpf({ build: 520, _: 860 }).gain(0.68)\n\n$SUPERSAW: deg(PROG).chord(\"triad\")\n  .scale(KEY).oct(1).i(\"saw\")\n  .lpf({ intro: 900, build: 2400, break: 1400, _: 4600 })\n  .chorus(0.4).room({ break: 0.65, _: 0.35 })\n  .gain({ break: 0.3, _: 0.3 })\n\n$ARP: deg(arp(PROG, \"trance\"))\n  .skip(\"intro\", \"outro\")\n  .scale(KEY).oct(2).i(\"pluck\")\n  .pan(pingpong(0.2, 0.8)).delay(0.4).room(0.3).gain(0.26)\n\n"
+  },
+  {
+    "lang:pl": "// Melodia refrenu: @2 daje długie nuty na końcu frazy",
+    "lang:en": "// The hook: @2 gives long notes at the end of each phrase",
+    "lang:de": "// Der Hook: @2 sorgt für lange Noten am Ende jeder Phrase",
+    "lang:es": "// El estribillo: @2 da notas largas al final de cada frase",
+    "lang:fr": "// Le refrain : @2 donne des notes longues à la fin de chaque phrase",
+    "lang:pt": "// O refrão: @2 dá notas longas no fim de cada frase",
+    "lang:eo": "// La ĉefmelodio: @2 donas longajn notojn ĉe la fino de ĉiu frazo"
+  },
+  {
+    "text": "\n$LEAD: deg(\"<[7 ~ 9 ~ 11 ~ 9 ~] [12 ~ 11 ~ 9 ~ 7@2] [9 ~ 7 ~ 6 ~ 4 ~] [8@2 ~ 10 ~ 11 ~]>\")\n  .only(\"drop\", \"drop2\")\n  .scale(KEY).oct(1).i(\"saw\").lpf(5400).vib(0.3)\n  .delay(0.4).room(0.4).pan(0.55).gain(0.36)\n\n"
+  },
+  {
+    "lang:pl": "// Gitara metalcore w drugim dropie: riff z basu + power chordy",
+    "lang:en": "// Metalcore guitar in the second drop: the bass riff plus power chords",
+    "lang:de": "// Metalcore-Gitarre im zweiten Drop: der Bass-Riff plus Powerchords",
+    "lang:es": "// Guitarra metalcore en el segundo drop: el riff del bajo más power chords",
+    "lang:fr": "// Guitare metalcore dans le second drop : le riff de basse plus des power chords",
+    "lang:pt": "// Guitarra metalcore no segundo drop: o riff do baixo mais power chords",
+    "lang:eo": "// Metalcore-gitaro en la dua drop: la basa rifo plus potenc-akordoj"
+  },
+  {
+    "text": "\n$GTR: deg(gallop(PROG, \"drive16\"))\n  .only(\"drop2\")\n  .scale(KEY).oct(-1).i(\"guitar\").chord(\"power\")\n  .amp(\"5150\").cab(\"v30\").pickup(\"bridge\")\n  .pm(0.7).drive(0.8).gate(0.85).pan(0.25).gain(0.52)\n\n$PADBREAK: deg(PROG).chord(\"add9\")\n  .only(\"break\")\n  .scale(KEY).oct(1).i(\"strings\").lpf(2400).room(0.7).gain(0.3)\n$PIANO: deg(arp(PROG, \"piano\"))\n  .only(\"break\")\n  .scale(KEY).oct(1).i(\"piano\").delay(0.4).room(0.5).pan(0.4).gain(0.4)\n\n$RISER: s(\"rs\").when(\"8, 16, 40, 56\").gain(0.6)\n$IMPACT: s(\"im\").when(\"17, 49\").gain(0.7)\n$CRASH: s(\"cr\").when(\"9, 17, 41, 49\").gain(0.6)\n"
+  }
+]

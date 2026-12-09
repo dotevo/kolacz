@@ -1,0 +1,101 @@
+[
+  {
+    "text": "bpm(112)\nsongBars(8)\nconst KEY = scale(\"g\", \"major\", 2)\n\n// =========================================================================\n"
+  },
+  {
+    "lang:pl": "// 12. BICIA GITAROWE (strum) I EFEKTY PODLOGOWE (kostki gitarowe)",
+    "lang:en": "// 12. GUITAR STRUMMING (strum) & STOMPBOX PEDALBOARD EFFECTS",
+    "lang:eo": "// 12. GITARA BATADO (strum) KAJ PEDALAJ EFEKTOJ",
+    "lang:de": "// 12. GITARREN-STRUMMING (strum) & BODENEFFEKT-PEDALE",
+    "lang:es": "// 12. RASGUEOS DE GUITARRA (strum) Y PEDALES DE EFECTOS",
+    "lang:fr": "// 12. RYTHMIQUES GUITARE (strum) ET PÉDALES D'EFFETS",
+    "lang:pt": "// 12. BATIDAS DE VIOLÃO/GUITARRA (strum) E PEDAIS DE EFEITO"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Funkcja strum(akordy, styl) generuje realistyczne bicia D (w dol) i U (w gore)!",
+    "lang:en": "// strum(chords, style) generates realistic D (down) and U (up) strum patterns!",
+    "lang:eo": "// strum(akordoj, stilo) generas realismajn batojn D (malsupren) kaj U (supren)!",
+    "lang:de": "// strum(Akkorde, Stil) erzeugt realistische D- (Ab-) und U- (Auf-) Anschläge!",
+    "lang:es": "// ¡strum(acordes, estilo) genera rasgueos realistas D (abajo) y U (arriba)!",
+    "lang:fr": "// strum(accords, style) génère des battements réalistes D (bas) et U (haut) !",
+    "lang:pt": "// strum(acordes, estilo) gera batidas realistas D (baixo) e U (cima)!"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   .spread(0.45)   = rozrzut czasu pomiedzy kolejnymi strunami akordu (0..1)",
+    "lang:en": "//   .spread(0.45)   = timing spread across consecutive strings in a chord (0..1)",
+    "lang:eo": "//   .spread(0.45)   = tempa disŝuto inter sinsekvaj kordoj de la akordo (0..1)",
+    "lang:de": "//   .spread(0.45)   = Zeitversatz zwischen den einzelnen Akkordsaiten (0..1)",
+    "lang:es": "//   .spread(0.45)   = retardo entre las cuerdas consecutivas del acorde (0..1)",
+    "lang:fr": "//   .spread(0.45)   = décalage temporel entre les cordes de l'accord (0..1)",
+    "lang:pt": "//   .spread(0.45)   = atraso entre as cordas consecutivas do acorde (0..1)"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   .pickup(...)    = przetwornik: \"neck\" (cieply), \"middle\", \"bridge\" (ostry)",
+    "lang:en": "//   .pickup(...)    = pickup selector: \"neck\" (warm), \"middle\", \"bridge\" (bright)",
+    "lang:eo": "//   .pickup(...)    = mikrofono: \"neck\" (varma), \"middle\", \"bridge\" (akra)",
+    "lang:de": "//   .pickup(...)    = Tonabnehmer: \"neck\" (warm), \"middle\", \"bridge\" (bissig)",
+    "lang:es": "//   .pickup(...)    = pastilla: \"neck\" (cálida), \"middle\", \"bridge\" (brillante)",
+    "lang:fr": "//   .pickup(...)    = micro : \"neck\" (chaud), \"middle\", \"bridge\" (mordant)",
+    "lang:pt": "//   .pickup(...)    = captador: \"neck\" (quente), \"middle\", \"bridge\" (brilhante)"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   .chorus/.phaser/.flanger/.wah/.tremolo/.comp = efekty na torze gitarowym",
+    "lang:en": "//   .chorus/.phaser/.flanger/.wah/.tremolo/.comp = pedalboard effects in the chain",
+    "lang:eo": "//   .chorus/.phaser/.flanger/.wah/.tremolo/.comp = pedalaj efektoj sur la gitar-ĉeno",
+    "lang:de": "//   .chorus/.phaser/.flanger/.wah/.tremolo/.comp = Pedaleffekte auf der Gitarrenspur",
+    "lang:es": "//   .chorus/.phaser/.flanger/.wah/.tremolo/.comp = pedales en la cadena de guitarra",
+    "lang:fr": "//   .chorus/.phaser/.flanger/.wah/.tremolo/.comp = pédales sur la chaîne guitare",
+    "lang:pt": "//   .chorus/.phaser/.flanger/.wah/.tremolo/.comp = pedais de efeito na cadeia da guitarra"
+  },
+  {
+    "text": "\n// =========================================================================\n\n$DRUMS: s(\"<[bd ~ sh ~ rim ~ sh ~] [bd ~ [sh hh] ~ [cp,rim] ~ sh oh]>\")\n  .room(0.22).gain(0.68)\n\n"
+  },
+  {
+    "lang:pl": "// Gitara akustyczna z automatycznym biciem \"island\" — kliknij \"island\", aby zmienic styl!",
+    "lang:en": "// Acoustic guitar with \"island\" strum generator — click \"island\" to switch patterns!",
+    "lang:eo": "// Akustika gitaro kun aŭtomata \"island\"-batado — alklaku \"island\" por ŝanĝi stilon!",
+    "lang:de": "// Akustikgitarre mit \"island\"-Strumming — klicke auf \"island\" zum Wechseln!",
+    "lang:es": "// Guitarra acústica con rasgueo \"island\" — ¡haz clic en \"island\" para cambiar estilo!",
+    "lang:fr": "// Guitare acoustique avec rythme \"island\" — cliquez sur \"island\" pour changer !",
+    "lang:pt": "// Violão acústico com batida \"island\" — clique em \"island\" para trocar de estilo!"
+  },
+  {
+    "text": "\n$ACOUSTIC_STRUM: deg(strum(\"<0 4 5 3>\", \"island\"))\n  .scale(KEY).oct(1).chord(\"guitar\")\n  .i(\"guitar\").amp(\"acoustic\").cab(\"acoustic\")\n  .spread(slider(0.45, 0.05, 1))\n  .comp(0.45).pan(0.32).room(0.36).gain(0.48)\n\n"
+  },
+  {
+    "lang:pl": "// Elektryczny clean/crunch po prawej z kostkami .chorus(), .phaser() i .pickup(\"neck\"):",
+    "lang:en": "// Electric clean/crunch panned right with .chorus(), .phaser() & .pickup(\"neck\"):",
+    "lang:eo": "// Elektra clean/crunch dekstre kun pedaloj .chorus(), .phaser() kaj .pickup(\"neck\"):",
+    "lang:de": "// E-Gitarre (Clean/Crunch) rechts mit .chorus(), .phaser() & .pickup(\"neck\"):",
+    "lang:es": "// Eléctrica clean/crunch a la derecha con .chorus(), .phaser() y .pickup(\"neck\"):",
+    "lang:fr": "// Électrique clean/crunch à droite avec .chorus(), .phaser() et .pickup(\"neck\") :",
+    "lang:pt": "// Guitarra clean/crunch à direita com .chorus(), .phaser() e .pickup(\"neck\"):"
+  },
+  {
+    "text": "\n$ELEC_PEDALS: deg(\"<[~ 7 ~ 9] [~ 11 ~ 9] [~ 12 ~ 11] [~ 9 ~ 7]>\")\n  .scale(KEY).oct(1).i(\"guitar\")\n  .amp(choose(0, \"clean\", \"crunch\", \"jcm800\"))\n  .cab(\"combo\").pickup(choose(0, \"neck\", \"middle\", \"bridge\"))\n  .chorus(slider(0.48, 0, 1))\n  .phaser(slider(0.35, 0, 1))\n  .tremolo(slider(0, 0, 6))\n  .pan(0.72).delay(0.36).room(0.4).gain(0.44)\n\n"
+  },
+  {
+    "lang:pl": "// Miekki bas podpierajacy progresje G - D - Em - C:",
+    "lang:en": "// Smooth bass supporting the G - D - Em - C progression:",
+    "lang:eo": "// Milda baso subtenanta la progresion G - D - Em - C:",
+    "lang:de": "// Weicher Bass unter der Akkordfolge G - D - Em - C:",
+    "lang:es": "// Bajo suave sosteniendo la progresión G - D - Em - C:",
+    "lang:fr": "// Basse douce soutenant la progression G - D - Em - C :",
+    "lang:pt": "// Baixo macio sustentando a progressão G - D - Em - C:"
+  },
+  {
+    "text": "\n$BASS: deg(\"<[0 ~ 0 ~] [4 ~ 4 ~] [5 ~ 5 ~] [3 ~ 3 ~]>\")\n  .scale(KEY).oct(-1).i(\"bass\").lpf(680).gain(0.66)\n"
+  }
+]

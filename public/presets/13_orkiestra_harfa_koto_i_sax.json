@@ -1,0 +1,125 @@
+[
+  {
+    "text": "bpm(98)\nsongBars(8)\nconst KEY = scale(\"d\", \"dorian\", 2)\n\n// =========================================================================\n"
+  },
+  {
+    "lang:pl": "// 15. ARANZACJA AKUSTYCZNA & JAZZ: HARFA, KOTO, SAKSOFON I SMYCZKI",
+    "lang:en": "// 15. ACOUSTIC & JAZZ ARRANGEMENT: HARP, KOTO, SAX & STRINGS",
+    "lang:eo": "// 15. AKUSTIKA & ĴAZA ARANĜO: HARPO, KOTO, SAKSOFONO KAJ KORDINSTRUMENTOJ",
+    "lang:de": "// 15. AKUSTIK & JAZZ-ARRANGEMENT: HARFE, KOTO, SAXOPHON & STREICHER",
+    "lang:es": "// 15. ARREGLO ACÚSTICO Y JAZZ: ARPA, KOTO, SAXO Y CUERDAS",
+    "lang:fr": "// 15. ARRANGEMENT ACOUSTIQUE & JAZZ : HARPE, KOTO, SAXO & CORDES",
+    "lang:pt": "// 15. ARRANJO ACÚSTICO & JAZZ: HARPA, KOTO, SAX E CORDAS"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Nowe instrumenty akustyczne i orkiestrowe najlepiej brzmia z przestrzenia:",
+    "lang:en": "// Acoustic and orchestral instruments shine with stereo space and reverb:",
+    "lang:eo": "// Akustikaj kaj orkestraj instrumentoj plej bone sonas kun spaco:",
+    "lang:de": "// Akustische und orchestrale Instrumente klingen mit Raum am besten:",
+    "lang:es": "// Los instrumentos acústicos y orquestales brillan con espacio y ambiente:",
+    "lang:fr": "// Les instruments acoustiques et orchestraux respirent avec de l'espace :",
+    "lang:pt": "// Instrumentos acústicos e orquestrais brilham com ambiência estéreo:"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   .i(\"harp\") / .i(\"koto\") = szarpane brzmienia o wyrazistym ataku",
+    "lang:en": "//   .i(\"harp\") / .i(\"koto\") = plucked timbres with crisp string attack",
+    "lang:eo": "//   .i(\"harp\") / .i(\"koto\") = plukitaj sonoj kun klara atako",
+    "lang:de": "//   .i(\"harp\") / .i(\"koto\") = gezupfte Klänge mit klarem Anschlag",
+    "lang:es": "//   .i(\"harp\") / .i(\"koto\") = cuerdas pulsadas con ataque definido",
+    "lang:fr": "//   .i(\"harp\") / .i(\"koto\") = cordes pincées à l'attaque nette",
+    "lang:pt": "//   .i(\"harp\") / .i(\"koto\") = cordas dedilhadas com ataque definido"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   .i(\"sax\") + .vib(0.4)   = solowy saksofon ze wibratem i slidami (12/14)",
+    "lang:en": "//   .i(\"sax\") + .vib(0.4)   = expressive solo sax with vibrato & slides (12/14)",
+    "lang:eo": "//   .i(\"sax\") + .vib(0.4)   = soloo de saksofono kun vibrado kaj glitoj (12/14)",
+    "lang:de": "//   .i(\"sax\") + .vib(0.4)   = Solo-Saxophon mit Vibrato und Slides (12/14)",
+    "lang:es": "//   .i(\"sax\") + .vib(0.4)   = saxo solista con vibrato y slides (12/14)",
+    "lang:fr": "//   .i(\"sax\") + .vib(0.4)   = saxophone solo avec vibrato et slides (12/14)",
+    "lang:pt": "//   .i(\"sax\") + .vib(0.4)   = saxofone solo com vibrato e slides (12/14)"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   .pan(\"left\" / \"right\")  = szerokie rozstawienie instrumentow na scenie",
+    "lang:en": "//   .pan(\"left\" / \"right\")  = wide stereo staging across the mix",
+    "lang:eo": "//   .pan(\"left\" / \"right\")  = larĝa sterea dismeto sur la scenejo",
+    "lang:de": "//   .pan(\"left\" / \"right\")  = breite Verteilung auf der Stereobühne",
+    "lang:es": "//   .pan(\"left\" / \"right\")  = colocación panorámica amplia en escena",
+    "lang:fr": "//   .pan(\"left\" / \"right\")  = placement panoramique large sur la scène",
+    "lang:pt": "//   .pan(\"left\" / \"right\")  = distribuição ampla dos instrumentos no palco"
+  },
+  {
+    "text": "\n// =========================================================================\n\n"
+  },
+  {
+    "lang:pl": "// Delikatna perkusja szczotkowa z shakera (sh), rimshota (rim) i talerza ride (rd):",
+    "lang:en": "// Subtle brush-style groove with shaker (sh), rimshot (rim) and ride cymbal (rd):",
+    "lang:eo": "// Milda brosa perkutado per skuilo (sh), rimshot (rim) kaj ride-cimbalo (rd):",
+    "lang:de": "// Dezente Besen-Percussion mit Shaker (sh), Rimshot (rim) und Ride-Becken (rd):",
+    "lang:es": "// Percusión suave con shaker (sh), rimshot (rim) y plato ride (rd):",
+    "lang:fr": "// Percussion feutrée aux balais avec shaker (sh), rimshot (rim) et ride (rd) :",
+    "lang:pt": "// Percussão suave com shaker (sh), rimshot (rim) e prato ride (rd):"
+  },
+  {
+    "text": "\n$PERC: s(\"<[bd ~ sh rim ~ sh rd ~] [bd ~ sh rim ~ [sh sh] rd oh]>\")\n  .room(0.3).gain(0.46)\n\n"
+  },
+  {
+    "lang:pl": "// Harfa po lewej: plynne arpeggio \"updown\":",
+    "lang:en": "// Harp on the left: flowing \"updown\" arpeggio:",
+    "lang:eo": "// Harpo maldekstre: fluanta arpeĝo \"updown\":",
+    "lang:de": "// Harfe links: fließendes \"updown\"-Arpeggio:",
+    "lang:es": "// Arpa a la izquierda: arpegio fluido \"updown\":",
+    "lang:fr": "// Harpe à gauche : arpège fluide \"updown\" :",
+    "lang:pt": "// Harpa à esquerda: arpejo fluido \"updown\":"
+  },
+  {
+    "text": "\n$HARP: deg(arp(\"<0 3 4 2>\", \"updown\"))\n  .scale(KEY).oct(2).i(\"harp\")\n  .pan(0.24).room(0.54).gain(0.44)\n\n"
+  },
+  {
+    "lang:pl": "// Japonskie koto po prawej: pentatoniczne wstawki w wysokim rejestrze:",
+    "lang:en": "// Japanese koto on the right: high-register pentatonic ornaments:",
+    "lang:eo": "// Japana koto dekstre: pentatonaj ornamoj en alta registro:",
+    "lang:de": "// Japanisches Koto rechts: pentatonische Verzierungen in hoher Lage:",
+    "lang:es": "// Koto japonés a la derecha: adornos pentatónicos en registro agudo:",
+    "lang:fr": "// Koto japonais à droite : ornements pentatoniques dans le registre aigu :",
+    "lang:pt": "// Koto japonês à direita: ornamentos pentatônicos no registro agudo:"
+  },
+  {
+    "text": "\n$KOTO: deg(\"<[~ 7 ~ 9 10 ~ 9 ~] [~ 10 ~ 12 14 ~ 12 ~]>\")\n  .scale(KEY).oct(2).i(\"koto\")\n  .pan(0.78).delay(0.32).room(0.38).gain(0.42)\n\n"
+  },
+  {
+    "lang:pl": "// Saksofon w centrum-prawo: zwroc uwage na slide 12/14 i wibrato 10v!",
+    "lang:en": "// Saxophone center-right: listen for the 12/14 slide and 10v vibrato!",
+    "lang:eo": "// Saksofono meze-dekstre: atentu la gliton 12/14 kaj vibradon 10v!",
+    "lang:de": "// Saxophon halbrechts: achte auf das 12/14-Slide und 10v-Vibrato!",
+    "lang:es": "// Saxofón centro-derecha: ¡fíjate en el slide 12/14 y el vibrato 10v!",
+    "lang:fr": "// Saxophone centre-droit : remarquez le slide 12/14 et le vibrato 10v !",
+    "lang:pt": "// Saxofone centro-direita: repare no slide 12/14 e no vibrato 10v!"
+  },
+  {
+    "text": "\n$SAX: deg(\"<[7 ~ 9 10v ~ 9 7 ~] [10 ~ 12/14 ~ 12 10 9 ~] [7 ~ 5 4v ~ 5 7 ~] [9 ~ 7 5 ~ 4 ~ ~]>\")\n  .scale(KEY).oct(1).i(\"sax\")\n  .vib(slider(0.42, 0, 1))\n  .pan(0.56).delay(0.26).room(0.44).gain(0.52)\n\n"
+  },
+  {
+    "lang:pl": "// Wiolonczela + cieple smyczki w tle:",
+    "lang:en": "// Cello + warm ensemble strings in the background:",
+    "lang:eo": "// Violonĉelo + varmaj kordinstrumentoj en la fono:",
+    "lang:de": "// Cello + warme Streicher im Hintergrund:",
+    "lang:es": "// Chelo + cuerdas cálidas de fondo:",
+    "lang:fr": "// Violoncelle + cordes chaleureuses en fond :",
+    "lang:pt": "// Violoncelo + cordas quentes ao fundo:"
+  },
+  {
+    "text": "\n$CELLO: deg(\"<0 3 4 2>\").scale(KEY).i(\"cello\").pan(0.38).room(0.48).gain(0.38)\n$STRINGS: deg(\"<0 3 4 2>\").scale(KEY).oct(1).i(\"strings\").chord(\"triad\").room(0.6).gain(0.24)\n"
+  }
+]

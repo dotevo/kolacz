@@ -1,0 +1,113 @@
+[
+  {
+    "text": "bpm(138)\nconst KEY = scale(\"g\", \"phrygian\", 2)\n\n// =========================================================================\n"
+  },
+  {
+    "lang:pl": "// 08. SYNTEZA ELEKTRONICZNA: WOBBLE, ACID 303, TRANCE GATE I SIDECHAIN",
+    "lang:en": "// 08. ELECTRONIC SYNTHESIS: WOBBLE, ACID 303, TRANCE GATE & SIDECHAIN",
+    "lang:eo": "// 08. ELEKTRONIKA SINTEZO: WOBBLE, ACID 303, TRANCE GATE KAJ SIDECHAIN",
+    "lang:de": "// 08. ELEKTRONISCHE SYNTHESE: WOBBLE, ACID 303, TRANCE GATE & SIDECHAIN",
+    "lang:es": "// 08. SÍNTESIS ELECTRÓNICA: WOBBLE, ACID 303, TRANCE GATE Y SIDECHAIN",
+    "lang:fr": "// 08. SYNTHÈSE ÉLECTRONIQUE : WOBBLE, ACID 303, TRANCE GATE & SIDECHAIN",
+    "lang:pt": "// 08. SÍNTESE ELETRÔNICA: WOBBLE, ACID 303, TRANCE GATE E SIDECHAIN"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Krec suwakami slider(...) na zywo i posluchaj, jak reaguja filtry!",
+    "lang:en": "// Move the slider(...) controls live and hear the filters respond!",
+    "lang:eo": "// Movu la ŝovilojn slider(...) vive kaj aŭdu kiel reagas la filtriloj!",
+    "lang:de": "// Bewege die slider(...)-Regler live und höre, wie die Filter reagieren!",
+    "lang:es": "// ¡Mueve los controles slider(...) en vivo y escucha responder los filtros!",
+    "lang:fr": "// Bougez les curseurs slider(...) en direct et écoutez la réaction des filtres !",
+    "lang:pt": "// Mova os controles slider(...) ao vivo e ouça os filtros responderem!"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   .wob(hz)    = szybkosc modulacji LFO na basie \"wob\"",
+    "lang:en": "//   .wob(hz)    = LFO wobble rate on the \"wob\" bass",
+    "lang:eo": "//   .wob(hz)    = rapido de LFO-ondado sur la baso \"wob\"",
+    "lang:de": "//   .wob(hz)    = LFO-Modulationsrate auf dem \"wob\"-Bass",
+    "lang:es": "//   .wob(hz)    = velocidad del LFO en el bajo \"wob\"",
+    "lang:fr": "//   .wob(hz)    = vitesse du LFO sur la basse \"wob\"",
+    "lang:pt": "//   .wob(hz)    = velocidade do LFO no baixo \"wob\""
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   .lpq(0..20) = rezonans (piskliwy szczyt w punkcie odciecia .lpf)",
+    "lang:en": "//   .lpq(0..20) = filter resonance peak at the .lpf cutoff frequency",
+    "lang:eo": "//   .lpq(0..20) = resonanco (pinto ĉe la tranĉpunkto .lpf)",
+    "lang:de": "//   .lpq(0..20) = Filter-Resonanzspitze an der .lpf-Grenzfrequenz",
+    "lang:es": "//   .lpq(0..20) = resonancia (pico agudo en el corte .lpf)",
+    "lang:fr": "//   .lpq(0..20) = résonance (pic à la fréquence de coupure .lpf)",
+    "lang:pt": "//   .lpq(0..20) = ressonância (pico no ponto de corte .lpf)"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   .gate(...)  = dlugosc nuty: 0.2 = krotki \"trance gate\", 1.2 = plynne legato",
+    "lang:en": "//   .gate(...)  = note length: 0.2 = snappy \"trance gate\", 1.2 = smooth legato",
+    "lang:eo": "//   .gate(...)  = notlongo: 0.2 = mallonga \"trance gate\", 1.2 = glata legato",
+    "lang:de": "//   .gate(...)  = Notenlänge: 0.2 = kurzes \"Trance Gate\", 1.2 = weiches Legato",
+    "lang:es": "//   .gate(...)  = duración: 0.2 = \"trance gate\" corto, 1.2 = legato suave",
+    "lang:fr": "//   .gate(...)  = durée de note : 0.2 = \"trance gate\" sec, 1.2 = legato fluide",
+    "lang:pt": "//   .gate(...)  = duração da nota: 0.2 = \"trance gate\" curto, 1.2 = legato fluido"
+  },
+  {
+    "text": "\n// =========================================================================\n\n$KICK: s(\"bd*4\").duck(slider(0.65, 0, 0.9)).gain(0.9)\n$CLAP: s(\"~ cp ~ cp\").room(0.28).gain(0.54)\n$HAT: s(\"[~ hh]*4\").pan(pingpong(0.3, 0.7)).gain(0.26)\n\n"
+  },
+  {
+    "lang:pl": "// Acid 303: charakter daje niskie .lpf() polaczone z wysokim rezonansem .lpq():",
+    "lang:en": "// Acid 303: squelchy character comes from low .lpf() paired with high .lpq():",
+    "lang:eo": "// Acid 303: karakteron donas malalta .lpf() kun alta resonanco .lpq():",
+    "lang:de": "// Acid 303: Typischer Squelch entsteht durch niedriges .lpf() plus hohes .lpq():",
+    "lang:es": "// Acid 303: su carácter nace de un .lpf() bajo con alta resonancia .lpq():",
+    "lang:fr": "// Acid 303 : le caractère acid vient d'un .lpf() bas et d'un fort .lpq() :",
+    "lang:pt": "// Acid 303: o caráter vem de um .lpf() baixo combinado com alta ressonância .lpq():"
+  },
+  {
+    "text": "\n$ACID: deg(seq(\"acid_303\"))\n  .scale(KEY).oct(-1).i(\"acid\")\n  .lpf(slider(1100, 220, 4800))\n  .lpq(slider(7.5, 1, 16))\n  .drive(0.35).delay(0.28).gain(0.56)\n\n"
+  },
+  {
+    "lang:pl": "// Wobble bass: predkosc falowania ustawiasz przez .wob(czestotliwosc):",
+    "lang:en": "// Wobble bass: control the LFO rate with .wob(hz):",
+    "lang:eo": "// Wobble bass: agordu la ondado-rapidon per .wob(frekvenco):",
+    "lang:de": "// Wobble-Bass: Stelle die Modulationsrate über .wob(Hz) ein:",
+    "lang:es": "// Wobble bass: ajusta la velocidad de oscilación con .wob(frecuencia):",
+    "lang:fr": "// Wobble bass : réglez la vitesse d'oscillation avec .wob(fréquence) :",
+    "lang:pt": "// Wobble bass: controle a velocidade de oscilação com .wob(frequência):"
+  },
+  {
+    "text": "\n$WOB: deg(\"<[0 ~ ~ ~] [3 ~ ~ ~]>\")\n  .scale(KEY).oct(-1).i(\"wob\")\n  .wob(slider(4, 0.5, 12))\n  .lpf(900).gain(0.58)\n\n"
+  },
+  {
+    "lang:pl": "// Supersaw z krotkim .gate(0.24) daje klasyczny efekt pocietego \"trance gate\":",
+    "lang:en": "// Supersaw with a tight .gate(0.24) yields the classic chopped \"trance gate\":",
+    "lang:eo": "// Supersaw kun mallonga .gate(0.24) donas klasikan tranĉitan \"trance gate\":",
+    "lang:de": "// Supersaw mit kurzem .gate(0.24) liefert das klassische \"Trance Gate\":",
+    "lang:es": "// Supersaw con .gate(0.24) corto crea el clásico efecto cortado \"trance gate\":",
+    "lang:fr": "// Supersaw avec un .gate(0.24) court donne le classique effet \"trance gate\" :",
+    "lang:pt": "// Supersaw com .gate(0.24) curto gera o clássico efeito picotado \"trance gate\":"
+  },
+  {
+    "text": "\n$GATE: deg(\"<0,2,4*8 3,5,7*8>\")\n  .scale(KEY).oct(1).i(\"saw\")\n  .gate(slider(0.24, 0.08, 1.2))\n  .lpf(3600).pan(0.35).delay(0.38).room(0.4).gain(0.36)\n\n"
+  },
+  {
+    "lang:pl": "// Tlo pad z filtrem pasmowym .bpf() i dlugim .gate(1.2):",
+    "lang:en": "// Background pad with band-pass filter .bpf() and long .gate(1.2):",
+    "lang:eo": "// Fona pad kun bendpasa filtrilo .bpf() kaj longa .gate(1.2):",
+    "lang:de": "// Pad im Hintergrund mit Bandpassfilter .bpf() und langem .gate(1.2):",
+    "lang:es": "// Colchón pad con filtro paso banda .bpf() y .gate(1.2) largo:",
+    "lang:fr": "// Nappe pad avec filtre passe-bande .bpf() et long .gate(1.2) :",
+    "lang:pt": "// Pad de fundo com filtro passa-banda .bpf() e .gate(1.2) longo:"
+  },
+  {
+    "text": "\n$PAD: deg(\"<0,2,4 3,5,7>\")\n  .scale(KEY).oct(1).i(\"pad\")\n  .bpf(1400).gate(1.2).room(0.62).gain(0.26)\n"
+  }
+]

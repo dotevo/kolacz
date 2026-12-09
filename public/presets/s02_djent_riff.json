@@ -1,0 +1,53 @@
+[
+  {
+    "text": "bpm(140)\nsong(\n  [4, \"riff\"],\n  [4, \"groove\"],\n  [4, \"breakdown\"],\n  [4, \"outro\"]\n)\nconst KEY = scale(\"e\", \"minor\", 1)\nconst ROOTS = \"0 0 3 -2\"\n"
+  },
+  {
+    "lang:pl": "// Jeden riff trzymamy w stałej — gitara, bas i bębny biorą z niego rytm",
+    "lang:en": "// One riff lives in a constant — guitar, bass and drums take their rhythm from it",
+    "lang:de": "// Ein Riff lebt in einer Konstante — Gitarre, Bass und Schlagzeug nehmen sich ihren Rhythmus daraus",
+    "lang:es": "// Un riff vive en una constante: guitarra, bajo y batería toman su ritmo de ahí",
+    "lang:fr": "// Un riff vit dans une constante : guitare, basse et batterie en tirent leur rythme",
+    "lang:pt": "// Um riff vive numa constante — guitarra, baixo e bateria tiram o ritmo dele",
+    "lang:eo": "// Unu rifo loĝas en konstanto — gitaro, baso kaj tamburoj prenas el ĝi sian ritmon"
+  },
+  {
+    "text": "\nconst RIFF = gallop(ROOTS, \"djent\")\n\n$KIK: s({ riff: \"<[bk ~ bk bk ~ bk ~ bk]!3 [bk*8]>\", breakdown: \"[bk ~ ~ ~ bk ~ ~ ~]\", _: \"<[bk ~ ~ bk ~ ~ bk ~]!3 [bk*4 bk*8]>\" })\n  .duck(0.3).gain(0.86)\n\n$SNARE: s({ breakdown: \"[~ ~ ~ ~ sd ~ ~ ~]\", outro: \"~\", _: \"[~ sd ~ sd]\" })\n  .room(0.3).gain(0.72)\n\n$HAT: s(\"[hh hh hh oh]*2\").only(\"groove\").pan(0.35).gain(0.22)\n$CRASH: s(\"cr\").when(\"1, 5, 9\").gain(0.62)\n\n"
+  },
+  {
+    "lang:pl": "// Power chordy 5150 + kolumna v30, ciężki palm mute",
+    "lang:en": "// 5150 power chords through a v30 cab with heavy palm muting",
+    "lang:de": "// 5150-Powerchords durch eine V30-Box mit starkem Palm-Muting",
+    "lang:es": "// Power chords 5150 con una pantalla v30 y mucho palm mute",
+    "lang:fr": "// Power chords 5150 dans une baffle v30 avec un fort palm mute",
+    "lang:pt": "// Power chords 5150 numa caixa v30 com muito palm mute",
+    "lang:eo": "// Potenc-akordoj 5150 tra v30-skatolo kun forta palm-mute"
+  },
+  {
+    "text": "\n$GTR: deg(RIFF)\n  .scale(KEY).i(\"guitar\").chord(\"power\")\n  .amp(\"5150\").cab(\"v30\").pickup(\"bridge\")\n  .pm({ breakdown: 0.5, _: 0.78 }).drive(0.82).gate(0.85)\n  .pan({ riff: 0.2, _: 0.28 }).gain({ outro: 0.4, _: 0.66 })\n\n"
+  },
+  {
+    "lang:pl": "// not(A, maska) wycina uderzenia z maski — bas pomija uderzenia na 3. dobę",
+    "lang:en": "// not(A, mask) removes the beats in the mask — the bass skips the hits on beat 3",
+    "lang:de": "// not(A, Maske) entfernt die Schläge der Maske — der Bass lässt die Schläge auf Zählzeit 3 aus",
+    "lang:es": "// not(A, máscara) quita los golpes de la máscara: el bajo omite los golpes del tercer tiempo",
+    "lang:fr": "// not(A, masque) retire les frappes du masque : la basse saute les frappes du 3e temps",
+    "lang:pt": "// not(A, máscara) remove as batidas da máscara: o baixo omite as batidas do 3º tempo",
+    "lang:eo": "// not(A, masko) forigas la batojn de la masko — la baso preterlasas la batojn sur la 3-a tempo"
+  },
+  {
+    "text": "\n$BASS: deg(not(RIFF, \"~ ~ x ~\"))\n  .scale(KEY).oct(-1).i(\"bass\").lpf(700).gain(0.62)\n\n"
+  },
+  {
+    "lang:pl": "// Solo na harmonicznej skali w grupie groove",
+    "lang:en": "// A lead line on the harmonic scale in the groove section",
+    "lang:de": "// Eine Leadlinie auf der harmonischen Skala im Groove-Abschnitt",
+    "lang:es": "// Una línea solista en la escala armónica en la sección groove",
+    "lang:fr": "// Une ligne soliste sur la gamme harmonique dans la section groove",
+    "lang:pt": "// Uma linha solo na escala harmônica na seção groove",
+    "lang:eo": "// Ĉefmelodio sur la harmonia gamo en la groove-sekcio"
+  },
+  {
+    "text": "\n$LEAD: deg(\"<[7 ~ 8 10 12 ~ 10 8] [7 ~ 6 7 ~ ~ 3 ~]>\")\n  .only(\"groove\")\n  .scale(scale(\"e\", \"harmonic\", 2)).i(\"guitar\").amp(\"jcm800\").cab(\"green\").pickup(\"neck\")\n  .drive(0.75).vib(0.3).delay(0.3).room(0.3).pan(0.7).gain(0.5)\n"
+  }
+]

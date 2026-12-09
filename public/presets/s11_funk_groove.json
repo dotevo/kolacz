@@ -1,0 +1,41 @@
+[
+  {
+    "text": "bpm(108)\nsongBars(12)\nconst KEY = scale(\"d\", \"dorian\", 2)\nconst PROG = \"0 3 0 4\"\nconst FUNK = strum(PROG, \"funk\")\n\n"
+  },
+  {
+    "lang:pl": "// FUNK: GROOVE — 12 taktów = 26,7 s @ 108 BPM",
+    "lang:en": "// FUNK: GROOVE — 12 bars = 26.7 s @ 108 BPM",
+    "lang:de": "// FUNK: GROOVE — 12 Takte = 26,7 s @ 108 BPM",
+    "lang:es": "// FUNK: GROOVE — 12 compases = 26,7 s @ 108 BPM",
+    "lang:fr": "// FUNK : GROOVE — 12 mesures = 26,7 s @ 108 BPM",
+    "lang:pt": "// FUNK: GROOVE — 12 compassos = 26,7 s @ 108 BPM",
+    "lang:eo": "// FUNKO: GROOVE — 12 taktoj = 26,7 s @ 108 BPM"
+  },
+  {
+    "text": "\n\n$KICK: s(\"<[bd ~ ~ bd ~ ~ bd ~] [bd ~ bd ~ ~ ~ bd ~]>\").duck(0.2).gain(0.85)\n$SNARE: s(\"[~ ~ ~ ~ sd ~ ~ ~]\").room(0.2).gain(0.72)\n$HAT: s(\"[hh hh hh hh]*2\").pan(0.4).gain(0.22)\n\n"
+  },
+  {
+    "lang:pl": "// Czyste bicie funk z wah; changed(): bas zmienia nutę tylko na zmianę akordu",
+    "lang:en": "// Clean funk strumming with a wah; changed(): the bass moves only on a chord change",
+    "lang:de": "// Cleanes Funk-Strumming mit Wah; changed(): der Bass bewegt sich nur beim Akkordwechsel",
+    "lang:es": "// Rasgueo funk limpio con wah; changed(): el bajo se mueve solo al cambiar de acorde",
+    "lang:fr": "// Strumming funk clair avec wah ; changed() : la basse ne bouge qu'au changement d'accord",
+    "lang:pt": "// Strumming funk limpo com wah; changed(): o baixo só se move na troca de acorde",
+    "lang:eo": "// Pura funka strum-ado kun wah; changed(): la baso moviĝas nur ĉe akorda ŝanĝo"
+  },
+  {
+    "text": "\n$GUITAR: deg(FUNK)\n  .scale(KEY).i(\"guitar\").chord(\"7th\").amp(\"clean\").cab(\"combo\").pickup(\"neck\")\n  .comp(0.8).wah(3.2).pm(0.2).gate(0.55).spread(0.3).pan(0.3).gain(0.5)\n\n$BASS: deg(and(\"<[0 0 0 0 0 0 0 0] [3 3 3 3 3 3 3 3] [0 0 0 0 0 0 0 0] [4 4 4 4 4 4 4 4]>\", \"x ~ x x ~ x ~ x\"))\n  .scale(KEY).oct(-1).i(\"bass\").lpf(900).gain(0.62)\n\n$CHANGE: deg(FUNK.highest().changed())\n  .when(\"5-12\")\n  .scale(KEY).oct(1).i(\"bell\").delay(0.3).room(0.3).pan(0.7).gain(0.28)\n\n"
+  },
+  {
+    "lang:pl": "// Dęciaki dopiero od 5. taktu",
+    "lang:en": "// The horns join only from bar 5",
+    "lang:de": "// Die Bläser steigen erst ab Takt 5 ein",
+    "lang:es": "// Los metales entran solo a partir del compás 5",
+    "lang:fr": "// Les cuivres n'arrivent qu'à partir de la mesure 5",
+    "lang:pt": "// Os metais só entram a partir do compasso 5",
+    "lang:eo": "// La blovinstrumentoj aliĝas nur de la 5-a takto"
+  },
+  {
+    "text": "\n$HORNS: deg(\"<[~ ~ 7 ~ ~ ~ 9 ~] [~ ~ 7 ~ ~ 5 ~ ~]>\")\n  .when(\"5-12\")\n  .scale(KEY).oct(1).i(\"brass\").room(0.3).pan(0.65).gain(0.34)\n"
+  }
+]

@@ -1,0 +1,53 @@
+[
+  {
+    "text": "bpm(120)\nsongBars(12)\nconst KEY = scale(\"e\", \"minor\", 1)\n"
+  },
+  {
+    "lang:pl": "// Klasyczny 12-taktowy blues: I I I I | IV IV I I | V IV I V",
+    "lang:en": "// Classic 12-bar blues: I I I I | IV IV I I | V IV I V",
+    "lang:de": "// Klassischer 12-Takte-Blues: I I I I | IV IV I I | V IV I V",
+    "lang:es": "// Blues clásico de 12 compases: I I I I | IV IV I I | V IV I V",
+    "lang:fr": "// Blues classique en 12 mesures : I I I I | IV IV I I | V IV I V",
+    "lang:pt": "// Blues clássico de 12 compassos: I I I I | IV IV I I | V IV I V",
+    "lang:eo": "// Klasika 12-takta bluso: I I I I | IV IV I I | V IV I V"
+  },
+  {
+    "text": "\nconst BLUES = \"0 0 0 0 3 3 0 0 4 3 0 4\"\nconst CHORDS = \"<\" + BLUES + \">\"\n\n"
+  },
+  {
+    "lang:pl": "// BLUES ROCK — 12 taktów = 24 s @ 120 BPM",
+    "lang:en": "// BLUES ROCK — 12 bars = 24 s @ 120 BPM",
+    "lang:de": "// BLUES ROCK — 12 Takte = 24 s @ 120 BPM",
+    "lang:es": "// BLUES ROCK — 12 compases = 24 s @ 120 BPM",
+    "lang:fr": "// BLUES ROCK — 12 mesures = 24 s @ 120 BPM",
+    "lang:pt": "// BLUES ROCK — 12 compassos = 24 s @ 120 BPM",
+    "lang:eo": "// BLUSROKO — 12 taktoj = 24 s @ 120 BPM"
+  },
+  {
+    "text": "\n\n$KICK: s(\"[bd ~ ~ ~ bd ~ ~ ~]\").gain(0.8)\n$SNARE: s(\"[~ ~ sd ~ ~ ~ sd ~]\").room(0.25).gain(0.7)\n$HAT: s(\"[hh hh]*4\").pan(0.4).gain(0.24)\n\n$BASS: deg(CHORDS).scale(KEY).oct(-1).i(\"bass\").lpf(700).gain(0.62)\n\n"
+  },
+  {
+    "lang:pl": "// and(): rytm riffu przycięty do maski — riff gra \"x ~ x x\"",
+    "lang:en": "// and(): the riff rhythm clipped to a mask — the riff plays \"x ~ x x\"",
+    "lang:de": "// and(): der Riff-Rhythmus auf eine Maske zugeschnitten — der Riff spielt „x ~ x x“",
+    "lang:es": "// and(): el ritmo del riff recortado por una máscara: el riff toca «x ~ x x»",
+    "lang:fr": "// and() : le rythme du riff découpé par un masque — le riff joue « x ~ x x »",
+    "lang:pt": "// and(): o ritmo do riff recortado por uma máscara — o riff toca \"x ~ x x\"",
+    "lang:eo": "// and(): la ritmo de la rifo tajlita per masko — la rifo ludas \"x ~ x x\""
+  },
+  {
+    "text": "\n$RHYTHM: deg(and(strum(BLUES, \"rock\"), \"x ~ x x x ~ x x\"))\n  .scale(KEY).i(\"guitar\").chord(\"power\")\n  .amp(\"crunch\").cab(\"combo\").pickup(\"bridge\")\n  .pm(0.5).drive(0.55).pan(0.3).gain(0.6)\n\n"
+  },
+  {
+    "lang:pl": "// Solo: bend (b), wibrato (v), slide (/) — jak w lekcji o gitarze",
+    "lang:en": "// The lead: bend (b), vibrato (v), slide (/) — as in the guitar lesson",
+    "lang:de": "// Das Lead: Bend (b), Vibrato (v), Slide (/) — wie in der Gitarrenlektion",
+    "lang:es": "// El solo: bend (b), vibrato (v), slide (/), como en la lección de guitarra",
+    "lang:fr": "// Le solo : bend (b), vibrato (v), slide (/) — comme dans la leçon de guitare",
+    "lang:pt": "// O solo: bend (b), vibrato (v), slide (/) — como na lição de guitarra",
+    "lang:eo": "// La solo: bend (b), vibrato (v), slide (/) — kiel en la gitara leciono"
+  },
+  {
+    "text": "\n$LEAD: deg(\"<[~ ~ 4/7 7b] [9v ~ 7 ~] [4 ~ 7 9b] [7v ~ ~ ~] [7 ~ 9 10] [9b ~ 7 ~] [4 ~ ~ ~] [~ ~ 4 7] [11b 9 ~ 7] [7 ~ 4 ~] [4/7 ~ 9b ~] [7v@2 ~ ~]>\")\n  .when(\"5-12\")\n  .scale(scale(\"e\", \"blues\", 2)).i(\"guitar\").amp(\"jcm800\").cab(\"green\").pickup(\"neck\")\n  .drive(0.7).delay(0.3).room(0.3).pan(0.7).gain(0.5)\n"
+  }
+]

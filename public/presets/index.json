@@ -1,0 +1,482 @@
+[
+  {
+    "id": "01_start_pierwszy_bit",
+    "label": "? 01: start-first-beat",
+    "labels": {
+      "pl": "? 01: start-pierwszy-bit",
+      "en": "? 01: start-first-beat",
+      "eo": "? 01: komenco-unua-takto",
+      "de": "? 01: start-erster-beat",
+      "es": "? 01: inicio-primer-ritmo",
+      "fr": "? 01: debut-premier-beat",
+      "pt": "? 01: inicio-primeira-batida"
+    },
+    "file": "01_start_pierwszy_bit.json",
+    "group": "tutorial"
+  },
+  {
+    "id": "02_rytmika_i_notacja",
+    "label": "? 02: rhythm-and-notation",
+    "labels": {
+      "pl": "? 02: rytmika-i-notacja",
+      "en": "? 02: rhythm-and-notation",
+      "eo": "? 02: ritmo-kaj-notacio",
+      "de": "? 02: rhythmik-und-notation",
+      "es": "? 02: ritmica-y-notacion",
+      "fr": "? 02: rythmique-et-notation",
+      "pt": "? 02: ritmica-e-notacao"
+    },
+    "file": "02_rytmika_i_notacja.json",
+    "group": "tutorial"
+  },
+  {
+    "id": "03_struktura_utworu",
+    "label": "? 03: song-sections-and-when",
+    "labels": {
+      "pl": "? 03: sekcje-song-when-i-uklad",
+      "en": "? 03: song-sections-and-when",
+      "eo": "? 03: kanto-sekcioj-kaj-when",
+      "de": "? 03: song-sektionen-und-when",
+      "es": "? 03: secciones-song-y-when",
+      "fr": "? 03: sections-song-et-when",
+      "pt": "? 03: secoes-song-e-when"
+    },
+    "file": "03_struktura_utworu.json",
+    "group": "tutorial"
+  },
+  {
+    "id": "05_skale_akordy_fx",
+    "label": "? 04: scales-chords-stereo",
+    "labels": {
+      "pl": "? 04: skale-akordy-i-stereo",
+      "en": "? 04: scales-chords-stereo",
+      "eo": "? 04: skaloj-akordoj-stereo",
+      "de": "? 04: skalen-akkorde-stereo",
+      "es": "? 04: escalas-acordes-estereo",
+      "fr": "? 04: gammes-accords-stereo",
+      "pt": "? 04: escalas-acordes-estereo"
+    },
+    "file": "05_skale_akordy_fx.json",
+    "group": "tutorial"
+  },
+  {
+    "id": "fx_filters_tutorial",
+    "label": "? 05: filters-hpf-lpf-stereo",
+    "labels": {
+      "pl": "? 05: filtry-hpf-lpf-stereo",
+      "en": "? 05: filters-hpf-lpf-stereo",
+      "eo": "? 05: filtriloj-hpf-lpf-stereo",
+      "de": "? 05: filter-hpf-lpf-stereo",
+      "es": "? 05: filtros-hpf-lpf-estereo",
+      "fr": "? 05: filtres-hpf-lpf-stereo",
+      "pt": "? 05: filtros-hpf-lpf-estereo"
+    },
+    "file": "fx_filters_tutorial.json",
+    "group": "tutorial"
+  },
+  {
+    "id": "04_gitara_artykulacje",
+    "label": "? 06: guitar-bends-slides-du",
+    "labels": {
+      "pl": "? 06: gitara-bendy-slide-du",
+      "en": "? 06: guitar-bends-slides-du",
+      "eo": "? 06: gitaro-fleksoj-glitoj-du",
+      "de": "? 06: gitarre-bends-slides-du",
+      "es": "? 06: guitarra-bends-slides-du",
+      "fr": "? 06: guitare-bends-slides-du",
+      "pt": "? 06: guitarra-bends-slides-du"
+    },
+    "file": "04_gitara_artykulacje.json",
+    "group": "tutorial"
+  },
+  {
+    "id": "07_generatory_i_funkcje",
+    "label": "? 07: generators-arp-seq-js",
+    "labels": {
+      "pl": "? 07: generatory-arp-seq-js",
+      "en": "? 07: generators-arp-seq-js",
+      "eo": "? 07: generatoroj-arp-seq-js",
+      "de": "? 07: generatoren-arp-seq-js",
+      "es": "? 07: generadores-arp-seq-js",
+      "fr": "? 07: generateurs-arp-seq-js",
+      "pt": "? 07: geradores-arp-seq-js"
+    },
+    "file": "07_generatory_i_funkcje.json",
+    "group": "tutorial"
+  },
+  {
+    "id": "08_synteza_wob_acid",
+    "label": "? 08: synth-wob-acid-gate",
+    "labels": {
+      "pl": "? 08: synteza-wob-acid-gate",
+      "en": "? 08: synth-wob-acid-gate",
+      "eo": "? 08: sintezo-wob-acid-gate",
+      "de": "? 08: synthese-wob-acid-gate",
+      "es": "? 08: sintesis-wob-acid-gate",
+      "fr": "? 08: synthese-wob-acid-gate",
+      "pt": "? 08: sintese-wob-acid-gate"
+    },
+    "file": "08_synteza_wob_acid.json",
+    "group": "tutorial"
+  },
+  {
+    "id": "09_perkusja_i_polimetria",
+    "label": "? 09: drums-fx-and-polymeter",
+    "labels": {
+      "pl": "? 09: perkusja-fx-i-polimetria",
+      "en": "? 09: drums-fx-and-polymeter",
+      "eo": "? 09: drumoj-fx-kaj-polimetrio",
+      "de": "? 09: drums-fx-und-polymetrik",
+      "es": "? 09: bateria-fx-y-polimetria",
+      "fr": "? 09: batterie-fx-et-polymetrie",
+      "pt": "? 09: bateria-fx-e-polimetria"
+    },
+    "file": "09_perkusja_i_polimetria.json",
+    "group": "tutorial"
+  },
+  {
+    "id": "10_live_ukryte_i_nuty",
+    "label": "? 10: notes-hidden-fx-live",
+    "labels": {
+      "pl": "? 10: nuty-ukryte-fx-i-live",
+      "en": "? 10: notes-hidden-fx-live",
+      "eo": "? 10: notoj-kasitaj-fx-kaj-live",
+      "de": "? 10: noten-hidden-fx-live",
+      "es": "? 10: notas-fx-ocultos-y-vivo",
+      "fr": "? 10: notes-fx-caches-et-live",
+      "pt": "? 10: notas-fx-ocultos-e-vivo"
+    },
+    "file": "10_live_ukryte_i_nuty.json",
+    "group": "tutorial"
+  },
+  {
+    "id": "11_basy_808_sub_i_trap",
+    "label": "? 11: bass-808-sub-rim-sh-cb",
+    "labels": {
+      "pl": "? 11: basy-808-sub-rim-sh-cb",
+      "en": "? 11: bass-808-sub-rim-sh-cb",
+      "eo": "? 11: basoj-808-sub-rim-sh-cb",
+      "de": "? 11: bass-808-sub-rim-sh-cb",
+      "es": "? 11: bajos-808-sub-rim-sh-cb",
+      "fr": "? 11: basses-808-sub-rim-sh-cb",
+      "pt": "? 11: baixos-808-sub-rim-sh-cb"
+    },
+    "file": "11_basy_808_sub_i_trap.json",
+    "group": "tutorial"
+  },
+  {
+    "id": "12_bicia_gitarowe_strum_i_kostki",
+    "label": "? 12: guitar-strum-and-pedals",
+    "labels": {
+      "pl": "? 12: bicia-strum-i-efekty",
+      "en": "? 12: guitar-strum-and-pedals",
+      "eo": "? 12: gitar-batado-kaj-pedaloj",
+      "de": "? 12: gitarren-strum-und-pedale",
+      "es": "? 12: rasgueos-strum-y-pedales",
+      "fr": "? 12: rythmiques-strum-et-pedales",
+      "pt": "? 12: batidas-strum-e-pedais"
+    },
+    "file": "12_bicia_gitarowe_strum_i_kostki.json",
+    "group": "tutorial"
+  },
+  {
+    "id": "19_logika_wzorcow",
+    "label": "? 13: pattern-logic-and-or-match",
+    "labels": {
+      "pl": "? 13: logika-wzorcow-and-or-match",
+      "en": "? 13: pattern-logic-and-or-match",
+      "eo": "? 13: sablona-logiko-and-or-match",
+      "de": "? 13: pattern-logik-and-or-match",
+      "es": "? 13: logica-patrones-and-or-match",
+      "fr": "? 13: logique-motifs-and-or-match",
+      "pt": "? 13: logica-padroes-and-or-match"
+    },
+    "file": "19_logika_wzorcow.json",
+    "group": "tutorial"
+  },
+  {
+    "id": "20_piosenka_ogniskowa",
+    "label": "? 14: campfire-song-chords",
+    "labels": {
+      "pl": "? 14: piosenka-ogniskowa-akordy",
+      "en": "? 14: campfire-song-chords",
+      "eo": "? 14: tendarfajra-kanto-akordoj",
+      "de": "? 14: lagerfeuer-song-akkorde",
+      "es": "? 14: cancion-fogata-acordes",
+      "fr": "? 14: feu-de-camp-accords",
+      "pt": "? 14: cancao-fogueira-acordes"
+    },
+    "file": "20_piosenka_ogniskowa.json",
+    "group": "tutorial"
+  },
+  {
+    "id": "13_orkiestra_harfa_koto_i_sax",
+    "label": "? 15: orchestra-harp-koto-sax",
+    "labels": {
+      "pl": "? 15: orkiestra-harp-koto-sax",
+      "en": "? 15: orchestra-harp-koto-sax",
+      "eo": "? 15: orkestro-harp-koto-sax",
+      "de": "? 15: orchester-harp-koto-sax",
+      "es": "? 15: orquesta-harp-koto-sax",
+      "fr": "? 15: orchestre-harp-koto-sax",
+      "pt": "? 15: orquestra-harp-koto-sax"
+    },
+    "file": "13_orkiestra_harfa_koto_i_sax.json",
+    "group": "tutorial"
+  },
+  {
+    "id": "14_modulacja_tonacji_i_arrange",
+    "label": "? 16: modulate-arrange-loop",
+    "labels": {
+      "pl": "? 16: modulacja-arrange-i-loop",
+      "en": "? 16: modulate-arrange-loop",
+      "eo": "? 16: modulado-arrange-kaj-loop",
+      "de": "? 16: modulation-arrange-loop",
+      "es": "? 16: modulacion-arrange-y-loop",
+      "fr": "? 16: modulation-arrange-loop",
+      "pt": "? 16: modulacao-arrange-e-loop"
+    },
+    "file": "14_modulacja_tonacji_i_arrange.json",
+    "group": "tutorial"
+  },
+  {
+    "id": "15_chiptune_8bit_i_dynamika",
+    "label": "? 17: 8bit-chiptune-live-mix",
+    "labels": {
+      "pl": "? 17: 8bit-chiptune-i-miks-live",
+      "en": "? 17: 8bit-chiptune-live-mix",
+      "eo": "? 17: 8bit-chiptune-viva-mikso",
+      "de": "? 17: 8bit-chiptune-live-mix",
+      "es": "? 17: 8bit-chiptune-mezcla-vivo",
+      "fr": "? 17: 8bit-chiptune-mix-live",
+      "pt": "? 17: 8bit-chiptune-mix-ao-vivo"
+    },
+    "file": "15_chiptune_8bit_i_dynamika.json",
+    "group": "tutorial"
+  },
+  {
+    "id": "s01_trance_dawn",
+    "label": "trance: dawn (16 bars, 28 s)",
+    "labels": {
+      "pl": "trance: świt (16 taktów, 28 s)",
+      "en": "trance: dawn (16 bars, 28 s)",
+      "de": "Trance: Morgendämmerung (16 Takte, 28 s)",
+      "es": "trance: amanecer (16 compases, 28 s)",
+      "fr": "trance : aube (16 mesures, 28 s)",
+      "pt": "trance: amanhecer (16 compassos, 28 s)",
+      "eo": "trance: tagiĝo (16 taktoj, 28 s)"
+    },
+    "file": "s01_trance_dawn.json",
+    "group": "samples"
+  },
+  {
+    "id": "s02_djent_riff",
+    "label": "djent: heavy riff (16 bars, 27 s)",
+    "labels": {
+      "pl": "djent: ciężki riff (16 taktów, 27 s)",
+      "en": "djent: heavy riff (16 bars, 27 s)",
+      "de": "Djent: schwerer Riff (16 Takte, 27 s)",
+      "es": "djent: riff pesado (16 compases, 27 s)",
+      "fr": "djent : riff lourd (16 mesures, 27 s)",
+      "pt": "djent: riff pesado (16 compassos, 27 s)",
+      "eo": "djent: peza riffo (16 taktoj, 27 s)"
+    },
+    "file": "s02_djent_riff.json",
+    "group": "samples"
+  },
+  {
+    "id": "s03_lofi_chill",
+    "label": "lofi: evening chill (8 bars, 23 s)",
+    "labels": {
+      "pl": "lofi: wieczorny chill (8 taktów, 23 s)",
+      "en": "lofi: evening chill (8 bars, 23 s)",
+      "de": "Lofi: Abend-Chill (8 Takte, 23 s)",
+      "es": "lofi: relax de tarde (8 compases, 23 s)",
+      "fr": "lofi : détente du soir (8 mesures, 23 s)",
+      "pt": "lofi: relax de fim de tarde (8 compassos, 23 s)",
+      "eo": "lofi: vespera malstreso (8 taktoj, 23 s)"
+    },
+    "file": "s03_lofi_chill.json",
+    "group": "samples"
+  },
+  {
+    "id": "s04_dnb_rush",
+    "label": "drum & bass: rush (20 bars, 28 s)",
+    "labels": {
+      "pl": "drum & bass: pęd (20 taktów, 28 s)",
+      "en": "drum & bass: rush (20 bars, 28 s)",
+      "de": "Drum & Bass: Rausch (20 Takte, 28 s)",
+      "es": "drum & bass: vértigo (20 compases, 28 s)",
+      "fr": "drum & bass : ruée (20 mesures, 28 s)",
+      "pt": "drum & bass: correria (20 compassos, 28 s)",
+      "eo": "drum & bass: ekkuro (20 taktoj, 28 s)"
+    },
+    "file": "s04_dnb_rush.json",
+    "group": "samples"
+  },
+  {
+    "id": "s05_folk_campfire",
+    "label": "folk: campfire (12 bars, 29 s)",
+    "labels": {
+      "pl": "folk: ognisko (12 taktów, 29 s)",
+      "en": "folk: campfire (12 bars, 29 s)",
+      "de": "Folk: Lagerfeuer (12 Takte, 29 s)",
+      "es": "folk: fogata (12 compases, 29 s)",
+      "fr": "folk : feu de camp (12 mesures, 29 s)",
+      "pt": "folk: fogueira (12 compassos, 29 s)",
+      "eo": "folk: tendumfajro (12 taktoj, 29 s)"
+    },
+    "file": "s05_folk_campfire.json",
+    "group": "samples"
+  },
+  {
+    "id": "s06_8bit_adventure",
+    "label": "8-bit: adventure (16 bars, 26 s)",
+    "labels": {
+      "pl": "8-bit: przygoda (16 taktów, 26 s)",
+      "en": "8-bit: adventure (16 bars, 26 s)",
+      "de": "8-Bit: Abenteuer (16 Takte, 26 s)",
+      "es": "8 bits: aventura (16 compases, 26 s)",
+      "fr": "8 bits : aventure (16 mesures, 26 s)",
+      "pt": "8 bits: aventura (16 compassos, 26 s)",
+      "eo": "8-bita: aventuro (16 taktoj, 26 s)"
+    },
+    "file": "s06_8bit_adventure.json",
+    "group": "samples"
+  },
+  {
+    "id": "s07_acid_techno",
+    "label": "acid techno: 303 (16 bars, 29 s)",
+    "labels": {
+      "pl": "acid techno: 303 (16 taktów, 29 s)",
+      "en": "acid techno: 303 (16 bars, 29 s)",
+      "de": "Acid Techno: 303 (16 Takte, 29 s)",
+      "es": "acid techno: 303 (16 compases, 29 s)",
+      "fr": "acid techno : 303 (16 mesures, 29 s)",
+      "pt": "acid techno: 303 (16 compassos, 29 s)",
+      "eo": "acid techno: 303 (16 taktoj, 29 s)"
+    },
+    "file": "s07_acid_techno.json",
+    "group": "samples"
+  },
+  {
+    "id": "s08_cinematic_rise",
+    "label": "cinematic: ascent (8 bars, 27 s)",
+    "labels": {
+      "pl": "filmowo: wzlot (8 taktów, 27 s)",
+      "en": "cinematic: ascent (8 bars, 27 s)",
+      "de": "Filmisch: Aufstieg (8 Takte, 27 s)",
+      "es": "cinematográfico: ascenso (8 compases, 27 s)",
+      "fr": "cinématique : ascension (8 mesures, 27 s)",
+      "pt": "cinematográfico: ascensão (8 compassos, 27 s)",
+      "eo": "kinece: supreniro (8 taktoj, 27 s)"
+    },
+    "file": "s08_cinematic_rise.json",
+    "group": "samples"
+  },
+  {
+    "id": "s09_trap_808",
+    "label": "trap: 808 (16 bars, 27 s)",
+    "labels": {
+      "pl": "trap: 808 (16 taktów, 27 s)",
+      "en": "trap: 808 (16 bars, 27 s)",
+      "de": "Trap: 808 (16 Takte, 27 s)",
+      "es": "trap: 808 (16 compases, 27 s)",
+      "fr": "trap : 808 (16 mesures, 27 s)",
+      "pt": "trap: 808 (16 compassos, 27 s)",
+      "eo": "trap: 808 (16 taktoj, 27 s)"
+    },
+    "file": "s09_trap_808.json",
+    "group": "samples"
+  },
+  {
+    "id": "s10_blues_rock",
+    "label": "blues rock: 12 bars (24 s)",
+    "labels": {
+      "pl": "blues rock: 12 taktów (24 s)",
+      "en": "blues rock: 12 bars (24 s)",
+      "de": "Blues Rock: 12 Takte (24 s)",
+      "es": "blues rock: 12 compases (24 s)",
+      "fr": "blues rock : 12 mesures (24 s)",
+      "pt": "blues rock: 12 compassos (24 s)",
+      "eo": "blusroko: 12 taktoj (24 s)"
+    },
+    "file": "s10_blues_rock.json",
+    "group": "samples"
+  },
+  {
+    "id": "s11_funk_groove",
+    "label": "funk: groove (12 bars, 27 s)",
+    "labels": {
+      "pl": "funk: groove (12 taktów, 27 s)",
+      "en": "funk: groove (12 bars, 27 s)",
+      "de": "Funk: Groove (12 Takte, 27 s)",
+      "es": "funk: groove (12 compases, 27 s)",
+      "fr": "funk : groove (12 mesures, 27 s)",
+      "pt": "funk: groove (12 compassos, 27 s)",
+      "eo": "funko: groove (12 taktoj, 27 s)"
+    },
+    "file": "s11_funk_groove.json",
+    "group": "samples"
+  },
+  {
+    "id": "empty",
+    "label": "empty",
+    "labels": {
+      "pl": "pusty",
+      "en": "empty",
+      "eo": "malplena",
+      "de": "leer",
+      "es": "vacio",
+      "fr": "vide",
+      "pt": "vazio"
+    },
+    "file": "empty.json",
+    "group": "samples"
+  },
+  {
+    "id": "guitar_strumming",
+    "label": "★ guitar-strumming (9 D/U patterns)",
+    "labels": {
+      "pl": "★ bicia-gitarowe (9 rytmow D/U)",
+      "en": "★ guitar-strumming (9 D/U patterns)",
+      "eo": "★ gitara-batado (9 D/U ritmoj)",
+      "de": "★ gitarren-strumming (9 D/U-Muster)",
+      "es": "★ rasgueo-guitarra (9 ritmos D/U)",
+      "fr": "★ rythmiques-guitare (9 motifs D/U)",
+      "pt": "★ batidas-guitarra (9 ritmos D/U)"
+    },
+    "file": "guitar_strumming.json",
+    "group": "demos"
+  },
+  {
+    "id": "song_trancecore_anthem",
+    "label": "★ Trancecore Anthem (64 bars, 1:50)",
+    "labels": {
+      "pl": "★ Trancecore Anthem (64 takty, 1:50)",
+      "en": "★ Trancecore Anthem (64 bars, 1:50)",
+      "de": "★ Trancecore-Hymne (64 Takte, 1:50)",
+      "es": "★ Himno Trancecore (64 compases, 1:50)",
+      "fr": "★ Hymne Trancecore (64 mesures, 1:50)",
+      "pt": "★ Hino Trancecore (64 compassos, 1:50)",
+      "eo": "★ Trancecore-himno (64 taktoj, 1:50)"
+    },
+    "file": "song_trancecore_anthem.json",
+    "group": "songs"
+  },
+  {
+    "id": "song_epic_ballad",
+    "label": "★ Epic rock ballad (56 bars, 2:40)",
+    "labels": {
+      "pl": "★ Epicka ballada rockowa (56 taktów, 2:40)",
+      "en": "★ Epic rock ballad (56 bars, 2:40)",
+      "de": "★ Epische Rockballade (56 Takte, 2:40)",
+      "es": "★ Balada de rock épica (56 compases, 2:40)",
+      "fr": "★ Ballade rock épique (56 mesures, 2:40)",
+      "pt": "★ Balada de rock épica (56 compassos, 2:40)",
+      "eo": "★ Epopeeca rokbalado (56 taktoj, 2:40)"
+    },
+    "file": "song_epic_ballad.json",
+    "group": "songs"
+  }
+]

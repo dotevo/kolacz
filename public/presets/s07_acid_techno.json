@@ -1,0 +1,41 @@
+[
+  {
+    "text": "bpm(132)\nsong(\n  [4, \"tick\"],\n  [4, \"acid\"],\n  [4, \"peak\"],\n  [4, \"cut\"]\n)\nconst KEY = scale(\"a\", \"phrygian_dom\", 1)\n\n"
+  },
+  {
+    "lang:pl": "// ACID TECHNO — 16 taktów = 29,1 s @ 132 BPM",
+    "lang:en": "// ACID TECHNO — 16 bars = 29.1 s @ 132 BPM",
+    "lang:de": "// ACID TECHNO — 16 Takte = 29,1 s @ 132 BPM",
+    "lang:es": "// ACID TECHNO — 16 compases = 29,1 s @ 132 BPM",
+    "lang:fr": "// ACID TECHNO — 16 mesures = 29,1 s @ 132 BPM",
+    "lang:pt": "// ACID TECHNO — 16 compassos = 29,1 s @ 132 BPM",
+    "lang:eo": "// ACID TECHNO — 16 taktoj = 29,1 s @ 132 BPM"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Linia 303 z suwakiem filtra: ruszaj slider(...) na żywo!",
+    "lang:en": "// A 303 line with a filter slider: drag slider(...) live!",
+    "lang:de": "// Eine 303-Linie mit Filter-Slider: zieh slider(...) live!",
+    "lang:es": "// Una línea 303 con un slider de filtro: ¡mueve slider(...) en directo!",
+    "lang:fr": "// Une ligne 303 avec un curseur de filtre : bouge slider(...) en direct !",
+    "lang:pt": "// Uma linha 303 com um slider de filtro: mexa no slider(...) ao vivo!",
+    "lang:eo": "// 303-linio kun filtra ŝovilo: ŝovu slider(...) viva!"
+  },
+  {
+    "text": "\n\n$KICK: s({ cut: \"[bd ~ ~ ~]\", _: \"bd*4\" }).duck(0.5).gain(0.9)\n$CLAP: s(\"[~ cp ~ ~]\").skip(\"tick\").room(0.25).gain(0.6)\n"
+  },
+  {
+    "lang:pl": "// not(): szesnastki hi-hatu bez uderzeń z maski, więc powstaje groove",
+    "lang:en": "// not(): sixteenth hats without the masked hits, which makes the groove",
+    "lang:de": "// not(): Sechzehntel-Hi-Hats ohne die maskierten Schläge — das macht den Groove",
+    "lang:es": "// not(): hi-hats de semicorcheas sin los golpes enmascarados, lo que crea el groove",
+    "lang:fr": "// not() : charlestons en doubles croches sans les frappes masquées, ce qui crée le groove",
+    "lang:pt": "// not(): hi-hats de semicolcheias sem as batidas mascaradas, o que cria o groove",
+    "lang:eo": "// not(): dekses-onaj hi-hat sen la maskitaj batoj, kio kreas la groove"
+  },
+  {
+    "text": "\n$HAT: s(not(\"[hh*8]\", \"x ~ ~ x ~ ~ x ~\")).pan(pingpong(0.3, 0.7)).gain(0.24)\n$OH: s(\"[~ oh]*2\").only(\"peak\").gain(0.3)\n\n$ACID: deg(seq(\"acid_303\"))\n  .skip(\"tick\")\n  .scale(KEY).i(\"acid\")\n  .lpf(slider(1300, 200, 5000)).lpq({ peak: 9, _: 6 })\n  .delay(0.25).gain(0.55)\n\n$SUB: deg(\"[0 ~ ~ ~]*4\").scale(KEY).oct(-1).i(\"sub\").only(\"acid\", \"peak\").gain(0.5)\n\n$PAD: deg(\"<0,2,4 1,3,5>\")\n  .only(\"cut\", \"peak\")\n  .scale(KEY).oct(1).i(\"strings\").lpf(1800).room(0.6).gain(0.26)\n"
+  }
+]

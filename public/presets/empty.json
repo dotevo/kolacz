@@ -1,0 +1,5 @@
+[
+  {
+    "text": "bpm(132)\nconst KEY = scale(\"a\", \"minor\", 2)\n\n$KICK: s(\"bd*4\").gain(.9)\n$BASS: deg(\"[~ 0 0 0]*4\").scale(KEY).i(\"bass\").lpf(slider(650, 200, 2500))\n"
+  }
+]

@@ -1,0 +1,113 @@
+[
+  {
+    "text": "bpm(148)\nsongBars(8)\nconst KEY = scale(\"c\", \"minor\", 2)\n\n// =========================================================================\n"
+  },
+  {
+    "lang:pl": "// 17. RETRO CHIPTUNE (.i(\"8bit\")) I AUTOMATYKA FUNKCJAMI JS NA ZYWO",
+    "lang:en": "// 17. RETRO CHIPTUNE (.i(\"8bit\")) & LIVE JS AUTOMATION",
+    "lang:eo": "// 17. RETROA CHIPTUNE (.i(\"8bit\")) KAJ VIVA AŬTOMATIGO PER JS-FUNKCIOJ",
+    "lang:de": "// 17. RETRO-CHIPTUNE (.i(\"8bit\")) & LIVE-AUTOMATION PER JS-FUNKTION",
+    "lang:es": "// 17. CHIPTUNE RETRO (.i(\"8bit\")) Y AUTOMATIZACIÓN JS EN VIVO",
+    "lang:fr": "// 17. CHIPTUNE RÉTRO (.i(\"8bit\")) ET AUTOMATION JS EN DIRECT",
+    "lang:pt": "// 17. CHIPTUNE RETRÔ (.i(\"8bit\")) E AUTOMAÇÃO JS AO VIVO"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Polacz brzmienie retro konsoli NES/C64 z dynamicznymi funkcjami na taktach:",
+    "lang:en": "// Combine classic NES/C64 console tones with bar-driven JS automation:",
+    "lang:eo": "// Kunigu retroan sonon de NES/C64 kun dinamikaj JS-funkcioj laŭ taktoj:",
+    "lang:de": "// Verbinde NES/C64-Retro-Sounds mit taktgesteuerten JS-Funktionen:",
+    "lang:es": "// Combina el sonido retro NES/C64 con automatizaciones dinámicas por compás:",
+    "lang:fr": "// Associez le son console NES/C64 à des fonctions JS dynamiques par mesure :",
+    "lang:pt": "// Combine o timbre retrô NES/C64 com funções JS dinâmicas por compasso:"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   .i(\"8bit\")         = klasyczny syntezator pulse/square retro",
+    "lang:en": "//   .i(\"8bit\")         = classic retro pulse/square-wave synth",
+    "lang:eo": "//   .i(\"8bit\")         = klasika retroa puls-/kvadrata sintezilo",
+    "lang:de": "//   .i(\"8bit\")         = klassischer Retro-Puls-/Rechteck-Synth",
+    "lang:es": "//   .i(\"8bit\")         = clásico sintetizador retro de onda cuadrada/pulso",
+    "lang:fr": "//   .i(\"8bit\")         = synthé rétro classique à onde carrée/impulsion",
+    "lang:pt": "//   .i(\"8bit\")         = sintetizador retrô clássico de onda quadrada/pulso"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   .octaver(0..1)     = doklada sub-oktawę dla grubszego basu lub solowki",
+    "lang:en": "//   .octaver(0..1)     = blends in a sub-octave for fatter bass or leads",
+    "lang:eo": "//   .octaver(0..1)     = aldonas sub-oktavon por pli dika baso aŭ soloo",
+    "lang:de": "//   .octaver(0..1)     = mischt eine Sub-Oktave für fetteren Bass oder Leads bei",
+    "lang:es": "//   .octaver(0..1)     = añade una suboctava para dar más cuerpo al bajo o solo",
+    "lang:fr": "//   .octaver(0..1)     = ajoute une sous-octave pour épaissir basse ou solo",
+    "lang:pt": "//   .octaver(0..1)     = adiciona suboitava para encorpar o baixo ou solo"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   (b => ...)         = kazdy parametr (.lpf, .oct, .pan) moze byc funkcja taktu!",
+    "lang:en": "//   (b => ...)         = any param (.lpf, .oct, .pan) can be a function of bar b!",
+    "lang:eo": "//   (b => ...)         = ĉiu parametro (.lpf, .oct, .pan) povas dependi de takto b!",
+    "lang:de": "//   (b => ...)         = jeder Parameter (.lpf, .oct, .pan) kann vom Takt b abhängen!",
+    "lang:es": "//   (b => ...)         = ¡cualquier parámetro (.lpf, .oct, .pan) puede depender del compás b!",
+    "lang:fr": "//   (b => ...)         = tout paramètre (.lpf, .oct, .pan) peut dépendre de la mesure b !",
+    "lang:pt": "//   (b => ...)         = todo parâmetro (.lpf, .oct, .pan) pode ser função do compasso b!"
+  },
+  {
+    "text": "\n// =========================================================================\n\n"
+  },
+  {
+    "lang:pl": "// Perkusja retro z cowbellem (cb), rimshotem (rim) i szybkim hatem:",
+    "lang:en": "// Retro percussion with cowbell (cb), rimshot (rim) and crisp 8-bit hats:",
+    "lang:eo": "// Retroa perkuto kun bovtintilo (cb), rimshot (rim) kaj rapida ĉarlestono:",
+    "lang:de": "// Retro-Drums mit Cowbell (cb), Rimshot (rim) und schnellen Hats:",
+    "lang:es": "// Percusión retro con cencerro (cb), rimshot (rim) y hi-hats rápidos:",
+    "lang:fr": "// Batterie rétro avec cowbell (cb), rimshot (rim) et charleys rapides :",
+    "lang:pt": "// Percussão retrô com cowbell (cb), rimshot (rim) e chimbais rápidos:"
+  },
+  {
+    "text": "\n$DRUMS: s(\"<[bd ~ sd cb bd bd sd rim]!3 [bd sd [t1 t2] [t3 cp] bd sd [t1 t2] [t3 rs]]>\")\n  .room(0.2).gain(0.72)\n\n"
+  },
+  {
+    "lang:pl": "// Gleboki subbas z lekkim plynacym filtrem sterowanym numerem taktu b:",
+    "lang:en": "// Deep sub-bass with a gentle filter sweep driven by bar number b:",
+    "lang:eo": "// Profunda subbaso kun milda filtril-movo regata de taktonumero b:",
+    "lang:de": "// Tiefer Subbass mit leichtem Filterverlauf gesteuert über Taktnummer b:",
+    "lang:es": "// Subgrave profundo con barrido de filtro controlado por el compás b:",
+    "lang:fr": "// Sub-basse profonde avec filtre modulé par le numéro de mesure b :",
+    "lang:pt": "// Subgrave profundo com filtro suave controlado pelo compasso b:"
+  },
+  {
+    "text": "\n$SUB_8BIT: deg(\"<[0 0 7 0]*2 [5 5 12 5]*2 [3 3 10 3]*2 [4 4 11 4]*2>\")\n  .scale(KEY).oct(-1).i(\"sub\")\n  .lpf(b => (b % 4 === 0 ? 1200 : 520))\n  .gain(0.72)\n\n"
+  },
+  {
+    "lang:pl": "// Akordy arpeggio 8-bit: funkcja w .pan() odbija sciezke co takt lewo <-> prawo!",
+    "lang:en": "// 8-bit chord arpeggio: function in .pan() flips stereo left <-> right each bar!",
+    "lang:eo": "// 8-bita akorda arpeĝo: funkcio en .pan() saltigas panoramon maldekstren <-> dekstren!",
+    "lang:de": "// 8-Bit-Arpeggio: Die .pan()-Funktion springt jeden Takt zwischen links <-> rechts!",
+    "lang:es": "// Arpegio de acordes 8-bit: la función .pan() alterna izquierda <-> derecha cada compás!",
+    "lang:fr": "// Arpège d'accords 8-bit : la fonction .pan() bascule gauche <-> droite chaque mesure !",
+    "lang:pt": "// Arpejo 8-bit: a função em .pan() alterna esquerda <-> direita a cada compasso!"
+  },
+  {
+    "text": "\n$ARP_8BIT: deg(arp(\"<0 5 3 4>\", \"updown\"))\n  .scale(KEY).oct(1).i(\"8bit\")\n  .pan(b => (b % 2 === 1 ? 0.25 : 0.75))\n  .lpf(slider(4200, 900, 6800))\n  .delay(0.26).room(0.24).gain(0.34)\n\n"
+  },
+  {
+    "lang:pl": "// Glowna melodia gry video — w taktach 5..8 automatycznie przeskakuje o +1 oktawe (.oct):",
+    "lang:en": "// Main video-game lead — automatically jumps +1 octave (.oct) in bars 5..8:",
+    "lang:eo": "// Ĉefa videoluda melodio — aŭtomate saltas +1 oktavon (.oct) en taktoj 5..8:",
+    "lang:de": "// Haupt-Videospiel-Melodie — springt in Takten 5..8 automatisch +1 Oktave höher (.oct):",
+    "lang:es": "// Melodía principal de videojuego — sube +1 octava (.oct) en los compases 5..8:",
+    "lang:fr": "// Mélodie principale de jeu vidéo — monte d'une octave (.oct) aux mesures 5..8 :",
+    "lang:pt": "// Melodia principal de videogame — sobe +1 oitava (.oct) nos compassos 5..8:"
+  },
+  {
+    "text": "\n$HERO_LEAD: deg(\"<[7 ~ 9 10 12 ~ 10 9] [7 ~ 5 4 5 ~ 7 ~] [9 ~ 10 12 14 ~ 12 10] [9 ~ 7 5 4 ~ ~ ~]>\")\n  .scale(KEY)\n  .oct(b => (b > 4 ? 2 : 1))\n  .i(\"8bit\")\n  .octaver(slider(0.25, 0, 0.8))\n  .vib(0.28).delay(0.3).room(0.28).gain(0.42)\n"
+  }
+]

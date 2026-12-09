@@ -1,0 +1,113 @@
+[
+  {
+    "text": "bpm(126)\nconst KEY = scale(\"a\", \"minor\", 2)\n\n// =========================================================================\n"
+  },
+  {
+    "lang:pl": "// 01. PIERWSZY BIT — OD TEGO WARTO ZACZAC!",
+    "lang:en": "// 01. FIRST BEAT — GREAT PLACE TO START!",
+    "lang:eo": "// 01. UNUA TAKTO — BONEGA KOMENCO!",
+    "lang:de": "// 01. ERSTER BEAT — PERFEKT ZUM STARTEN!",
+    "lang:es": "// 01. PRIMER RITMO — ¡EL MEJOR PUNTO DE PARTIDA!",
+    "lang:fr": "// 01. PREMIER BEAT — IDÉAL POUR COMMENCER !",
+    "lang:pt": "// 01. PRIMEIRA BATIDA — O MELHOR COMEÇO!"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Klikaj podswietlone wartosci w kodzie (lub wcisnij F2) i zmieniaj na zywo.",
+    "lang:en": "// Click highlighted values in the code (or press F2) and edit them live.",
+    "lang:eo": "// Alklaku emfazitajn valorojn en la kodo (aŭ premu F2) kaj ŝanĝu ilin vive.",
+    "lang:de": "// Klicke auf markierte Werte im Code (oder drücke F2) und ändere sie live.",
+    "lang:es": "// Haz clic en los valores resaltados (o pulsa F2) y cámbialos en vivo.",
+    "lang:fr": "// Cliquez sur les valeurs surlignées (ou appuyez sur F2) pour éditer en direct.",
+    "lang:pt": "// Clique nos valores destacados no código (ou aperte F2) e edite ao vivo."
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Dopisz \"_\" przed $NAZWA (np. _$EXTRA), zeby wyciszyc sciezke w kodzie.",
+    "lang:en": "// Add \"_\" before $NAME (e.g. _$EXTRA) to mute a track right in code.",
+    "lang:eo": "// Aldonu \"_\" antaŭ $NOMO (ekz. _$EXTRA) por silentigi trakon en la kodo.",
+    "lang:de": "// Setze \"_\" vor $NAME (z. B. _$EXTRA), um eine Spur im Code stummzuschalten.",
+    "lang:es": "// Añade \"_\" delante de $NOMBRE (ej. _$EXTRA) para silenciar una pista.",
+    "lang:fr": "// Ajoutez \"_\" devant $NOM (ex. _$EXTRA) pour couper une piste dans le code.",
+    "lang:pt": "// Adicione \"_\" antes de $NOME (ex. _$EXTRA) para silenciar uma faixa no código."
+  },
+  {
+    "text": "\n// =========================================================================\n\n"
+  },
+  {
+    "lang:pl": "// Stopa (bd) 4 razy na takt + lekkie pompowanie tla (.duck)",
+    "lang:en": "// Kick (bd) 4 times per bar + subtle sidechain pump (.duck)",
+    "lang:eo": "// Piedtamburo (bd) 4 fojojn en takto + milda pumpado (.duck)",
+    "lang:de": "// Kick (bd) 4-mal pro Takt + leichtes Sidechain-Pumpen (.duck)",
+    "lang:es": "// Bombo (bd) 4 veces por compás + bombeo suave (.duck)",
+    "lang:fr": "// Grosse caisse (bd) 4 fois par mesure + léger pompage (.duck)",
+    "lang:pt": "// Bumbo (bd) 4 vezes por compasso + leve bombeamento (.duck)"
+  },
+  {
+    "text": "\n$KICK: s(\"bd*4\").duck(slider(0.45, 0, 0.9)).gain(0.9)\n\n"
+  },
+  {
+    "lang:pl": "// Werbel (sd) na 2 i 4 + klaskanie (cp) co drugi takt",
+    "lang:en": "// Snare (sd) on beats 2 & 4 + clap (cp) every other bar",
+    "lang:eo": "// Knartamburo (sd) sur 2 kaj 4 + manklako (cp) ĉiun duan takton",
+    "lang:de": "// Snare (sd) auf 2 & 4 + Clap (cp) jeden zweiten Takt",
+    "lang:es": "// Caja (sd) en 2 y 4 + palmada (cp) cada dos compases",
+    "lang:fr": "// Caisse claire (sd) sur 2 et 4 + clap (cp) toutes les deux mesures",
+    "lang:pt": "// Caixa (sd) nos tempos 2 e 4 + palma (cp) a cada dois compassos"
+  },
+  {
+    "text": "\n$SNARE: s(\"<[~ sd ~ sd] [~ sd ~ [sd cp]]>\").room(0.22).gain(0.72)\n\n"
+  },
+  {
+    "lang:pl": "// Hi-hat (hh) na \"i\" z lekkim odbiciem w stereo (lewo <-> prawo)",
+    "lang:en": "// Off-beat hi-hat (hh) with gentle stereo bounce (left <-> right)",
+    "lang:eo": "// Ĉarlestono (hh) sur la \"kaj\"-oj kun milda sterea resalto (maldekstre <-> dekstre)",
+    "lang:de": "// Off-Beat-Hi-Hat (hh) mit sanftem Stereo-Bounce (links <-> rechts)",
+    "lang:es": "// Hi-hat (hh) a contratiempo con suave rebote estéreo (izq <-> der)",
+    "lang:fr": "// Charley (hh) à contretemps avec léger rebond stéréo (gauche <-> droite)",
+    "lang:pt": "// Chimbal (hh) no contratempo com leve balanço estéreo (esq <-> dir)"
+  },
+  {
+    "text": "\n$HAT: s(\"[~ hh]*4\").pan(\"left right left right\").gain(0.32)\n\n"
+  },
+  {
+    "lang:pl": "// Prosty bas ze stopni skali (0 = podstawa skali, 5 = VI stopien itd.)",
+    "lang:en": "// Simple bass using scale degrees (0 = root, 5 = VI degree, etc.)",
+    "lang:eo": "// Simpla baso per skalŝtupoj (0 = toniko, 5 = VI ŝtupo ktp.)",
+    "lang:de": "// Einfacher Bass über Skalenstufen (0 = Grundton, 5 = VI. Stufe usw.)",
+    "lang:es": "// Bajo sencillo con grados de la escala (0 = tónica, 5 = VI grado, etc.)",
+    "lang:fr": "// Basse simple en degrés de gamme (0 = tonique, 5 = VIe degré, etc.)",
+    "lang:pt": "// Baixo simples por graus da escala (0 = tônica, 5 = VI grau, etc.)"
+  },
+  {
+    "text": "\n$BASS: deg(\"<[~ 0 0 0]*4 [~ 5 5 5]*4 [~ 3 3 3]*4 [~ 4 4 4]*4>\")\n  .scale(KEY).i(\"bass\")\n  .lpf(slider(720, 180, 3000))\n  .gain(0.68)\n\n"
+  },
+  {
+    "lang:pl": "// Kliknij choose(...), zeby przetestowac rozne warianty melodii i brzmienia!",
+    "lang:en": "// Click choose(...) to audition different melody & sound variations!",
+    "lang:eo": "// Alklaku choose(...) por provi diversajn variaĵojn de melodio kaj sono!",
+    "lang:de": "// Klicke auf choose(...), um verschiedene Melodie- und Klangvarianten zu testen!",
+    "lang:es": "// ¡Haz clic en choose(...) para probar distintas melodías y timbres!",
+    "lang:fr": "// Cliquez sur choose(...) pour tester différentes mélodies et sonorités !",
+    "lang:pt": "// Clique em choose(...) para testar diferentes variações de melodia e timbre!"
+  },
+  {
+    "text": "\n$LEAD: deg(choose(0, \"<[0 ~ 2 4] [5 ~ 4 2]>\", \"<[0 4 7 4]*2 [5 9 7 5]*2>\", \"<7 ~ 5 4 2 ~ 0 ~>\"))\n  .scale(KEY).oct(1)\n  .i(choose(0, \"pluck\", \"piano\", \"epiano\"))\n  .delay(0.35).room(0.32).gain(0.48)\n\n"
+  },
+  {
+    "lang:pl": "// Sciezka z \"_\" na poczatku jest wyciszona — usun \"_\", aby uslyszec dzwonki:",
+    "lang:en": "// A track starting with \"_\" is muted — remove \"_\" to hear the bells:",
+    "lang:eo": "// Trako komencanta per \"_\" estas silentigita — forigu \"_\" por aŭdi sonorilojn:",
+    "lang:de": "// Eine Spur mit \"_\" am Anfang ist stumm — entferne \"_\", um die Glocken zu hören:",
+    "lang:es": "// Una pista que empieza con \"_\" está muda — quita \"_\" para oír las campanas:",
+    "lang:fr": "// Une piste commençant par \"_\" est muette — retirez \"_\" pour entendre les cloches :",
+    "lang:pt": "// Uma faixa com \"_\" no início está muda — remova \"_\" para ouvir os sinos:"
+  },
+  {
+    "text": "\n_$EXTRA: deg(\"<7 ~ ~ 4 5 ~ ~ ~>\").scale(KEY).oct(2)\n  .i(\"bell\").pan(pingpong(0.25, 0.75)).delay(0.45).room(0.45).gain(0.3)\n"
+  }
+]

@@ -1,0 +1,89 @@
+[
+  {
+    "text": "bpm(104)\nconst KEY = scale(\"d\", \"dorian\", 2)\n\n// =========================================================================\n"
+  },
+  {
+    "lang:pl": "// 04. SKALE, AKORDY, WARSTWY INSTRUMENTOW I PRZESTRZEN STEREO",
+    "lang:en": "// 04. SCALES, CHORDS, INSTRUMENT LAYERS & STEREO SPACE",
+    "lang:eo": "// 04. SKALOJ, AKORDOJ, INSTRUMENTAJ TAVOLOJ KAJ STEREA SPACO",
+    "lang:de": "// 04. SKALEN, AKKORDE, INSTRUMENTEN-LAYER & STEREO-RAUM",
+    "lang:es": "// 04. ESCALAS, ACORDES, CAPAS DE INSTRUMENTOS Y ESPACIO ESTÉREO",
+    "lang:fr": "// 04. GAMMES, ACCORDS, COUCHES D'INSTRUMENTS & ESPACE STÉRÉO",
+    "lang:pt": "// 04. ESCALAS, ACORDES, CAMADAS DE INSTRUMENTOS E ESPAÇO ESTÉREO"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Kliknij scale(\"d\", \"dorian\", 2), zeby jednym ruchem zmienic nastroj",
+    "lang:en": "// Click scale(\"d\", \"dorian\", 2) to change the entire mood in one click",
+    "lang:eo": "// Alklaku scale(\"d\", \"dorian\", 2) por tuj ŝanĝi la etoson de la tuta kanto",
+    "lang:de": "// Klicke auf scale(\"d\", \"dorian\", 2), um die Stimmung mit einem Klick zu ändern",
+    "lang:es": "// Haz clic en scale(\"d\", \"dorian\", 2) para cambiar el carácter al instante",
+    "lang:fr": "// Cliquez sur scale(\"d\", \"dorian\", 2) pour changer d'ambiance d'un clic",
+    "lang:pt": "// Clique em scale(\"d\", \"dorian\", 2) para mudar o clima com um clique"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// (np. na minor, phrygian, harmonic, pentatonic albo major)!",
+    "lang:en": "// (try minor, phrygian, harmonic, pentatonic, or major)!",
+    "lang:eo": "// (provu minor, phrygian, harmonic, pentatonic aŭ major)!",
+    "lang:de": "// (z. B. minor, phrygian, harmonic, pentatonic oder major)!",
+    "lang:es": "// (prueba minor, phrygian, harmonic, pentatonic o major)!",
+    "lang:fr": "// (essayez minor, phrygian, harmonic, pentatonic ou major) !",
+    "lang:pt": "// (experimente minor, phrygian, harmonic, pentatonic ou major)!"
+  },
+  {
+    "text": "\n// =========================================================================\n\n$KICK: s(\"bd ~ ~ bd ~ ~ bd ~\").duck(0.32).gain(0.78)\n$SNARE: s(\"~ ~ rs ~ ~ ~ sd ~\").room(0.45).gain(0.56)\n$SHAKER: s(\"hh*8\").pan(wave(1, 0.2, 0.8)).gain(0.2)\n\n"
+  },
+  {
+    "lang:pl": "// Bas trzyma podstawe progresji w wybranej skali:",
+    "lang:en": "// Bass anchors the progression root in the chosen scale:",
+    "lang:eo": "// Baso tenas la fundamenton de la progresio en la elektita skalo:",
+    "lang:de": "// Der Bass hält das Fundament der Progression in der gewählten Skala:",
+    "lang:es": "// El bajo sostiene la progresión en la escala elegida:",
+    "lang:fr": "// La basse ancre la progression dans la gamme choisie :",
+    "lang:pt": "// O baixo segura a base da progressão na escala escolhida:"
+  },
+  {
+    "text": "\n$BASS: deg(\"<[0 ~ 0 ~ ~ 0 4 ~] [3 ~ 3 ~ ~ 3 7 ~] [4 ~ 4 ~ ~ 4 7 ~] [6 ~ 6 ~ ~ 4 2 ~]>\")\n  .scale(KEY).oct(-1).i(\"bass\")\n  .lpf(slider(760, 200, 3000)).gain(0.65)\n\n"
+  },
+  {
+    "lang:pl": "// .chord(\"7th\") automatycznie buduje akordy 7th lub add9 z podanych stopni:",
+    "lang:en": "// .chord(\"7th\") automatically voices 7th or add9 chords from scale degrees:",
+    "lang:eo": "// .chord(\"7th\") aŭtomate konstruas 7-ajn aŭ add9-akordojn el la skalŝtupoj:",
+    "lang:de": "// .chord(\"7th\") baut automatisch 7th- oder add9-Akkorde aus den Stufen:",
+    "lang:es": "// .chord(\"7th\") genera automáticamente acordes 7th o add9 desde los grados:",
+    "lang:fr": "// .chord(\"7th\") génère automatiquement des accords 7th ou add9 selon les degrés :",
+    "lang:pt": "// .chord(\"7th\") monta automaticamente acordes 7th ou add9 a partir dos graus:"
+  },
+  {
+    "text": "\n$EPIANO: deg(\"<0 3 4 6>\")\n  .scale(KEY).i(\"epiano\").chord(\"7th\")\n  .chorus(slider(0.42, 0, 1))\n  .pan(0.36).room(0.45).gain(0.48)\n\n"
+  },
+  {
+    "lang:pl": "// Smyczki w tle na wyzszym ukladzie akordow (.chord(\"sus2\" | \"triad\" | \"add9\")):",
+    "lang:en": "// Background strings voicing higher chords (.chord(\"sus2\" | \"triad\" | \"add9\")):",
+    "lang:eo": "// Fonaj kordinstrumentoj kun pli altaj akordoj (.chord(\"sus2\" | \"triad\" | \"add9\")):",
+    "lang:de": "// Hintergrund-Streicher mit hohen Akkord-Voicings (.chord(\"sus2\" | \"triad\" | \"add9\")):",
+    "lang:es": "// Cuerdas de fondo con acordes altos (.chord(\"sus2\" | \"triad\" | \"add9\")):",
+    "lang:fr": "// Cordes en fond avec des accords ouverts (.chord(\"sus2\" | \"triad\" | \"add9\")) :",
+    "lang:pt": "// Cordas ao fundo em voicing mais agudo (.chord(\"sus2\" | \"triad\" | \"add9\")):"
+  },
+  {
+    "text": "\n$STRINGS: deg(\"<0 3 4 6>\")\n  .scale(KEY).oct(1).i(\"strings\")\n  .chord(choose(0, \"sus2\", \"triad\", \"add9\"))\n  .lpf(slider(2400, 500, 7000))\n  .room(0.65).gain(0.28)\n\n"
+  },
+  {
+    "lang:pl": "// Delikatna melodia na flecie, dzwonkach lub fortepianie w stereo ping-pong:",
+    "lang:en": "// Delicate melody on flute, bells, or piano in stereo ping-pong:",
+    "lang:eo": "// Delikata melodio per fluto, sonoriloj aŭ piano en sterea ping-pongo:",
+    "lang:de": "// Zarte Melodie auf Flöte, Glocken oder Klavier im Stereo-Ping-Pong:",
+    "lang:es": "// Melodía suave en flauta, campanas o piano en ping-pong estéreo:",
+    "lang:fr": "// Mélodie délicate à la flûte, aux cloches ou au piano en ping-pong stéréo :",
+    "lang:pt": "// Melodia suave de flauta, sinos ou piano em ping-pong estéreo:"
+  },
+  {
+    "text": "\n$LEAD: deg(\"<[7 ~ 9 ~ 10 ~ 9 ~] [7 ~ 6 ~ 4 ~ ~ ~] [4 ~ 7 ~ 9 ~ 11 ~] [10 ~ 9 ~ 7 ~ ~ ~]>\")\n  .scale(KEY).oct(1)\n  .i(choose(0, \"flute\", \"bell\", \"piano\"))\n  .vib(0.32).pan(pingpong(0.25, 0.75))\n  .delay(0.48).room(0.52).gain(0.4)\n"
+  }
+]

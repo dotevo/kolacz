@@ -1,0 +1,89 @@
+[
+  {
+    "text": "bpm(120)\nsong(\n  [4, \"acoustic\"],\n  [4, \"riff\"],\n  [4, \"solo\"]\n)\n\nconst KEY = scale(\"e\", \"minor\", 1)\n\n// =========================================================================\n"
+  },
+  {
+    "lang:pl": "// 06. GITARA: BICIE D/U, WZMACNIACZE, BENDY, SLIDE I GRYF NA ZYWO",
+    "lang:en": "// 06. GUITAR: D/U STRUMS, AMPS, BENDS, SLIDES & LIVE FRETBOARD",
+    "lang:eo": "// 06. GITARO: D/U-BATADO, AMPLIFIKILOJ, FLEKSOJ, GLITOJ KAJ VIVA KOLO",
+    "lang:de": "// 06. GITARRE: D/U-ANSCHLAG, AMPS, BENDS, SLIDES & LIVE-GRIFFBRETT",
+    "lang:es": "// 06. GUITARRA: PÚA D/U, AMPLIS, BENDS, SLIDES Y MÁSTIL EN VIVO",
+    "lang:fr": "// 06. GUITARE : ALLERS-RETOURS D/U, AMPLIS, BENDS, SLIDES & MANCHE LIVE",
+    "lang:pt": "// 06. GUITARRA: PALHETADA D/U, AMPS, BENDS, SLIDES E BRAÇO AO VIVO"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Otworz panel po prawej (TRACKS) i obserwuj struny oraz progi na gryfie!",
+    "lang:en": "// Open the right-hand panel (TRACKS) to watch live strings and frets!",
+    "lang:eo": "// Malfermu la dekstran panelon (TRACKS) kaj observu kordojn kaj fretojn vive!",
+    "lang:de": "// Öffne rechts das TRACKS-Panel, um Saiten und Bünde live zu verfolgen!",
+    "lang:es": "// ¡Abre el panel derecho (TRACKS) para ver cuerdas y trastes en vivo!",
+    "lang:fr": "// Ouvrez le panneau droit (TRACKS) pour voir les cordes et frettes en direct !",
+    "lang:pt": "// Abra o painel direito (TRACKS) para ver cordas e casas ao vivo!"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   D / U  = bicie z gory / z dolu       4/7   = slide ze stopnia 4 na 7",
+    "lang:en": "//   D / U  = down / up strum             4/7   = slide from degree 4 to 7",
+    "lang:eo": "//   D / U  = malsupren / supren bato     4/7   = glito de ŝtupo 4 al 7",
+    "lang:de": "//   D / U  = Abschlag / Aufschlag        4/7   = Slide von Stufe 4 auf 7",
+    "lang:es": "//   D / U  = rasgueo abajo / arriba      4/7   = slide del grado 4 al 7",
+    "lang:fr": "//   D / U  = coup vers le bas / haut    4/7   = glissando du degré 4 à 7",
+    "lang:pt": "//   D / U  = batida baixo / cima         4/7   = slide do grau 4 ao 7"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   9b     = podciagniecie (bend)        9v    = wibrato na nucie",
+    "lang:en": "//   9b     = string bend                 9v    = note vibrato",
+    "lang:eo": "//   9b     = korda flekso (bend)         9v    = vibrado sur noto",
+    "lang:de": "//   9b     = Saiten-Bend                 9v    = Noten-Vibrato",
+    "lang:es": "//   9b     = bending de cuerda           9v    = vibrato en la nota",
+    "lang:fr": "//   9b     = bend de corde               9v    = vibrato sur la note",
+    "lang:pt": "//   9b     = bend na corda               9v    = vibrato na nota"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   7h / 6p = hammer-on / pull-off (legato bez mocnego ataku kostki)",
+    "lang:en": "//   7h / 6p = hammer-on / pull-off (smooth legato without hard pick attack)",
+    "lang:eo": "//   7h / 6p = hammer-on / pull-off (glata legato sen forta plektro-atako)",
+    "lang:de": "//   7h / 6p = Hammer-on / Pull-off (weiches Legato ohne harten Anschlag)",
+    "lang:es": "//   7h / 6p = hammer-on / pull-off (legato suave sin ataque fuerte de púa)",
+    "lang:fr": "//   7h / 6p = hammer-on / pull-off (legato fluide sans attaque de médiator)",
+    "lang:pt": "//   7h / 6p = hammer-on / pull-off (legato suave sem ataque forte)"
+  },
+  {
+    "text": "\n// =========================================================================\n\n$KICK: s({\n  acoustic: \"[bd ~ ~ bd ~ ~ ~ ~]\",\n  riff:    \"[bk [bk bk] ~ bk [bk bk] ~ bk ~]\",\n  _:       \"[bd ~ ~ bd ~ ~ bd ~]\"\n}).duck(0.28).gain(0.84)\n\n$SNARE: s({\n  acoustic: \"[~ ~ ~ ~ rs ~ ~ ~]\",\n  _:       \"[~ sd ~ sd]\"\n}).room(0.28).gain(0.68)\n\n$HAT: s(\"[~ hh]*4\").pan(0.35).gain(0.24)\n\n$BASS: deg({\n  acoustic: \"<0 3 4 2>\",\n  riff:    gallop(\"<0 3 4 2>\", \"maiden\"),\n  solo:    \"<0*8 3*8 4*8 2*8>\"\n}).scale(KEY).i(\"bass\").lpf(820).gain(0.62)\n\n"
+  },
+  {
+    "lang:pl": "// Gitara rytmiczna zmienia piec (.amp), kolumne (.cab), przystawke i tlumienie (.pm):",
+    "lang:en": "// Rhythm guitar switches amp (.amp), cabinet (.cab), pickup, and palm-mute (.pm):",
+    "lang:eo": "// Ritma gitaro ŝanĝas amplifilon (.amp), kabineton (.cab), mikrofonon kaj .pm():",
+    "lang:de": "// Rhythmusgitarre wechselt Amp (.amp), Box (.cab), Pickup und Palm-Mute (.pm):",
+    "lang:es": "// La guitarra rítmica cambia ampli (.amp), pantalla (.cab), pastilla y .pm():",
+    "lang:fr": "// La guitare rythmique change d'ampli (.amp), baffle (.cab), micro et .pm() :",
+    "lang:pt": "// A guitarra base alterna amp (.amp), caixa (.cab), captador e abafamento (.pm):"
+  },
+  {
+    "text": "\n$RHYTHM: deg({\n  acoustic: strum(\"<0 3 4 2>\", \"island\"),\n  riff:    gallop(\"<0 3 4 2>\", \"maiden\"),\n  solo:    \"<[0D ~ 0U 0D ~ 0U ~ ~] [3D ~ 3U 3D ~ 3U ~ ~] [4D ~ 4U 4D ~ 4U ~ ~] [2D ~ 2U 4D ~ 4U ~ ~]>\"\n}).scale(KEY).i(\"guitar\")\n  .amp({ acoustic: \"acoustic\", _: \"5150\" })\n  .cab({ acoustic: \"acoustic\", _: \"v30\" })\n  .pickup({ acoustic: \"mid\", _: \"bridge\" })\n  .chord({ acoustic: \"guitar\", _: \"power\" })\n  .pm({ riff: 0.72, _: 0.08 })\n  .drive({ acoustic: 0.04, _: 0.8 })\n  .spread(slider(0.5, 0, 1))\n  .pan(0.35)\n  .gain(0.64)\n\n"
+  },
+  {
+    "lang:pl": "// Solowka w sekcji \"solo\" pokazuje slide (/), bend (b/b2), wibrato (v) i legato (h/p):",
+    "lang:en": "// Lead in the \"solo\" section demonstrates slides (/), bends (b/b2), vibrato (v) & legato (h/p):",
+    "lang:eo": "// Soloo en sekcio \"solo\" montras glitojn (/), fleksojn (b/b2), vibradon (v) kaj legaton (h/p):",
+    "lang:de": "// Das Solo zeigt Slides (/), Bends (b/b2), Vibrato (v) und Legato (h/p):",
+    "lang:es": "// El solo en la sección \"solo\" muestra slides (/), bends (b/b2), vibrato (v) y legato (h/p):",
+    "lang:fr": "// Le solo dans la section \"solo\" illustre slides (/), bends (b/b2), vibrato (v) et legato (h/p) :",
+    "lang:pt": "// O solo na seção \"solo\" mostra slides (/), bends (b/b2), vibrato (v) e legato (h/p):"
+  },
+  {
+    "text": "\n$SOLO: deg(\"<[4/7 ~ 7v ~ 6 7h 6p 4] [7 ~ 7/9b2 ~ 9v ~ 7 6] [4/7 7 9 9b 9v ~ 7 6] [4 6h 4p 2v 0v ~ ~ ~]>\")\n  .only(\"solo\")\n  .scale(KEY).oct(1).i(\"guitar\")\n  .amp(\"jcm800\").cab(\"green\").pickup(\"neck\")\n  .drive(0.84).screamer(0.6).delay(0.36).room(0.35)\n  .pan(0.65).gain(0.66)\n"
+  }
+]

@@ -1,0 +1,125 @@
+[
+  {
+    "text": "bpm(142)\nsongBars(16)\nmodulate(2, 8)\nconst KEY = scale(\"e\", \"minor\", 2)\n\n// =========================================================================\n"
+  },
+  {
+    "lang:pl": "// 16. MODULACJA TONACJI (modulate), ARANZ (arrange) I PETLE (.loop, .unless)",
+    "lang:en": "// 16. KEY MODULATION (modulate), ARRANGE (arrange) & LOOPS (.loop, .unless)",
+    "lang:eo": "// 16. TONALA MODULADO (modulate), ARANĜO (arrange) KAJ BUKLOJ (.loop, .unless)",
+    "lang:de": "// 16. TONARTWECHSEL (modulate), ARRANGE (arrange) & LOOPS (.loop, .unless)",
+    "lang:es": "// 16. MODULACIÓN DE TONO (modulate), ARREGLO (arrange) Y BUCLES (.loop, .unless)",
+    "lang:fr": "// 16. MODULATION (modulate), ARRANGEMENT (arrange) & BOUCLES (.loop, .unless)",
+    "lang:pt": "// 16. MODULAÇÃO DE TOM (modulate), ARRANJO (arrange) E LOOPS (.loop, .unless)"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Zobacz jak zbudowac dynamicznie rosnacy utwor bez duzego bloku song():",
+    "lang:en": "// Build a rising arrangement dynamically without writing a big song() block:",
+    "lang:eo": "// Vidu kiel konstrui dinamike kreskantan pecon sen granda bloko song():",
+    "lang:de": "// Baue einen dynamisch wachsenden Track ohne großen song()-Block:",
+    "lang:es": "// Construye un tema que crece dinámicamente sin un gran bloque song():",
+    "lang:fr": "// Construisez un morceau évolutif sans un gros bloc song() :",
+    "lang:pt": "// Construa uma música crescente sem precisar de um grande bloco song():"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   modulate(2, 8)    = podnosi skale o +2 poltony co kazde 8 taktow!",
+    "lang:en": "//   modulate(2, 8)    = steps the key up +2 semitones every 8 bars!",
+    "lang:eo": "//   modulate(2, 8)    = altigas la skalon je +2 duontonoj ĉiujn 8 taktojn!",
+    "lang:de": "//   modulate(2, 8)    = hebt die Tonart alle 8 Takte um +2 Halbtöne an!",
+    "lang:es": "//   modulate(2, 8)    = sube la tonalidad +2 semitonos cada 8 compases!",
+    "lang:fr": "//   modulate(2, 8)    = monte la tonalité de +2 demi-tons toutes les 8 mesures !",
+    "lang:pt": "//   modulate(2, 8)    = sobe a escala +2 semitons a cada 8 compassos!"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   arrange([4, A], [4, B]) = skleja fragmenty o roznej dlugosci bez song()",
+    "lang:en": "//   arrange([4, A], [4, B]) = stitches bar blocks of any length without song()",
+    "lang:eo": "//   arrange([4, A], [4, B]) = kunigas partojn de ajna longo sen song()",
+    "lang:de": "//   arrange([4, A], [4, B]) = klebt Abschnitte beliebiger Länge ohne song()",
+    "lang:es": "//   arrange([4, A], [4, B]) = une bloques de distinta duración sin song()",
+    "lang:fr": "//   arrange([4, A], [4, B]) = enchaîne des blocs de durée libre sans song()",
+    "lang:pt": "//   arrange([4, A], [4, B]) = junta trechos de qualquer duração sem song()"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   .loop(3)          = niezalezna dlugosc petli (polirytmia na skali czasu)",
+    "lang:en": "//   .loop(3)          = independent bar loop length (macro-level polymeter)",
+    "lang:eo": "//   .loop(3)          = sendependa buklolongo (polimetrio je taktnivelo)",
+    "lang:de": "//   .loop(3)          = eigene Loop-Länge in Takten (Makro-Polymetrik)",
+    "lang:es": "//   .loop(3)          = duración de bucle independiente (polimetría de compases)",
+    "lang:fr": "//   .loop(3)          = longueur de boucle libre (polymétrie de mesures)",
+    "lang:pt": "//   .loop(3)          = duração independente do loop (polimetria em compassos)"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   .unless(b => ...) = gra ZAWSZE oprocz spelnionego warunku (np. przerwy)",
+    "lang:en": "//   .unless(b => ...) = plays ALWAYS except when condition matches (e.g. drops)",
+    "lang:eo": "//   .unless(b => ...) = ludas ĈIAM krom kiam la kondiĉo veras (ekz. paŭzoj)",
+    "lang:de": "//   .unless(b => ...) = spielt IMMER außer bei erfüllter Bedingung (z. B. Breaks)",
+    "lang:es": "//   .unless(b => ...) = suena SIEMPRE salvo cuando se cumple la condición",
+    "lang:fr": "//   .unless(b => ...) = joue TOUJOURS sauf quand la condition est remplie",
+    "lang:pt": "//   .unless(b => ...) = toca SEMPRE exceto quando a condição é verdadeira"
+  },
+  {
+    "text": "\n// =========================================================================\n\n"
+  },
+  {
+    "lang:pl": "// Stopa gra zawsze, Z WYJATKIEM 8. taktu (przejscie przed modulacja w gore!):",
+    "lang:en": "// Kick plays every bar EXCEPT bar 8 (dramatic gap before modulating up!):",
+    "lang:eo": "// Piedtamburo ludas ĉiam KROM en la 8-a takto (paŭzo antaŭ modulado supren!):",
+    "lang:de": "// Die Kick spielt immer AUSSER in Takt 8 (Pause vor dem Tonartwechsel!):",
+    "lang:es": "// El bombo suena siempre EXCEPTO en el compás 8 (pausa antes de modular):",
+    "lang:fr": "// Le kick joue toujours SAUF à la mesure 8 (pause avant la modulation !) :",
+    "lang:pt": "// O bumbo toca sempre EXCETO no 8º compasso (pausa antes da modulação!):"
+  },
+  {
+    "text": "\n$KICK: s(\"bk*4\")\n  .unless(b => b % 8 === 0)\n  .duck(0.42).gain(0.86)\n\n$DRUMS: s(\"<[~ sd ~ sd]!3 [~ sd t1 [t2 t3]]>\")\n  .room(0.24).gain(0.7)\n\n$CYM: s(\"<[cr ~ hh oh]*2 [rd*4 hh oh] [ch ~ hh oh]*2 [~ ~ rs ~]>\")\n  .pan(pingpong(0.25, 0.75)).gain(0.32)\n\n"
+  },
+  {
+    "lang:pl": "// arrange() skleja riff zwrotkowy (4 takty) i refrenowy (4 takty):",
+    "lang:en": "// arrange() glues a 4-bar verse riff and a 4-bar chorus riff together:",
+    "lang:eo": "// arrange() kunigas 4-taktan strofan rifon kaj 4-taktan refrenan rifon:",
+    "lang:de": "// arrange() fügt ein 4-taktiges Strophen-Riff und ein 4-taktiges Refrain-Riff zusammen:",
+    "lang:es": "// arrange() enlaza un riff de estrofa (4 compases) y uno de estribillo (4):",
+    "lang:fr": "// arrange() assemble un riff de couplet (4 mes.) et un riff de refrain (4 mes.) :",
+    "lang:pt": "// arrange() junta um riff de verso (4 comp.) e um de refrão (4 comp.):"
+  },
+  {
+    "text": "\n$RIFF: deg(arrange(\n  [4, gallop(\"<0 0 3 4>\", \"maiden\")],\n  [4, chug(\"<5 3 4 0>\", \"thrash\")]\n)).scale(KEY).i(\"guitar\").amp(\"5150\").cab(\"v30\").chord(\"power\")\n  .pm(0.55).drive(0.82).screamer(0.6).gain(0.56)\n\n"
+  },
+  {
+    "lang:pl": "// Bas wspiera calosc:",
+    "lang:en": "// Bass supports the progression:",
+    "lang:eo": "// Baso subtenas la tuton:",
+    "lang:de": "// Der Bass trägt das Fundament:",
+    "lang:es": "// El bajo sostiene el conjunto:",
+    "lang:fr": "// La basse soutient l'ensemble :",
+    "lang:pt": "// O baixo sustenta o conjunto:"
+  },
+  {
+    "text": "\n$BASS: deg(arrange(\n  [4, gallop(\"<0 0 3 4>\", \"drive8\")],\n  [4, gallop(\"<5 3 4 0>\", \"drive8\")]\n)).scale(KEY).oct(-1).i(\"bass\").lpf(760).gain(0.72)\n\n"
+  },
+  {
+    "lang:pl": "// Wchodzi od 5. taktu (.when(5, 16)) i zapetla 3-taktowy motyw (.loop(3)) na tle 4-taktowych akordow:",
+    "lang:en": "// Enters on bar 5 (.when(5, 16)) and loops a 3-bar motif (.loop(3)) over 4-bar chords:",
+    "lang:eo": "// Eniras je takto 5 (.when(5, 16)) kaj buklas 3-taktan motivon (.loop(3)) super 4-taktaj akordoj:",
+    "lang:de": "// Setzt ab Takt 5 ein (.when(5, 16)) und loopt ein 3-Takt-Motiv (.loop(3)) über 4-Takt-Akkorden:",
+    "lang:es": "// Entra en el compás 5 (.when(5, 16)) con un motivo de 3 compases (.loop(3)) sobre acordes de 4:",
+    "lang:fr": "// Entre à la mesure 5 (.when(5, 16)) et boucle un motif de 3 mesures (.loop(3)) sur 4 mesures :",
+    "lang:pt": "// Entra no compasso 5 (.when(5, 16)) em loop de 3 compassos (.loop(3)) sobre acordes de 4:"
+  },
+  {
+    "text": "\n$LEAD_POLY: deg(\"<[7 9 10 12] [14 12 10 9] [11 9 7 5]>\")\n  .loop(3).when(5, 16)\n  .scale(KEY).oct(2).i(\"saw\").chord(\"oct\")\n  .delay(0.35).room(0.38).gain(0.42)\n"
+  }
+]

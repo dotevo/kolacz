@@ -1,0 +1,29 @@
+[
+  {
+    "text": "bpm(140)\nsongBars(16)\nconst KEY = scale(\"c\", \"minor\", 2)\n\n"
+  },
+  {
+    "lang:pl": "// TRAP: 808 — 16 taktów = 27,4 s @ 140 BPM",
+    "lang:en": "// TRAP: 808 — 16 bars = 27.4 s @ 140 BPM",
+    "lang:de": "// TRAP: 808 — 16 Takte = 27,4 s @ 140 BPM",
+    "lang:es": "// TRAP: 808 — 16 compases = 27,4 s @ 140 BPM",
+    "lang:fr": "// TRAP : 808 — 16 mesures = 27,4 s @ 140 BPM",
+    "lang:pt": "// TRAP: 808 — 16 compassos = 27,4 s @ 140 BPM",
+    "lang:eo": "// TRAP: 808 — 16 taktoj = 27,4 s @ 140 BPM"
+  },
+  {
+    "text": "\n\n$KICK: s(\"<[bd ~ ~ ~ ~ ~ bd ~] [bd ~ ~ bd ~ ~ ~ ~]>\").duck(0.35).gain(1.0)\n$CLAP: s(\"[~ ~ ~ ~ cp ~ ~ ~]\").room(0.3).gain(0.9)\n"
+  },
+  {
+    "lang:pl": "// Hi-hat: ósemki, a w co 4. takcie szybki roll (.when)",
+    "lang:en": "// Hi-hat: eighths, and a quick roll on every 4th bar (.when)",
+    "lang:de": "// Hi-Hat: Achtel und alle 4 Takte ein schneller Wirbel (.when)",
+    "lang:es": "// Hi-hat: corcheas y un redoble rápido cada 4 compases (.when)",
+    "lang:fr": "// Charleston : croches, et un roulement rapide toutes les 4 mesures (.when)",
+    "lang:pt": "// Hi-hat: colcheias e um rufar rápido a cada 4 compassos (.when)",
+    "lang:eo": "// Hi-hat: okonoj, kaj rapida rulo ĉiun 4-an takton (.when)"
+  },
+  {
+    "text": "\n$HAT: s(seq(\"[hh hh hh hh hh hh hh hh]\").prob(0.9)).pan(pingpong(0.35, 0.65)).gain(0.32)\n$ROLL: s(\"[~ ~ ~ ~ ~ ~ hh*4 hh*8]\").when(\"4, 8, 12, 16\").gain(0.34)\n\n$BASS808: deg(\"<[0 ~ ~ 0 ~ ~ 0 ~] [0 ~ ~ 0 ~ ~ 3 ~] [-2 ~ ~ -2 ~ ~ -2 ~] [-2 ~ ~ -1 ~ ~ 0 ~]>\")\n  .scale(KEY).oct(-1).i(\"808\").gain(1.0)\n\n$BELLS: deg(\"<[7 ~ 10 ~ 12 ~ 10 ~] [7 ~ 8 ~ 10 ~ ~ ~]>\")\n  .when(\"5-16\")\n  .scale(KEY).oct(1).i(\"bell\").delay(0.4).room(0.4).pan(0.7).gain(0.45)\n\n$PAD: deg(\"<0,2,4 -2,0,2>\").unless(\"1-4\").scale(KEY).oct(1).i(\"pad\").lpf(1600).room(0.6).gain(0.32)\n"
+  }
+]

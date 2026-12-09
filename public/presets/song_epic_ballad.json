@@ -1,0 +1,77 @@
+[
+  {
+    "text": "bpm(84)\nsong(\n  [4, \"intro\"],\n  [8, \"verse\"],\n  [8, \"chorus\"],\n  [8, \"verse2\"],\n  [8, \"chorus2\"],\n  [8, \"solo\"],\n  [8, \"finale\"],\n  [4, \"outro\"]\n)\nconst KEY = scale(\"e\", \"minor\", 1)\nconst PROG = \"0 5 2 6\"\n"
+  },
+  {
+    "lang:pl": "// Bicie z jednej stałej: akustyk gra całość, bas bierze tylko bicia w dół i najniższy dźwięk.",
+    "lang:en": "// The strum is one constant: the acoustic plays all of it, the bass takes just the down-strums, lowest note.",
+    "lang:de": "// Das Strumming ist eine Konstante: die Akustikgitarre spielt alles, der Bass nimmt nur die Abschläge, tiefster Ton.",
+    "lang:es": "// El rasgueo es una constante: la acústica toca todo, el bajo toma solo los rasgueos hacia abajo, nota más grave.",
+    "lang:fr": "// Le strumming est une constante : l'acoustique joue tout, la basse ne prend que les coups vers le bas, note la plus grave.",
+    "lang:pt": "// O strumming é uma constante: a acústica toca tudo, o baixo pega só as batidas para baixo, nota mais grave.",
+    "lang:eo": "// La strum-ado estas unu konstanto: la akustika gitaro ludas ĉion, la baso prenas nur la malsupren-frapojn, plej malaltan tonon."
+  },
+  {
+    "text": "\nconst BALLAD = strum(PROG, \"folk\")\n\n"
+  },
+  {
+    "lang:pl": "// EPICKA BALLADA ROCKOWA — 56 taktów = 2:40 @ 84 BPM",
+    "lang:en": "// EPIC ROCK BALLAD — 56 bars = 2:40 @ 84 BPM",
+    "lang:de": "// EPISCHE ROCKBALLADE — 56 Takte = 2:40 @ 84 BPM",
+    "lang:es": "// BALADA DE ROCK ÉPICA — 56 compases = 2:40 @ 84 BPM",
+    "lang:fr": "// BALLADE ROCK ÉPIQUE — 56 mesures = 2:40 @ 84 BPM",
+    "lang:pt": "// BALADA DE ROCK ÉPICA — 56 compassos = 2:40 @ 84 BPM",
+    "lang:eo": "// EPOPEECA ROKBALADO — 56 taktoj = 2:40 @ 84 BPM"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Od akustyka, przez refren ze smyczkami, aż po finał z przesterem.",
+    "lang:en": "// From the acoustic guitar, through a chorus with strings, to a distorted finale.",
+    "lang:de": "// Von der Akustikgitarre über einen Refrain mit Streichern bis zu einem verzerrten Finale.",
+    "lang:es": "// De la guitarra acústica, pasando por un estribillo con cuerdas, a un final distorsionado.",
+    "lang:fr": "// De la guitare acoustique, en passant par un refrain avec cordes, jusqu'à un final saturé.",
+    "lang:pt": "// Da guitarra acústica, passando por um refrão com cordas, até um final distorcido.",
+    "lang:eo": "// De la akustika gitaro, tra refreno kun kordoj, ĝis distordita finalo."
+  },
+  {
+    "text": "\n\n$KICK: s({\n  verse2: \"[bd ~ ~ ~ ~ ~ bd ~]\",\n  chorus: \"[bd ~ ~ ~ ~ ~ bd ~]\",\n  chorus2: \"[bd ~ ~ ~ bd ~ bd ~]\",\n  solo: \"[bd ~ ~ ~ bd ~ bd ~]\",\n  finale: \"[bd ~ bd ~ bd ~ bd ~]\",\n  _: \"~\"\n}).duck(0.25).gain(0.92)\n\n$SNARE: s({\n  chorus: \"[~ ~ ~ ~ sd ~ ~ ~]\",\n  chorus2: \"[~ ~ ~ ~ sd ~ ~ ~]\",\n  solo: \"[~ ~ sd ~ ~ ~ sd ~]\",\n  finale: \"[~ ~ sd ~ ~ ~ sd sd]\",\n  _: \"~\"\n}).room(0.4).gain(0.7)\n\n$HAT: s(\"[hh hh hh hh]*2\").only(\"verse2\", \"chorus2\", \"solo\", \"finale\").pan(0.35).gain(0.2)\n\n$ACOUSTIC: deg(BALLAD)\n  .skip(\"finale\", \"solo\")\n  .scale(KEY).i(\"guitar\").chord(\"guitar\").amp(\"acoustic\").cab(\"acoustic\")\n  .spread(0.5).room(0.35).gain(0.85)\n\n"
+  },
+  {
+    "lang:pl": "// Gitara elektryczna w finale: te same bicia, ale w przesterze",
+    "lang:en": "// The electric guitar in the finale: the same strums, but distorted",
+    "lang:de": "// Die E-Gitarre im Finale: dieselben Schläge, aber verzerrt",
+    "lang:es": "// La guitarra eléctrica en el final: los mismos rasgueos, pero distorsionados",
+    "lang:fr": "// La guitare électrique dans le final : les mêmes coups, mais saturés",
+    "lang:pt": "// A guitarra elétrica no final: as mesmas batidas, mas distorcidas",
+    "lang:eo": "// La elektra gitaro en la finalo: la samaj frapoj, sed distorditaj"
+  },
+  {
+    "text": "\n$ELECTRIC: deg(BALLAD)\n  .only(\"finale\", \"outro\")\n  .scale(KEY).i(\"guitar\").chord(\"power\").amp(\"jcm800\").cab(\"green\").pickup(\"bridge\")\n  .drive(0.7).pm(0.2).spread(0.3).pan(0.3).gain(0.55)\n\n$BASS: deg(BALLAD.match(\"D\").lowest())\n  .skip(\"intro\")\n  .scale(KEY).oct(-1).i(\"bass\").lpf(650).gain(0.78)\n\n$STRINGS: deg(PROG).chord(\"triad\")\n  .only(\"chorus\", \"chorus2\", \"finale\", \"outro\")\n  .scale(KEY).oct(1).i(\"strings\").lpf(2400).room(0.6).gain(0.34)\n\n"
+  },
+  {
+    "lang:pl": "// Melodia refrenu — @2 i @3 wydłużają nuty tak, jak się je śpiewa",
+    "lang:en": "// The chorus melody — @2 and @3 stretch the notes the way you would sing them",
+    "lang:de": "// Die Refrainmelodie — @2 und @3 dehnen die Noten, so wie man sie singen würde",
+    "lang:es": "// La melodía del estribillo: @2 y @3 estiran las notas como al cantarlas",
+    "lang:fr": "// La mélodie du refrain — @2 et @3 étirent les notes comme on les chanterait",
+    "lang:pt": "// A melodia do refrão — @2 e @3 esticam as notas como se cantaria",
+    "lang:eo": "// La refrena melodio — @2 kaj @3 streĉas la notojn kiel oni kantus ilin"
+  },
+  {
+    "text": "\n$LEAD: deg(\"<[4@2 4 5] [7@3 5] [4@2 2 4] [0@4] [4@2 4 5] [7@2 9@2] [11@3 9] [7@4]>\")\n  .only(\"chorus\", \"chorus2\", \"finale\")\n  .scale(KEY).oct(1).i(\"violin\").vib(0.35).room(0.5).pan(0.6).gain(0.42)\n\n"
+  },
+  {
+    "lang:pl": "// Solo gitarowe: bendy, wibrato i slide",
+    "lang:en": "// The guitar solo: bends, vibrato and slides",
+    "lang:de": "// Das Gitarrensolo: Bends, Vibrato und Slides",
+    "lang:es": "// El solo de guitarra: bends, vibrato y slides",
+    "lang:fr": "// Le solo de guitare : bends, vibrato et slides",
+    "lang:pt": "// O solo de guitarra: bends, vibrato e slides",
+    "lang:eo": "// La gitara solo: bendoj, vibrato kaj glitoj"
+  },
+  {
+    "text": "\n$SOLO: deg(\"<[4/7 ~ 7v ~] [9b ~ 7 ~] [11 ~ 9b 7] [7v@4] [4 7 9 11] [12b ~ 11 ~] [9 7 4 ~] [7v@4]>\")\n  .only(\"solo\")\n  .scale(KEY).oct(1).i(\"guitar\").amp(\"5150\").cab(\"v30\").pickup(\"neck\")\n  .drive(0.8).delay(0.35).room(0.4).pan(0.65).gain(0.52)\n\n$PIANO: deg(arp(PROG, \"piano\"))\n  .only(\"intro\", \"verse\", \"verse2\")\n  .scale(KEY).oct(1).i(\"piano\").delay(0.3).room(0.5).pan(0.4).gain(0.5)\n\n$CRASH: s(\"cr\").when(\"13, 21, 37, 53\").gain(0.6)\n"
+  }
+]

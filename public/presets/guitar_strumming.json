@@ -1,0 +1,209 @@
+[
+  {
+    "text": "bpm(112)\nsong(\n  [8, \"p1_down_vs_up\"],\n  [8, \"p2_island_campfire\"],\n  [8, \"p3_folk_ballad\"],\n  [8, \"p4_reggae_skank\"],\n  [8, \"p5_funk_16th\"],\n  [8, \"p6_country_train\"],\n  [8, \"p7_spanish_rumba\"],\n  [8, \"p8_punk_drive\"],\n  [8, \"p9_metal_gallop\"]\n)\n\nconst KEY = scale(\"g\", \"major\", 2)\nconst BASS_KEY = scale(\"g\", \"major\", 1)\n\n// =========================================================================\n"
+  },
+  {
+    "lang:pl": "// GITAROWE STRUMMING PATTERNY (72 TAKTY = 2m 34s @ 112 BPM)",
+    "lang:en": "// GUITAR STRUMMING PATTERNS (72 BARS = 2m 34s @ 112 BPM)",
+    "lang:eo": "// GITARAJ BAT-ŜABLONOJ (72 TAKTOJ = 2m 34s @ 112 BPM)",
+    "lang:de": "// GITARREN-STRUMMING-PATTERNS (72 TAKTE = 2m 34s @ 112 BPM)",
+    "lang:es": "// PATRONES DE RASGUEO DE GUITARRA (72 COMPASES = 2m 34s @ 112 BPM)",
+    "lang:fr": "// MOTIFS DE RYTHMIQUE GUITARE (72 MESURES = 2m 34s @ 112 BPM)",
+    "lang:pt": "// PADRÕES DE BATIDA DE GUITARRA (72 COMPASSOS = 2m 34s @ 112 BPM)"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// D = uderzenie z gory (bas -> wysokie struny, mocniejszy akcent)",
+    "lang:en": "// D = down-strum (bass -> treble strings, stronger accent)",
+    "lang:eo": "// D = malsupren-bato (basaj -> altaj kordoj, pli forta akcento)",
+    "lang:de": "// D = Abschlag (Bass -> Diskantsaiten, stärkerer Akzent)",
+    "lang:es": "// D = rasgueo hacia abajo (graves -> agudas, acento más firme)",
+    "lang:fr": "// D = coup vers le bas (graves -> aiguës, accent plus marqué)",
+    "lang:pt": "// D = batida para baixo (graves -> agudas, acento mais forte)"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// U = uderzenie z dolu (wysokie -> basowe struny, lzejsze i jasniejsze)",
+    "lang:en": "// U = up-strum (treble -> bass strings, lighter & brighter)",
+    "lang:eo": "// U = supren-bato (altaj -> basaj kordoj, pli leĝera kaj hela)",
+    "lang:de": "// U = Aufschlag (Diskant -> Basssaiten, leichter & heller)",
+    "lang:es": "// U = rasgueo hacia arriba (agudas -> graves, más ligero y brillante)",
+    "lang:fr": "// U = coup vers le haut (aiguës -> graves, plus léger et brillant)",
+    "lang:pt": "// U = batida para cima (agudas -> graves, mais leve e brilhante)"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Skladnia dziala bezposrednio w deg(\"0D 0U 4U 4D\") oraz w strum(\"<0 4 5 3>\", \"styl\")",
+    "lang:en": "// Syntax works directly in deg(\"0D 0U 4U 4D\") as well as strum(\"<0 4 5 3>\", \"style\")",
+    "lang:eo": "// Sintakso funkcias rekte en deg(\"0D 0U 4U 4D\") kaj en strum(\"<0 4 5 3>\", \"stilo\")",
+    "lang:de": "// Die Syntax funktioniert direkt in deg(\"0D 0U 4U 4D\") sowie in strum(\"<0 4 5 3>\", \"Stil\")",
+    "lang:es": "// La sintaxis funciona directo en deg(\"0D 0U 4U 4D\") y en strum(\"<0 4 5 3>\", \"estilo\")",
+    "lang:fr": "// Fonctionne directement dans deg(\"0D 0U 4U 4D\") comme dans strum(\"<0 4 5 3>\", \"style\")",
+    "lang:pt": "// A sintaxe funciona direto em deg(\"0D 0U 4U 4D\") e em strum(\"<0 4 5 3>\", \"estilo\")"
+  },
+  {
+    "text": "\n// =========================================================================\n\n"
+  },
+  {
+    "lang:pl": "// SEKCJA RYTMICZNA DOPASOWANA DO KAZDEGO STYLU BICIA",
+    "lang:en": "// RHYTHM SECTION ADAPTED TO EVERY STRUMMING STYLE",
+    "lang:eo": "// RITMA SEKCIO ADAPTITA AL ĈIU BAT-STILO",
+    "lang:de": "// RHYTHMUSGRUPPE PASSEND ZU JEDEM STRUMMING-STIL",
+    "lang:es": "// SECCIÓN RÍTMICA ADAPTADA A CADA ESTILO DE RASGUEO",
+    "lang:fr": "// SECTION RYTHMIQUE ADAPTÉE À CHAQUE STYLE DE JEU",
+    "lang:pt": "// COZINHA RÍTMICA ADAPTADA A CADA ESTILO DE BATIDA"
+  },
+  {
+    "text": "\n$KICK: s({\n  p1_down_vs_up:      \"<[bd ~ ~ ~ ~ ~ ~ ~]!3 [bd ~ ~ ~ ~ ~ bd ~]>\",\n  p2_island_campfire: \"<[bd ~ ~ ~ bd ~ ~ ~]!3 [bd ~ ~ bd ~ ~ bd ~]>\",\n  p3_folk_ballad:     \"<[bd ~ ~ bd ~ ~ ~ ~]!3 [bd ~ ~ bd ~ ~ bd ~]>\",\n  p4_reggae_skank:    \"<[~ ~ ~ ~ bd ~ ~ ~]!3 [~ ~ ~ ~ bd ~ bd ~]>\",\n  p5_funk_16th:       \"<[bd ~ ~ ~ ~ ~ bd ~ ~ ~ bd ~ ~ ~ ~ ~]!3 [bd ~ ~ bd ~ ~ bd ~]>\",\n  p6_country_train:   \"<[bd ~ bd ~]!3 [bd ~ bd bd]>\",\n  p7_spanish_rumba:   \"<[bd ~ ~ bd ~ ~ bd ~]!3 [bd ~ ~ bd ~ bd ~ bd]>\",\n  p8_punk_drive:      \"<[bd ~ ~ bd ~ bd ~ ~]!3 [bd bd ~ bd ~ bd bd ~]>\",\n  p9_metal_gallop:    \"<[bk [bk bk] ~ bk [bk bk] ~ bk [bk bk]]!3 [bk*8]>\"\n}).duck({\n  p1_down_vs_up: 0.14, p2_island_campfire: 0.18, p3_folk_ballad: 0.20,\n  p4_reggae_skank: 0.22, p5_funk_16th: 0.26, p9_metal_gallop: 0.30,\n  _: 0.22\n}).gain({\n  p1_down_vs_up: 0.52, p2_island_campfire: 0.62, p3_folk_ballad: 0.64,\n  p4_reggae_skank: 0.66, p7_spanish_rumba: 0.60, _: 0.80\n})\n\n$SNARE: s({\n  p1_down_vs_up:      \"<[~ ~ ~ ~ rs ~ ~ ~]!7 [~ ~ ~ ~ rs ~ ~ rs]>\",\n  p2_island_campfire: \"<[~ ~ ~ ~ rs ~ ~ ~]!3 [~ ~ ~ ~ rs ~ t1 t2]>\",\n  p3_folk_ballad:     \"<[~ ~ ~ ~ sd ~ ~ ~]!3 [~ ~ ~ ~ sd ~ t1 t2]>\",\n  p4_reggae_skank:    \"<[~ ~ ~ ~ sd ~ ~ ~]!3 [~ ~ ~ ~ sd ~ cp ~]>\",\n  p5_funk_16th:       \"<[~ ~ ~ ~ sd ~ ~ ~ ~ sd ~ ~ sd ~ ~ ~]!3 [~ sd ~ sd t1 t2 sd sd]>\",\n  p6_country_train:   \"<[~ sd ~ sd]!3 [~ sd sd sd]>\",\n  p7_spanish_rumba:   \"<[~ ~ cp ~ ~ t1 ~ t2]!3 [~ cp ~ t1 t2 t3 cp ~]>\",\n  p8_punk_drive:      \"<[~ sd ~ sd]!3 [~ sd ~ t1 t2 t3 sd sd]>\",\n  p9_metal_gallop:    \"<[~ sd ~ sd]!3 [t1 t1 t2 t2 sd sd sd sd]>\"\n}).room({\n  p1_down_vs_up: 0.30, p2_island_campfire: 0.35, p3_folk_ballad: 0.45,\n  p4_reggae_skank: 0.48, p7_spanish_rumba: 0.38, _: 0.24\n}).gain({\n  p1_down_vs_up: 0.36, p2_island_campfire: 0.46, p7_spanish_rumba: 0.48, _: 0.68\n})\n\n$CYM: s({\n  p1_down_vs_up:      \"<~!4 [~ hh]*4!4>\",\n  p2_island_campfire: \"<[cr ~ ~ ~] [~ hh]*4!3 [cr ~ ~ ~] [~ hh]*4!2 [~ hh ~ oh]>\",\n  p3_folk_ballad:     \"<[cr ~ ~ ~] [hh ~ hh oh]*2!3 [cr ~ ~ ~] [~ rd]*4!3>\",\n  p4_reggae_skank:    \"<[hh hh hh oh]*4!3 [cr ~ hh oh hh hh hh oh]>\",\n  p5_funk_16th:       \"<[hh ~ hh hh hh oh hh ~]*2!3 [hh hh oh hh]*4>\",\n  p6_country_train:   \"<[hh hh oh hh]*4!3 [rd ~ oh ~]*4>\",\n  p7_spanish_rumba:   \"<[hh ~ hh oh hh ~ hh ~]*2!3 [hh oh hh oh]*4>\",\n  p8_punk_drive:      \"<[cr oh*7] oh*8!3 [cr rd*7] rd*8!2 [rd*6 cr ch]>\",\n  p9_metal_gallop:    \"<[cr,rd] rd*7 rd*8!2 [cr,ch] ch*4 rd*4 [cr,rd] rd*7 ch*4 [cr ch]>\"\n}).pan(pingpong(0.32, 0.68)).gain({\n  p1_down_vs_up: 0.16, p2_island_campfire: 0.22, p3_folk_ballad: 0.22, _: 0.28\n})\n\n$BASS: deg({\n  p1_down_vs_up:      \"<[0 ~ ~ ~] [4 ~ ~ ~] [5 ~ ~ ~] [3 ~ ~ ~]>\",\n  p2_island_campfire: \"<[0 ~ ~ 0 ~ ~ ~ ~] [4 ~ ~ 4 ~ ~ ~ ~] [5 ~ ~ 5 ~ ~ ~ ~] [3 ~ ~ 3 ~ ~ ~ ~]>\",\n  p3_folk_ballad:     \"<[0 ~ ~ 0 ~ ~ 4 ~] [5 ~ ~ 5 ~ ~ 2 ~] [3 ~ ~ 3 ~ ~ 0 ~] [4 ~ ~ 4 ~ ~ ~ ~]>\",\n  p4_reggae_skank:    \"<[~ ~ 5 ~ ~ 5 ~ ~] [~ ~ 5 ~ 7 ~ ~ ~] [~ ~ 3 ~ ~ 3 ~ ~] [~ ~ 4 ~ 6 ~ ~ ~]>\",\n  p5_funk_16th:       \"<[5 ~ 12 ~ 5 12 ~ 9] [3 ~ 10 ~ 3 10 ~ 7] [0 ~ 7 ~ 0 7 ~ 4] [4 ~ 11 ~ 4 9 ~ 7]>\",\n  p6_country_train:   \"<[0 ~ 4 ~ 0 ~ 4 ~] [0 ~ 4 ~ 0 ~ 2 ~] [3 ~ 7 ~ 3 ~ 7 ~] [4 ~ 8 ~ 4 ~ 6 ~]>\",\n  p7_spanish_rumba:   \"<[-2 ~ ~ 2 ~ -2 ~ ~] [3 ~ ~ 7 ~ 3 ~ ~] [4 ~ ~ 8 ~ 4 ~ ~] [-2 ~ ~ 2 ~ 4 ~ ~]>\",\n  p8_punk_drive:      \"<[0*8] [4*8] [5*8] [3*8]>\",\n  p9_metal_gallop:    \"<[-2 [-2 -2]]*4 [3 [3 3]]*4 [4 [4 4]]*4 [-2 [-2 -2]]*2 [3 3 4 4]>\"\n}).scale(BASS_KEY).i(\"bass\").lpf({\n  p5_funk_16th: 1150, p8_punk_drive: 1100, p9_metal_gallop: 1200, _: 760\n}).pm({\n  p9_metal_gallop: 0.45, _: 0.1\n}).gain({\n  p1_down_vs_up: 0.48, p4_reggae_skank: 0.62, _: 0.56\n})\n\n"
+  },
+  {
+    "lang:pl": "// SUBTELNE TLO DO BALLADY I REFLEKSYJNYCH SEKCJI",
+    "lang:en": "// SUBTLE BACKGROUND PAD FOR BALLAD & REFLECTIVE SECTIONS",
+    "lang:eo": "// SUBTILA FONO POR BALADO KAJ REFLEKSAJ SEKCIOJ",
+    "lang:de": "// DEZENTES HINTERGRUND-PAD FÜR BALLADEN & RUHIGE TEILE",
+    "lang:es": "// COLCHÓN SUTIL PARA BALADAS Y SECCIONES TRANQUILAS",
+    "lang:fr": "// NAPPE DISCRÈTE POUR BALLADES ET PASSAGES CALMES",
+    "lang:pt": "// FUNDO SUAVE PARA BALADAS E SEÇÕES CALMAS"
+  },
+  {
+    "text": "\n$PAD: deg({\n  p3_folk_ballad:   \"<0,2,4 5,7,9 3,5,7 4,6,8>\",\n  p7_spanish_rumba: \"<-2,0,2 3,5,7 4,6,8 -2,0,2>\",\n  _:                \"~\"\n}).scale(KEY).i(\"strings\").lpf(1650).room(0.55).gain(0.20)\n\n// =========================================================================\n"
+  },
+  {
+    "lang:pl": "// GLOWNA GITARA RYTMICZNA — BEZPOSREDNIA ZMIANA BICIA (D vs U) & WZORY",
+    "lang:en": "// MAIN RHYTHM GUITAR — EXPLICIT D vs U STRUMS & PATTERNS",
+    "lang:eo": "// ĈEFA RITMA GITARO — REKTA ŜANĜO DE D kontraŭ U & ŜABLONOJ",
+    "lang:de": "// HAUPT-RHYTHMUSGITARRE — DIREKTER D- vs. U-WECHSEL & MUSTER",
+    "lang:es": "// GUITARRA RÍTMICA PRINCIPAL — CAMBIO D vs U Y PATRONES",
+    "lang:fr": "// GUITARE RYTHMIQUE PRINCIPALE — ALTERNANCE D vs U & MOTIFS",
+    "lang:pt": "// GUITARRA BASE PRINCIPAL — ALTERNÂNCIA D vs U E PADRÕES"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Zobacz jak w p1 wpisane sa recznie \"0D 0U 4D 4U\", a dalej gotowe strum(...)",
+    "lang:en": "// Notice p1 uses manual \"0D 0U 4D 4U\", followed by built-in strum(...) presets",
+    "lang:eo": "// Vidu ke p1 uzas manan \"0D 0U 4D 4U\", kaj poste pretajn strum(...)",
+    "lang:de": "// In p1 stehen manuelle \"0D 0U 4D 4U\", danach fertige strum(...)-Muster",
+    "lang:es": "// Mira cómo p1 usa \"0D 0U 4D 4U\" manual y luego patrones strum(...) listos",
+    "lang:fr": "// Voyez p1 écrit à la main \"0D 0U 4D 4U\", puis les motifs prêts strum(...)",
+    "lang:pt": "// Veja que p1 usa \"0D 0U 4D 4U\" manual e depois padrões prontos de strum(...)"
+  },
+  {
+    "text": "\n// =========================================================================\n$STRUM_GTR: deg({\n  "
+  },
+  {
+    "lang:pl": "// 1. Porownanie: 4 takty D/U osobno (D-D vs U-U) + 4 takty naprzemiennie D-U",
+    "lang:en": "// 1. Comparison: 4 bars of D-D vs U-U isolated + 4 bars alternating D-U",
+    "lang:eo": "// 1. Komparo: 4 taktoj D-D kontraŭ U-U aparte + 4 taktoj alterne D-U",
+    "lang:de": "// 1. Vergleich: 4 Takte D-D vs. U-U getrennt + 4 Takte abwechselnd D-U",
+    "lang:es": "// 1. Comparación: 4 compases D-D vs U-U aislados + 4 compases alternando D-U",
+    "lang:fr": "// 1. Comparaison : 4 mes. D-D vs U-U séparés + 4 mes. alternés D-U",
+    "lang:pt": "// 1. Comparação: 4 comp. D-D vs U-U separados + 4 comp. alternando D-U"
+  },
+  {
+    "text": "\n  p1_down_vs_up:      \"<[0D ~ 0D ~] [0U ~ 0U ~] [4D ~ 4D ~] [4U ~ 4U ~] [0D ~ 0U ~ 0D ~ 0U ~] [4D ~ 4U ~ 4D ~ 4U ~] [5D ~ 5U ~ 5D ~ 5U ~] [3D ~ 3U ~ 3D ~ 3U ~]>\",\n  "
+  },
+  {
+    "lang:pl": "// 2. Ogniskowy Island / Campfire (D - D U - U D U)",
+    "lang:en": "// 2. Island / Campfire strum (D - D U - U D U)",
+    "lang:eo": "// 2. Tendara / Insula batado (D - D U - U D U)",
+    "lang:de": "// 2. Lagerfeuer / Island-Strum (D - D U - U D U)",
+    "lang:es": "// 2. Rasgueo Island / Fogata (D - D U - U D U)",
+    "lang:fr": "// 2. Rythme Island / Feu de camp (D - D U - U D U)",
+    "lang:pt": "// 2. Batida Island / Fogueira (D - D U - U D U)"
+  },
+  {
+    "text": "\n  p2_island_campfire: strum(\"<0 4 5 3>\", \"island\"),\n  "
+  },
+  {
+    "lang:pl": "// 3. Folk Ballad z bogatym akordem add9 (D - D U D U D U)",
+    "lang:en": "// 3. Folk Ballad with lush add9 voicings (D - D U D U D U)",
+    "lang:eo": "// 3. Folka balado kun riĉa akordo add9 (D - D U D U D U)",
+    "lang:de": "// 3. Folk-Ballade mit vollem add9-Akkord (D - D U D U D U)",
+    "lang:es": "// 3. Balada folk con rico acorde add9 (D - D U D U D U)",
+    "lang:fr": "// 3. Ballade folk avec riches accords add9 (D - D U D U D U)",
+    "lang:pt": "// 3. Balada folk com acorde rico add9 (D - D U D U D U)"
+  },
+  {
+    "text": "\n  p3_folk_ballad:     strum(\"<0 5 3 4>\", \"folk\"),\n  "
+  },
+  {
+    "lang:pl": "// 4. Reggae Skank: same chrupkie uderzenia od dolu na \"i\" (~ U ~ U ~ U ~ U)",
+    "lang:en": "// 4. Reggae Skank: crisp off-beat up-strums only (~ U ~ U ~ U ~ U)",
+    "lang:eo": "// 4. Regea skanko: nur freŝaj supraj batoj sur la \"kaj\" (~ U ~ U ~ U ~ U)",
+    "lang:de": "// 4. Reggae-Skank: knackige Aufschläge nur auf den Off-Beats (~ U ~ U ~ U ~ U)",
+    "lang:es": "// 4. Reggae Skank: rasgueos secos arriba a contratiempo (~ U ~ U ~ U ~ U)",
+    "lang:fr": "// 4. Reggae Skank : coups secs vers le haut à contretemps (~ U ~ U ~ U ~ U)",
+    "lang:pt": "// 4. Reggae Skank: batidas secas para cima no contratempo (~ U ~ U ~ U ~ U)"
+  },
+  {
+    "text": "\n  p4_reggae_skank:    strum(\"<5 5 3 4>\", \"reggae\"),\n  "
+  },
+  {
+    "lang:pl": "// 5. Funk 16th Syncopated Chop (D U ~ U ~ U D U)",
+    "lang:en": "// 5. Funk 16th Syncopated Chop (D U ~ U ~ U D U)",
+    "lang:eo": "// 5. Funka 16-ona sinkopa hakado (D U ~ U ~ U D U)",
+    "lang:de": "// 5. Funk 16tel-Synkopen-Chop (D U ~ U ~ U D U)",
+    "lang:es": "// 5. Funk 16th sincopado (D U ~ U ~ U D U)",
+    "lang:fr": "// 5. Funk 16th syncopé (D U ~ U ~ U D U)",
+    "lang:pt": "// 5. Funk em semicolcheias sincopado (D U ~ U ~ U D U)"
+  },
+  {
+    "text": "\n  p5_funk_16th:       strum(\"<5 3 0 4>\", \"funk\"),\n  "
+  },
+  {
+    "lang:pl": "// 6. Country Boom-Chick (D ~ D U D ~ D U)",
+    "lang:en": "// 6. Country Boom-Chick (D ~ D U D ~ D U)",
+    "lang:eo": "// 6. Kontrea Boom-Chick (D ~ D U D ~ D U)",
+    "lang:de": "// 6. Country Boom-Chick (D ~ D U D ~ D U)",
+    "lang:es": "// 6. Country Boom-Chick (D ~ D U D ~ D U)",
+    "lang:fr": "// 6. Country Boom-Chick (D ~ D U D ~ D U)",
+    "lang:pt": "// 6. Country Boom-Chick (D ~ D U D ~ D U)"
+  },
+  {
+    "text": "\n  p6_country_train:   strum(\"<0 0 3 4>\", \"country\"),\n  "
+  },
+  {
+    "lang:pl": "// 7. Spanish Rumba (wlasny wzor D ~ U ~ D U ~ U na progresji Em -> C -> D -> Em)",
+    "lang:en": "// 7. Spanish Rumba (custom D ~ U ~ D U ~ U pattern over Em -> C -> D -> Em)",
+    "lang:eo": "// 7. Hispana rumbo (propra ŝablono D ~ U ~ D U ~ U sur Em -> C -> D -> Em)",
+    "lang:de": "// 7. Spanische Rumba (eigenes D ~ U ~ D U ~ U über Em -> C -> D -> Em)",
+    "lang:es": "// 7. Rumba española (patrón D ~ U ~ D U ~ U sobre Em -> C -> D -> Em)",
+    "lang:fr": "// 7. Rumba espagnole (motif D ~ U ~ D U ~ U sur Em -> C -> D -> Em)",
+    "lang:pt": "// 7. Rumba espanhola (padrão D ~ U ~ D U ~ U sobre Em -> C -> D -> Em)"
+  },
+  {
+    "text": "\n  p7_spanish_rumba:   strum(\"<-2 3 4 -2>\", \"D ~ U ~ D U ~ U\"),\n  "
+  },
+  {
+    "lang:pl": "// 8. Punk / Alt-Rock Drive (D ~ D D U D U D)",
+    "lang:en": "// 8. Punk / Alt-Rock Drive (D ~ D D U D U D)",
+    "lang:eo": "// 8. Punka / Alt-roka impeto (D ~ D D U D U D)",
+    "lang:de": "// 8. Punk / Alt-Rock Drive (D ~ D D U D U D)",
+    "lang:es": "// 8. Impulso Punk / Alt-Rock (D ~ D D U D U D)",
+    "lang:fr": "// 8. Drive Punk / Alt-Rock (D ~ D D U D U D)",
+    "lang:pt": "// 8. Pegada Punk / Alt-Rock (D ~ D D U D U D)"
+  },
+  {
+    "text": "\n  p8_punk_drive:      strum(\"<0 4 5 3>\", \"punk\"),\n  "
+  },
+  {
+    "lang:pl": "// 9. Metal Alternate Picking Gallop (D [D U] D [D U])",
+    "lang:en": "// 9. Metal Alternate Picking Gallop (D [D U] D [D U])",
+    "lang:eo": "// 9. Metala alterna plukgalopo (D [D U] D [D U])",
+    "lang:de": "// 9. Metal Alternate-Picking-Galopp (D [D U] D [D U])",
+    "lang:es": "// 9. Galope Metal de púa alterna (D [D U] D [D U])",
+    "lang:fr": "// 9. Galop Metal en aller-retour (D [D U] D [D U])",
+    "lang:pt": "// 9. Galope Metal em palhetada alternada (D [D U] D [D U])"
+  },
+  {
+    "text": "\n  p9_metal_gallop:    strum(\"<-2 3 4 -2>\", \"metal\")\n}).scale(KEY).i(\"guitar\")\n  .amp({\n    p4_reggae_skank: \"clean\", p5_funk_16th: \"clean\", p6_country_train: \"crunch\",\n    p8_punk_drive: \"jcm800\", p9_metal_gallop: \"5150\", _: \"acoustic\"\n  })\n  .cab({\n    p4_reggae_skank: \"combo\", p5_funk_16th: \"combo\", p6_country_train: \"combo\",\n    p8_punk_drive: \"green\", p9_metal_gallop: \"v30\", _: \"acoustic\"\n  })\n  .pickup({\n    p4_reggae_skank: \"neck\", p5_funk_16th: \"mid\", p6_country_train: \"bridge\",\n    p8_punk_drive: \"bridge\", p9_metal_gallop: \"bridge\", _: \"mid\"\n  })\n  .chord({\n    p3_folk_ballad: \"add9\", p4_reggae_skank: \"triad\", p5_funk_16th: \"7th\",\n    p8_punk_drive: \"power\", p9_metal_gallop: \"power\", _: \"guitar\"\n  })\n  .spread({\n    p1_down_vs_up: 0.68, p2_island_campfire: 0.56, p3_folk_ballad: 0.64,\n    p4_reggae_skank: 0.42, p5_funk_16th: 0.36, p6_country_train: 0.50,\n    p7_spanish_rumba: 0.68, p8_punk_drive: 0.42, p9_metal_gallop: 0.25\n  })\n  .gate({\n    p4_reggae_skank: 0.32, p5_funk_16th: 0.52, p9_metal_gallop: 0.78, _: 0.92\n  })\n  .pm({\n    p5_funk_16th: 0.22, p8_punk_drive: 0.14, p9_metal_gallop: 0.76, _: 0.04\n  })\n  .drive({\n    p6_country_train: 0.32, p8_punk_drive: 0.62, p9_metal_gallop: 0.82, _: 0.06\n  })\n  .screamer({ p9_metal_gallop: 0.72, _: 0 })\n  .comp({ p2_island_campfire: 0.35, p5_funk_16th: 0.80, p6_country_train: 0.65, _: 0.2 })\n  .wah({ p5_funk_16th: 3.4, _: 0 })\n  .chorus({ p3_folk_ballad: 0.34, _: 0 })\n  .tremolo({ p6_country_train: 3.6, _: 0 })\n  .delay({ p4_reggae_skank: 0.44, p6_country_train: 0.30, p7_spanish_rumba: 0.18, _: 0.10 })\n  .room({\n    p1_down_vs_up: 0.34, p2_island_campfire: 0.32, p3_folk_ballad: 0.46,\n    p4_reggae_skank: 0.34, p7_spanish_rumba: 0.36, _: 0.20\n  })\n  .gain(slider(0.64, 0, 1.2))\n"
+  }
+]

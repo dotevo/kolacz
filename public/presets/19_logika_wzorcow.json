@@ -1,0 +1,233 @@
+[
+  {
+    "text": "bpm(100)\nsongBars(8)\nconst KEY = scale(\"c\", \"major\", 2)\n\n// =========================================================================\n"
+  },
+  {
+    "lang:pl": "// 13. LOGIKA WZORCOW: and / or / xor / not oraz filtry",
+    "lang:en": "// 13. PATTERN LOGIC: and / or / xor / not & FILTER CHAINS",
+    "lang:eo": "// 13. LOGIKO DE ŜABLONOJ: and / or / xor / not KAJ FILTRILOJ",
+    "lang:de": "// 13. PATTERN-LOGIK: and / or / xor / not & FILTER-METHODEN",
+    "lang:es": "// 13. LÓGICA DE PATRONES: and / or / xor / not Y FILTROS",
+    "lang:fr": "// 13. LOGIQUE DE MOTIFS : and / or / xor / not ET FILTRES",
+    "lang:pt": "// 13. LÓGICA DE PADRÕES: and / or / xor / not E FILTROS"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// (Korzysta ze strum() z lekcji 12 i zmiennych const z lekcji 7.)",
+    "lang:en": "// (Builds on strum() from lesson 12 and const variables from lesson 7.)",
+    "lang:eo": "// (Uzas strum() el leciono 12 kaj const-variablojn el leciono 7.)",
+    "lang:de": "// (Nutzt strum() aus Lektion 12 und const-Variablen aus Lektion 7.)",
+    "lang:es": "// (Usa strum() de la lección 12 y variables const de la lección 7.)",
+    "lang:fr": "// (S'appuie sur strum() de la leçon 12 et const de la leçon 7.)",
+    "lang:pt": "// (Usa strum() da lição 12 e variáveis const da lição 7.)"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Zamiast pisac nowy rytm dla kazdego toru, trzymamy JEDEN styl bicia (STYLE)",
+    "lang:en": "// Instead of writing separate rhythms per track, keep ONE strum pattern (STYLE)",
+    "lang:eo": "// Anstataŭ verki novan ritmon por ĉiu trako, tenu UNU batstilon (STYLE)",
+    "lang:de": "// Statt für jede Spur neu zu schreiben, halten wir EIN Schlagmuster (STYLE)",
+    "lang:es": "// En lugar de escribir ritmos distintos por pista, guarda UN solo rasgueo (STYLE)",
+    "lang:fr": "// Au lieu d'écrire un rythme par piste, gardez UN seul motif (STYLE)",
+    "lang:pt": "// Em vez de escrever um ritmo para cada faixa, guarde UM só padrão (STYLE)"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// i z niego \"wycinamy\" to, co potrzeba. Maska to zwykly wzorzec: x = gra, ~ = cisza.",
+    "lang:en": "// and carve out what each instrument needs. A mask is any pattern: x = play, ~ = rest.",
+    "lang:eo": "// kaj eltranĉas laŭbezone. Masko estas simpla ŝablono: x = ludi, ~ = silento.",
+    "lang:de": "// und schneiden daraus ab, was wir brauchen. Eine Maske nutzt x = Spiel, ~ = Pause.",
+    "lang:es": "// y recorta lo que necesites. Una máscara es un patrón simple: x = suena, ~ = silencio.",
+    "lang:fr": "// et découpez selon le besoin. Un masque est un simple motif : x = joue, ~ = silence.",
+    "lang:pt": "// e recorte o que precisar. A máscara é um padrão simples: x = toca, ~ = silêncio."
+  },
+  {
+    "text": "\n//\n"
+  },
+  {
+    "lang:pl": "//   and(A, maska)    zostaw uderzenia A, ktore wypadaja w masce",
+    "lang:en": "//   and(A, mask)     keep hits from A that align with mask",
+    "lang:eo": "//   and(A, masko)    konservu batojn de A, kiuj trafas en la maskon",
+    "lang:de": "//   and(A, Maske)    behält Schläge aus A, die auf die Maske treffen",
+    "lang:es": "//   and(A, máscara)  conserva los golpes de A que coinciden con la máscara",
+    "lang:fr": "//   and(A, masque)   garde les coups de A qui tombent dans le masque",
+    "lang:pt": "//   and(A, máscara)  mantém as batidas de A que caem na máscara"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   not(A, maska)    A bez uderzen z maski",
+    "lang:en": "//   not(A, mask)     A minus any hits from mask",
+    "lang:eo": "//   not(A, masko)    A sen la batoj de la masko",
+    "lang:de": "//   not(A, Maske)    A ohne die Schläge der Maske",
+    "lang:es": "//   not(A, máscara)  A sin los golpes de la máscara",
+    "lang:fr": "//   not(A, masque)   A sans les coups du masque",
+    "lang:pt": "//   not(A, máscara)  A sem as batidas da máscara"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   or(A, B)         A + uderzenia B tam, gdzie A milczy",
+    "lang:en": "//   or(A, B)         A plus hits from B wherever A rests",
+    "lang:eo": "//   or(A, B)         A + batoj de B tie, kie A silentas",
+    "lang:de": "//   or(A, B)         A plus Schläge aus B dort, wo A pausiert",
+    "lang:es": "//   or(A, B)         A más los golpes de B donde A está en silencio",
+    "lang:fr": "//   or(A, B)         A plus les coups de B là où A se tait",
+    "lang:pt": "//   or(A, B)         A mais as batidas de B onde A está em silêncio"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   xor(A, B)        tylko uderzenia, ktore sa w jednym z dwoch",
+    "lang:en": "//   xor(A, B)        only hits present in one pattern, not both",
+    "lang:eo": "//   xor(A, B)        nur batoj ĉeestantaj en unu el la du",
+    "lang:de": "//   xor(A, B)        nur Schläge, die in genau einem der beiden vorkommen",
+    "lang:es": "//   xor(A, B)        solo golpes presentes en uno de los dos patrones",
+    "lang:fr": "//   xor(A, B)        uniquement les coups présents dans un seul des deux",
+    "lang:pt": "//   xor(A, B)        apenas batidas presentes em exatamente um dos dois"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   A.match(\"D\")     tylko bicia w dol   (\"U\" = tylko w gore)",
+    "lang:en": "//   A.match(\"D\")     down-strums only    (\"U\" = up-strums only)",
+    "lang:eo": "//   A.match(\"D\")     nur malsupraj batoj (\"U\" = nur supraj)",
+    "lang:de": "//   A.match(\"D\")     nur Abschläge       (\"U\" = nur Aufschläge)",
+    "lang:es": "//   A.match(\"D\")     solo golpes abajo   (\"U\" = solo arriba)",
+    "lang:fr": "//   A.match(\"D\")     coups vers le bas   (\"U\" = vers le haut)",
+    "lang:pt": "//   A.match(\"D\")     só batidas p/ baixo (\"U\" = só para cima)"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   A.lowest()       z akordu tylko najnizszy dzwiek (.highest() = najwyzszy)",
+    "lang:en": "//   A.lowest()       lowest note of chord (.highest() = top note)",
+    "lang:eo": "//   A.lowest()       nur la plej malalta noto el akordo (.highest() = plej alta)",
+    "lang:de": "//   A.lowest()       tiefster Akkordton (.highest() = höchster Ton)",
+    "lang:es": "//   A.lowest()       nota más grave del acorde (.highest() = más aguda)",
+    "lang:fr": "//   A.lowest()       note la plus grave de l'accord (.highest() = plus aiguë)",
+    "lang:pt": "//   A.lowest()       nota mais grave do acorde (.highest() = mais aguda)"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   A.changed()      tylko gdy zmienia sie dzwiek/akord",
+    "lang:en": "//   A.changed()      trigger only when the pitch/chord changes",
+    "lang:eo": "//   A.changed()      ludi nur kiam ŝanĝiĝas la tono/akordo",
+    "lang:de": "//   A.changed()      nur auslösen, wenn Ton/Akkord wechselt",
+    "lang:es": "//   A.changed()      dispara solo cuando cambia la nota o el acorde",
+    "lang:fr": "//   A.changed()      déclenche seulement si la note/accord change",
+    "lang:pt": "//   A.changed()      toca apenas quando a nota ou o acorde muda"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   A.every(2)       co drugie uderzenie  (every(2, 1) = te pomiedzy)",
+    "lang:en": "//   A.every(2)       every 2nd hit       (every(2, 1) = off-hits)",
+    "lang:eo": "//   A.every(2)       ĉiun duan baton     (every(2, 1) = la interajn)",
+    "lang:de": "//   A.every(2)       jeden zweiten Schlag (every(2, 1) = dazwischen)",
+    "lang:es": "//   A.every(2)       cada segundo golpe  (every(2, 1) = los pares)",
+    "lang:fr": "//   A.every(2)       un coup sur deux    (every(2, 1) = les intermédiaires)",
+    "lang:pt": "//   A.every(2)       a cada 2ª batida    (every(2, 1) = as alternadas)"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   A.prob(0.7)      kazde uderzenie gra z prawdopodobienstwem 70%",
+    "lang:en": "//   A.prob(0.7)      each hit triggers with 70% probability",
+    "lang:eo": "//   A.prob(0.7)      ĉiu bato sonas kun 70%-a probablo",
+    "lang:de": "//   A.prob(0.7)      jeder Schlag spielt mit 70 % Wahrscheinlichkeit",
+    "lang:es": "//   A.prob(0.7)      cada golpe suena con un 70 % de probabilidad",
+    "lang:fr": "//   A.prob(0.7)      chaque coup joue avec 70 % de probabilité",
+    "lang:pt": "//   A.prob(0.7)      cada batida toca com 70% de probabilidade"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Mozna lancuchowac: STYLE.match(\"D\").lowest()",
+    "lang:en": "// Methods chain cleanly: STYLE.match(\"D\").lowest()",
+    "lang:eo": "// Eblas ĉeni: STYLE.match(\"D\").lowest()",
+    "lang:de": "// Verkettung möglich: STYLE.match(\"D\").lowest()",
+    "lang:es": "// Se pueden encadenar: STYLE.match(\"D\").lowest()",
+    "lang:fr": "// On peut les chaîner : STYLE.match(\"D\").lowest()",
+    "lang:pt": "// Você pode encadear: STYLE.match(\"D\").lowest()"
+  },
+  {
+    "text": "\n// =========================================================================\n\nconst CHORDS = \"<0 4 5 3>\"\nconst STYLE  = strum(CHORDS, \"folk\")\n\n$DRUMS: s(\"<[bd ~ sh ~ rim ~ sh ~] [bd ~ [sh hh] ~ [cp,rim] ~ sh oh]>\")\n  .room(0.2).gain(0.6)\n\n"
+  },
+  {
+    "lang:pl": "// 1) Pelne bicie - punkt odniesienia",
+    "lang:en": "// 1) Full strum — reference groove",
+    "lang:eo": "// 1) Plena batado — referenco",
+    "lang:de": "// 1) Voller Anschlag — Referenz",
+    "lang:es": "// 1) Rasgueo completo — referencia",
+    "lang:fr": "// 1) Rythme complet — référence",
+    "lang:pt": "// 1) Batida completa — referência"
+  },
+  {
+    "text": "\n$GUITAR: deg(STYLE)\n  .scale(KEY).oct(1).chord(\"guitar\").i(\"guitar\").amp(\"acoustic\").cab(\"acoustic\")\n  .spread(0.45).gain(0.8).when(\"1-2\")\n\n"
+  },
+  {
+    "lang:pl": "// 2) Ta sama gitara, ale tylko tam gdzie gra stopa (maska = rytm stopy)",
+    "lang:en": "// 2) Same guitar, filtered strictly to where the kick hits (kick mask)",
+    "lang:eo": "// 2) La sama gitaro, nur kie batas la piedtamburo (masko = piedtambura ritmo)",
+    "lang:de": "// 2) Dieselbe Gitarre, aber nur auf den Schlägen der Kick (Kick-Maske)",
+    "lang:es": "// 2) La misma guitarra, solo donde golpea el bombo (máscara del bombo)",
+    "lang:fr": "// 2) Même guitare, mais uniquement sur les temps du kick (masque du kick)",
+    "lang:pt": "// 2) Mesma guitarra, mas apenas onde o bumbo toca (máscara do bumbo)"
+  },
+  {
+    "text": "\n$GUITAR_MASK: deg(and(STYLE, \"x ~ ~ ~ x ~ x ~\"))\n  .scale(KEY).oct(1).chord(\"guitar\").i(\"guitar\").amp(\"acoustic\").cab(\"acoustic\")\n  .spread(0.45).gain(0.8).when(\"3-4\")\n\n"
+  },
+  {
+    "lang:pl": "// 3) Tylko bicia w dol z prawdopodobienstwem 80%",
+    "lang:en": "// 3) Down-strums only with 80% human probability",
+    "lang:eo": "// 3) Nur malsupraj batoj kun 80%-a probablo",
+    "lang:de": "// 3) Nur Abschläge mit 80 % Wahrscheinlichkeit",
+    "lang:es": "// 3) Solo rasgueos hacia abajo con 80 % de probabilidad",
+    "lang:fr": "// 3) Coups vers le bas uniquement avec 80 % de probabilité",
+    "lang:pt": "// 3) Apenas batidas para baixo com 80% de probabilidade"
+  },
+  {
+    "text": "\n$GUITAR_DOWN: deg(STYLE.match(\"D\").prob(0.8))\n  .scale(KEY).oct(1).chord(\"guitar\").i(\"guitar\").amp(\"acoustic\").cab(\"acoustic\")\n  .spread(0.45).gain(0.8).when(\"5-6\")\n\n"
+  },
+  {
+    "lang:pl": "// 4) Bas wyciety z tego samego akordu: najnizszy dzwiek, tylko w dol",
+    "lang:en": "// 4) Bass extracted from the same chord: lowest note, down-strums only",
+    "lang:eo": "// 4) Baso eltranĉita el la sama akordo: plej malalta tono, nur malsupren",
+    "lang:de": "// 4) Bass aus demselben Akkord extrahiert: tiefster Ton, nur Abschläge",
+    "lang:es": "// 4) Bajo extraído del mismo acorde: nota más grave, solo hacia abajo",
+    "lang:fr": "// 4) Basse extraite du même accord : note la plus grave, coups vers le bas",
+    "lang:pt": "// 4) Baixo extraído do mesmo acorde: nota mais grave, só para baixo"
+  },
+  {
+    "text": "\n$BASS: deg(STYLE.match(\"D\").lowest())\n  .scale(KEY).oct(-1).i(\"sub\").gain(0.7).when(\"3-8\")\n\n"
+  },
+  {
+    "lang:pl": "// 5) Melodyjka tylko wtedy, gdy zmienia sie akord",
+    "lang:en": "// 5) Sparkly top note triggered only on chord changes",
+    "lang:eo": "// 5) Melodieto nur kiam ŝanĝiĝas la akordo",
+    "lang:de": "// 5) Kleine Melodie nur beim Akkordwechsel",
+    "lang:es": "// 5) Pequeña melodía solo cuando cambia el acorde",
+    "lang:fr": "// 5) Petite mélodie uniquement aux changements d'accord",
+    "lang:pt": "// 5) Melodia discreta apenas quando o acorde muda"
+  },
+  {
+    "text": "\n$CHANGED: deg(STYLE.highest().changed())\n  .scale(KEY).oct(2).i(\"bell\").room(0.4).gain(0.6).when(\"7-8\")\n"
+  }
+]
