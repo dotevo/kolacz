@@ -43,6 +43,7 @@ import {
 import {
   buildDynamicParamGhostHtml,
   buildGhostLineHtml,
+  ghostEventId,
   collectDictSpans,
   extractIpaBadge,
   highlightCode,
@@ -1227,6 +1228,19 @@ async function runAsyncTests() {
       const ids = [...hg.matchAll(/data-id="([^"]+)"/g)].map((m) => m[1]);
       assert(ids.length >= 5 && new Set(ids).size === ids.length, `strum ghost ids must be unique per stroke: ${ids.join(' ')}`);
       assert(ids.every((i) => i.startsWith(`t${trg.block}|`)), 'strum ghost ids must be per-track');
+    }
+
+    // Ghost: powtorzenia z jednego tokenu (hh*8) tez swieca osobno - id zawiera czas uderzenia
+    {
+      const rh = evaluateCode('$HAT: s(not("[hh*8]", "x ~ ~ ~ x ~ ~ ~"))');
+      const trh = rh.tracks[0];
+      const sh = trh.resolveAtBar(0);
+      const hh = buildGhostLineHtml(sh.pat!, sh.localCycle, { trackBlock: trh.block });
+      const idsH = [...hh.matchAll(/data-id="([^"]+)"/g)].map((m) => m[1]);
+      assert(idsH.length === 6 && new Set(idsH).size === 6, `not() hats: 6 unique ghost ids, got ${idsH.join(' ')}`);
+      const evs = sh.pat!.allEvents(sh.localCycle);
+      const live = ghostEventId(trh.block, sh.pat!.id, evs[0].k, evs[0].t0);
+      assert(idsH.filter((i) => i === live).length === 1, 'a playing hat must light exactly one ghost span');
     }
 
     // Section-map widgets (.pickup({ acoustic: "mid", _: "bridge" }))

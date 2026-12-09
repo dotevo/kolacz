@@ -68,6 +68,15 @@ export function renderMiniTokensHtml(
   return html;
 }
 
+/**
+ * Znacznik pojedynczego uderzenia w ghost podgladzie toru. Zawiera czas uderzenia, bo wiele
+ * uderzen moze pochodzic z jednego tokenu zrodlowego (np. `hh*8`) i musza swiecic osobno.
+ */
+export function ghostEventId(block: number | undefined, patId: string, k: number, t0: number): string {
+  const at = `${patId}:${k}@${Math.round(t0 * 10000)}`;
+  return block === undefined ? at : `t${block}|${at}`;
+}
+
 export function buildGhostLineHtml(
   pat: Pat,
   localCycle: number,
@@ -110,10 +119,7 @@ export function buildGhostLineHtml(
             }
             // Kazde uderzenie ma wlasny znacznik (nie znacznik akordu zrodlowego),
             // a przy torze - znacznik per tor, zeby nie swiecilo sie przy grze innego toru.
-            const tid =
-              opts?.trackBlock !== undefined
-                ? `t${opts.trackBlock}|${pat.id}:${ev.k}`
-                : `${pat.id}:${ev.k}`;
+            const tid = ghostEventId(opts?.trackBlock, pat.id, ev.k, ev.t0);
             return `<span class="tk tk-ghost" data-id="${tid}">${formatTokHtml(label)}</span>`;
           })
           .join('<span class="ghost-op">,</span>');

@@ -13,7 +13,7 @@ import {
   slideFromMidi,
 } from './dsl';
 import { FretHit, drawGuitarFretboard } from './guitarFretboard';
-import { extractIpaBadge } from './highlight';
+import { extractIpaBadge, ghostEventId } from './highlight';
 import { midiToName } from './scales';
 import { formatChordNotesSummary } from './dslCatalog';
 import { computeStrumBall, collectStrumStrokes } from './strumBall';
@@ -214,7 +214,8 @@ export function renderStudioVisualFrame({
         if (ph >= e.t0 && ph < e.t1) {
           matchedAny = true;
           activeTokenIds.add(`${st.pat.id}:${e.k}`);
-          activeTokenIds.add(`t${tr.block}|${st.pat.id}:${e.k}`);
+          activeTokenIds.add(ghostEventId(tr.block, st.pat.id, e.k, e.t0));
+          activeTokenIds.add(ghostEventId(undefined, st.pat.id, e.k, e.t0));
           if (e.srcPatId !== undefined && e.srcK !== undefined) {
             activeTokenIds.add(`${e.srcPatId}:${e.srcK}`);
           }
