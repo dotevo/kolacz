@@ -291,7 +291,7 @@ export function strum(
   const rawStyle = String(styleOrPat).trim();
   const key = rawStyle.toLowerCase();
   if (!styleIsPat && !STRUM_PATTERNS[key] && /^[a-z_][a-z0-9_]+$/i.test(rawStyle) && !/^[dux]+$/i.test(rawStyle)) {
-    throw new Error(`strum: nieznany styl "${rawStyle}". Dostepne: ${Object.keys(STRUM_PATTERNS).join(', ')}`);
+    throw new Error(`strum: unknown style "${rawStyle}". Available: ${Object.keys(STRUM_PATTERNS).join(', ')}`);
   }
   const basePatStr = STRUM_PATTERNS[key] ?? (rawStyle || STRUM_PATTERNS.island);
   const stylePat =
@@ -654,7 +654,7 @@ export function replace(
   fromOrMap: string | string[] | Record<string, string>,
   to?: Pat | string
 ): Pat {
-  // Literaly tekstowe w kodzie uzytkownika sa opakowane w Pat (podswietlanie) - to nie jest mapa.
+  // String literals in user code are wrapped in Pat (for highlighting) - that is not a section map.
   const isMap =
     typeof fromOrMap === 'object' &&
     fromOrMap !== null &&

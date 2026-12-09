@@ -9,7 +9,7 @@ const active = (code: string, track: string, rawCycle: number): boolean => {
   if (!t) throw new Error('no track ' + track);
   return t.resolveAtBar(rawCycle).active;
 };
-// takt n (liczony od 1) to rawCycle n-1
+// bar n (counted from 1) is rawCycle n-1
 const bars = (code: string, track: string, from: number, to: number): number[] => {
   const out: number[] = [];
   for (let b = from; b <= to; b++) if (active(code, track, b - 1)) out.push(b);
@@ -19,13 +19,13 @@ const eq = (a: unknown, b: unknown, msg: string) => {
   if (JSON.stringify(a) !== JSON.stringify(b)) fails.push(`${msg}: got ${JSON.stringify(a)} expected ${JSON.stringify(b)}`);
 };
 
-// --- BEZ petli: .when("5-8") gra tylko raz (numer taktu rosnie bez konca) ---
+// --- WITHOUT a loop: .when("5-8") plays only once (the bar number grows forever) ---
 const noLoop = 'bpm(120)\n$A: s("bd*4").when("5-8")';
-eq(bars(noLoop, 'A', 1, 20), [5, 6, 7, 8], 'when("5-8") bez songBars gra tylko raz');
+eq(bars(noLoop, 'A', 1, 20), [5, 6, 7, 8], 'when("5-8") without songBars plays only once');
 
-// --- Z songBars(8): ten sam wzorzec zapetla sie co 8 taktow ---
+// --- WITH songBars(8): the same pattern loops every 8 bars ---
 const withLoop = 'bpm(120)\nsongBars(8)\n$A: s("bd*4").when("5-8")';
-eq(bars(withLoop, 'A', 1, 20), [5, 6, 7, 8, 13, 14, 15, 16], 'when("5-8") z songBars(8) zapetla sie');
+eq(bars(withLoop, 'A', 1, 20), [5, 6, 7, 8, 13, 14, 15, 16], 'when("5-8") loops with songBars(8)');
 
 // --- warianty skladni when/unless ---
 const forms = (call: string) => bars(`bpm(120)\nsongBars(8)\n$A: s("bd*4")${call}`, 'A', 1, 8);
@@ -37,7 +37,7 @@ eq(forms('.unless("2-7")'), [1, 8], 'unless z zakresem');
 eq(forms('.when("1-6").unless("3-4")'), [1, 2, 5, 6], 'when + unless razem');
 eq(forms('.loop(2).when(5, 8)'), [5, 6, 7, 8], 'when z loop(2)');
 
-// --- sekcje song(): only/skip dzialaja i zapetlaja sie z utworem ---
+// --- song() sections: only/skip work and loop with the song ---
 const sg = 'bpm(120)\nsong([2,"a"],[2,"b"])\n$A: s("bd*4").only("b")\n$B: s("bd*4").skip("b")';
 eq(bars(sg, 'A', 1, 8), [3, 4, 7, 8], 'only("b") w song()');
 eq(bars(sg, 'B', 1, 8), [1, 2, 5, 6], 'skip("b") w song()');

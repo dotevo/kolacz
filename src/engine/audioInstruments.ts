@@ -99,8 +99,8 @@ export function playGuitarVoice(
     srcL.buffer = bufL;
     const srcR = ctx.createBufferSource();
     srcR.buffer = bufR;
-    // Podwojenie L/R: ta sama wartosc dla wszystkich strun akordu. Naprzemienne +/-3.2 cent
-    // rozstrajalo kwinte wzgledem prymy (~6 cent), co po przesterze dawalo bicia i "harczenie" power chordow.
+    // L/R doubling: the same detune for every string of the chord. Alternating +/-3.2 cent
+    // detuned the fifth against the root (~6 cent), which beat and "growled" after the distortion.
     const baseDetR = !isTrem && !isClean ? (isLeadNote ? 1.4 : 3.2) : 0;
     if (baseDetR !== 0) srcR.detune.value = baseDetR;
 

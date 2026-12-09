@@ -60,7 +60,7 @@ const JAM_HIGH_KEYS: Record<string, number> = {
   q: 12, '2': 13, w: 14, '3': 15, e: 16, r: 17, '5': 18, t: 19, '6': 20, y: 21, '7': 22, u: 23,
 };
 
-// Z file:// (jeden plik HTML) fetch jest zablokowany - wtedy uzywamy wbudowanych presetow.
+// fetch is blocked on file:// (single-file HTML build) - the embedded presets are used then.
 const CAN_FETCH = typeof location !== 'undefined' && location.protocol !== 'file:';
 
 function triggerBlobDownload(blob: Blob, filename: string): void {

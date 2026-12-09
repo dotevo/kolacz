@@ -69,8 +69,8 @@ export function renderMiniTokensHtml(
 }
 
 /**
- * Znacznik pojedynczego uderzenia w ghost podgladzie toru. Zawiera czas uderzenia, bo wiele
- * uderzen moze pochodzic z jednego tokenu zrodlowego (np. `hh*8`) i musza swiecic osobno.
+ * Id of a single event in a track's ghost preview. It contains the event time, because many
+ * events can come from one source token (e.g. `hh*8`) and must light up separately.
  */
 export function ghostEventId(block: number | undefined, patId: string, k: number, t0: number): string {
   const at = `${patId}:${k}@${Math.round(t0 * 10000)}`;
@@ -117,8 +117,8 @@ export function buildGhostLineHtml(
               const mapped = opts.mapTokenLabel(ev.tok, ev.t0);
               if (mapped) label = mapped;
             }
-            // Kazde uderzenie ma wlasny znacznik (nie znacznik akordu zrodlowego),
-            // a przy torze - znacznik per tor, zeby nie swiecilo sie przy grze innego toru.
+            // Every stroke has its own id (not the id of the source chord token); for a track the
+            // id is per track, so it does not light up while a different track plays.
             const tid = ghostEventId(opts?.trackBlock, pat.id, ev.k, ev.t0);
             return `<span class="tk tk-ghost" data-id="${tid}">${formatTokHtml(label)}</span>`;
           })

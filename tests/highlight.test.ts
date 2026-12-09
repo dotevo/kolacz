@@ -1219,7 +1219,7 @@ async function runAsyncTests() {
     const eGtrSummary = formatChordNotesSummary(resolveTokenMidis(new Scale('e', 'minor', 1), 0, 'guitar', 0, 40, 0));
     assert(ePowSummary !== eGtrSummary && ePowSummary.includes('E2') && eGtrSummary.length > ePowSummary.length, `Chord summary should distinguish power (${ePowSummary}) vs guitar (${eGtrSummary})`);
 
-    // Ghost: kazde uderzenie ma wlasny, unikalny znacznik per tor (nie wspolny znacznik akordu)
+    // Ghost: every stroke has its own unique marker per track (not one shared chord marker)
     {
       const rg = evaluateCode('$C: chord("<Am F C G>").strum("island").i("guitar")');
       const trg = rg.tracks[0];
@@ -1230,7 +1230,7 @@ async function runAsyncTests() {
       assert(ids.every((i) => i.startsWith(`t${trg.block}|`)), 'strum ghost ids must be per-track');
     }
 
-    // Ghost: powtorzenia z jednego tokenu (hh*8) tez swieca osobno - id zawiera czas uderzenia
+    // Ghost: repeats from one token (hh*8) also light up separately - the id contains the stroke time
     {
       const rh = evaluateCode('$HAT: s(not("[hh*8]", "x ~ ~ ~ x ~ ~ ~"))');
       const trh = rh.tracks[0];

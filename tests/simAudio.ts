@@ -1,4 +1,4 @@
-// Symulowany AudioContext + pomiary PCM dla testow DSP (wspolny dla kilku testow).
+// Simulated AudioContext + PCM measurements for the DSP tests (shared by several tests).
 import { evaluateCode } from '../src/engine/dsl';
 import { AudioEngine } from '../src/engine/audio';
 import { PRESETS } from '../src/engine/presets';

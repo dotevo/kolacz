@@ -480,7 +480,7 @@ console.log('\n=== 11. METER(3, 4), VOCAL BLEND & PERF STATS AUDIT ===');
   const stReset = gEng.getPerfStats();
   assertCheck(stReset.tickCount === 0 && stReset.tickMaxMs === 0 && stReset.overrunCount === 0, 'resetPerfStats did not reset counters');
 
-  // Wokal w 3/4 (silnik wokalny zostaje, mimo ze nie ma juz presetow wokalnych) renderuje sie czysto
+  // Vocal in 3/4 (the vocal engine stays, even though there are no vocal presets any more) renders cleanly
   const r17 = renderCode(
     'bpm(100)\nmeter(3, 4)\nsongBars(4)\n$V: note("<[g4{vlas} e4{kɔ} e4{tɛk}] [f4{na} d4{pwɔ} d4{tɛk}]>").i("vocal").voice(TENOR).gain(0.8)',
     1, 2.2, true
@@ -561,7 +561,7 @@ console.log('\n=== 12. ALL-INSTRUMENTS ARTICULATION & VIBRATO AUDIT ===');
   console.log(`All ${artInsts.length} melodic/bass voices + arp/trem articulated cleanly | saw a3=${fRef.toFixed(0)}Hz -> a3b2=${fBend.toFixed(0)}Hz | bass a1/e2=${fSlideEarly.toFixed(0)}->${fSlideLate.toFixed(0)}Hz`);
 }
 
-// 6b. Power chord: kwinta nie moze byc rozstrajana wzgledem pryma (bicia po przesterze = "harczenie")
+// 6b. Power chord: the fifth must not be detuned against the root (beating after distortion = "growl")
 console.log('\n=== 13. POWER CHORD CLEANLINESS ===');
 {
   const offHarm = (notes: string, amp: string) => {

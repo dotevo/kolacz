@@ -13,17 +13,17 @@ for (const e of PRESET_INDEX) {
   if (ids.has(e.id)) fails.push(`duplikat id: ${e.id}`);
   ids.add(e.id);
   if (!fs.existsSync(`${DIR}/${e.file}`)) fails.push(`index.json wskazuje na brakujacy plik ${e.file}`);
-  if (!PRESET_SEGMENTS[e.id]) fails.push(`preset ${e.id} nie jest zaimportowany w src/engine/presets.ts`);
+  if (!PRESET_SEGMENTS[e.id]) fails.push(`preset ${e.id} is not imported in src/engine/presets.ts`);
   else if (JSON.stringify(PRESET_SEGMENTS[e.id]) !== JSON.stringify(JSON.parse(fs.readFileSync(`${DIR}/${e.file}`, 'utf8'))))
-    fails.push(`preset ${e.id}: presets.ts i ${e.file} roznia sie`);
-  if (!e.labels?.pl && !e.labels?.en && !e.label) fails.push(`preset ${e.id} nie ma etykiety`);
+    fails.push(`preset ${e.id}: presets.ts and ${e.file} differ`);
+  if (!e.labels?.pl && !e.labels?.en && !e.label) fails.push(`preset ${e.id} has no label`);
 }
 for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.json') && x !== 'index.json')) {
-  if (!PRESET_INDEX.some((e) => e.file === f)) fails.push(`${f} nie jest wpisany w index.json`);
+  if (!PRESET_INDEX.some((e) => e.file === f)) fails.push(`${f} is not listed in index.json`);
 }
-for (const id of Object.keys(PRESET_SEGMENTS)) if (!ids.has(id)) fails.push(`presets.ts zawiera ${id}, ktorego nie ma w index.json`);
+for (const id of Object.keys(PRESET_SEGMENTS)) if (!ids.has(id)) fails.push(`presets.ts contains ${id}, which is not in index.json`);
 
-// --- kazdy preset w kazdym jezyku: renderuje sie i wykonuje bez bledow ---
+// --- every preset in every language: renders and evaluates without errors ---
 const secondsOf = (ev: any): number | null => {
   const bars = ev.songLoopBars ?? ev.timeline?.totalBars ?? null;
   if (!bars || !ev.bpm) return null;
@@ -38,7 +38,7 @@ for (const e of PRESET_INDEX) {
     try {
       ev = evaluateCode(code);
     } catch (err) {
-      fails.push(`${e.id} [${lang}]: wyjatek przy ewaluacji: ${String(err)}`);
+      fails.push(`${e.id} [${lang}]: exception during evaluation: ${String(err)}`);
       continue;
     }
     const errs = ev.sections.filter((s: any) => s.err).map((s: any) => s.err);
@@ -47,7 +47,7 @@ for (const e of PRESET_INDEX) {
 
     const sec = secondsOf(ev);
     const loopBars = ev.songLoopBars ?? ev.timeline?.totalBars ?? null;
-    // brak petli: sciezka z .when/.unless na zakres taktow zagralaby tylko raz
+    // no loop: a track with .when/.unless on a bar range would play only once
     if (loopBars === null) {
       for (const t of ev.tracks) {
         let early = false, late = false;
@@ -57,24 +57,24 @@ for (const e of PRESET_INDEX) {
           if (c >= 96 && a) late = true;
         }
         loopless++;
-        if (early && !late) fails.push(`${e.id}: sciezka ${t.name} gra tylko raz (brak songBars()/song())`);
+        if (early && !late) fails.push(`${e.id}: track ${t.name} plays only once (missing songBars()/song())`);
       }
     } else {
-      // kazda sciezka musi cos zagrac w petli utworu
+      // every track must play something within the song loop
       for (const t of ev.tracks) {
         let any = false;
         for (let c = 0; c < loopBars && !any; c++) {
           const st = t.resolveAtBar(c);
           if (st.active && st.pat && st.pat.events(st.localCycle ?? c).length > 0) any = true;
         }
-        if (!any) fails.push(`${e.id}: sciezka ${t.name} nie gra nigdy w ${loopBars} taktach`);
+        if (!any) fails.push(`${e.id}: track ${t.name} never plays in ${loopBars} bars`);
       }
     }
     if (e.group === 'samples' && e.id !== 'empty') {
       if (sec === null) fails.push(`${e.id}: sample musi miec song()/songBars()`);
       else {
-        if (sec > 30.0001) fails.push(`${e.id}: sample trwa ${sec.toFixed(1)} s (max 30 s)`);
-        if (sec < 15) fails.push(`${e.id}: sample trwa tylko ${sec.toFixed(1)} s (min 15 s)`);
+        if (sec > 30.0001) fails.push(`${e.id}: sample lasts ${sec.toFixed(1)} s (max 30 s)`);
+        if (sec < 15) fails.push(`${e.id}: sample lasts only ${sec.toFixed(1)} s (min 15 s)`);
       }
     }
     if (e.group === 'songs') {

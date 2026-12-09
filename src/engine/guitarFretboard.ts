@@ -997,10 +997,10 @@ export function drawGuitarFretboard(
     ctx.fillText(strumDir, ax, H - 6);
   }
 
-  // Reka przy strummingu (kulka): tor po prawej. Wymachuje jak metronom - w kazdym slocie
-  // siatki raz w dol / raz w gore. Jasna kulka = w tym slocie gra dzwiek, przyciemniona =
-  // ruch w powietrzu ("~"). Poza struny wylatuje i znika za krawedzia (szerokosc wymachu
-  // zalezy od tempa i spreadu - patrz strumBall.ts).
+  // Strumming hand (ball): rail on the right. It swings like a metronome - once per grid slot,
+  // alternating down / up. Bright ball = a sound plays in this slot, dimmed = air stroke ("~").
+  // Beyond the strings it flies off and vanishes past the edge (swing width depends on tempo
+  // and spread - see strumBall.ts).
   if (strumBall && !muted) {
     const rx = W - 26;
     const top = neckTop + 10;

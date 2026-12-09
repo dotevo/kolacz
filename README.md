@@ -4,16 +4,7 @@ A browser-based, terminal-style live-coding sequencer. You write short patterns
 (`bd*4`, `<0 5 3 4>`, `strum("0 4 5 3", "folk")`), and the page plays them with
 its own synthesizers, drums, guitar amps and effects — no samples, no server.
 
-Przeglądarkowy sekwencer muzyczny sterowany kodem. Piszesz krótkie wzorce, a
-strona gra je własnymi syntezatorami, perkusją, wzmacniaczami gitarowymi i
-efektami. Bez sampli, bez serwera. Przykłady są po polsku (słowa kluczowe DSL
-po angielsku); interfejs zna 7 języków.
-
-<<<<<<< HEAD
 ## Quick start
-=======
-View your app in AI Studio: https://ai.studio/apps/dfdbae79-5806-4aef-9011-2b46a9ff0713
->>>>>>> theirs
 
 ```bash
 npm install
@@ -25,7 +16,7 @@ npm run dev          # http://localhost:3000
 | `npm run dev` | dev server with hot reload |
 | `npm run build` | production build into `dist/` (relative paths, works under any URL prefix) |
 | `npm run build:single` | one self-contained `dist-single/index.html` (JS + CSS inline, opens from `file://`) |
-| `npm test` | DSP audits, notation, `.when`, pattern logic, presets (31 presets × 7 languages) |
+| `npm test` | DSP audits, notation, `.when`, pattern logic, presets (32 presets × 7 languages) |
 | `npx tsc --noEmit` | type check |
 
 Node 20+ is recommended. `.npmrc` sets `legacy-peer-deps=true` (a peer dependency of the build chain is stricter than the versions in use).

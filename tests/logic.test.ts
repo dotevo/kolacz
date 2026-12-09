@@ -8,14 +8,14 @@ const eq = (a: unknown, b: unknown, msg: string) => {
 const toks = (p: Pat, c = 0) => p.events(c).map((e) => e.tok);
 const ons = (p: Pat, c = 0) => p.events(c).map((e) => +e.t0.toFixed(4));
 
-// bazowy wzorzec: 8 uderzen D U D U ...
+// base pattern: 8 strokes D U D U ...
 const base = new Pat('[0D 0U 0D 0U 0D 0U 0D 0U]', 'b');
 
 // and / or / xor / not na maskach
-eq(ons(base.and('x ~ x ~')), [0, 0.5], 'and: maska 4-krokowa na 8 uderzeniach');
+eq(ons(base.and('x ~ x ~')), [0, 0.5], 'and: 4-step mask over 8 strokes');
 eq(ons(base.not('x ~ x ~')), [0.125, 0.25, 0.375, 0.625, 0.75, 0.875], 'not: reszta');
 eq(ons(base.and('x ~ ~ ~').or('~ ~ x ~')), [0, 0.5], 'or: laczy');
-eq(ons(new Pat('x ~ ~ ~', 'm').xor('x x ~ ~')), [0.25], 'xor: tylko w jednym'); // 0.25 z drugiego wzorca
+eq(ons(new Pat('x ~ ~ ~', 'm').xor('x x ~ ~')), [0.25], 'xor: only in one'); // 0.25 comes from the second pattern
 eq(toks(base.and('x ~ ~ ~')), ['0D'], 'and zachowuje tokeny nutowe');
 
 // only D / U
@@ -30,9 +30,9 @@ eq(toks(chord.lowest()), ['0D', '0U'], 'lowest');
 eq(toks(chord.highest()), ['4D', '4U'], 'highest');
 eq(toks(new Pat('[c3,g3,e4]', 'n').lowest()), ['c3'], 'lowest nazwy nut');
 
-// changed: tylko gdy zmienia sie dzwiek
+// changed: only when the sound changes
 eq(toks(new Pat('[0 0 2 2 2 4 0 0]', 'x').changed()), ['2', '4', '0'], 'changed (pierwsze 0 powtarza ostatnie 0 poprzedniego obiegu)');
-// pierwsze uderzenie taktu 2 == ostatnie taktu 1 -> pominiete
+// first stroke of bar 2 == last stroke of bar 1 -> skipped
 const alt = new Pat('<[0 2] [2 4]>', 'a').changed();
 eq(toks(alt, 0), ['0', '2'], 'changed takt 1');
 eq(toks(alt, 1), ['4'], 'changed takt 2 uwzglednia poprzedni takt');
@@ -57,14 +57,14 @@ const st = strum('0 4', 'folk');
 eq(toks(st.match('D').and('x ~ ~ ~ x ~ ~ ~')).length > 0, true, 'strum.only.and lancuch');
 eq(st.match('U').events(0).every((e) => e.tok.endsWith('U')), true, 'strum only U');
 
-// allEvents z filtrami nie gubi pauz i zostaje posortowane
+// allEvents with filters keeps rests and stays sorted
 {
   const p = new Pat('[0D ~ 0U 0D]', 'r').match('D');
   const all = p.allEvents(0);
   eq(all.map((e) => !!e.isRest), [false, true, false], 'allEvents: pauza zostaje, odfiltrowana nuta znika');
 }
 
-// pelna sciezka DSL: funkcje globalne i metody w trackach
+// full DSL path: global functions and methods in tracks
 const code = `bpm(120)
 songBars(4)
 const STYLE = strum("0 4", "folk")

@@ -348,7 +348,7 @@ export function renderStudioVisualFrame({
   }
 
   const stateByBlock = new Map<number, (typeof resolvedStates)[number]>();
-  // Zywy podglad skladu akordu przy .chord(...): podaza za aktualnie granym akordem
+  // Live chord-notes preview on .chord(...) lines: follows the chord that is playing right now
   if (cache.chordLiveByBlock.size > 0) {
     for (const [blk, els] of cache.chordLiveByBlock) {
       const rs = resolvedStates.find((r) => r.tr.block === blk);
@@ -792,7 +792,7 @@ export function renderStudioVisualFrame({
           : 0.35;
       const trackVib = st.p.vib ?? 0;
 
-      // Kulka strummingu: uderzenia z biezacego i sasiednich taktow (ciaglosc ruchu reki)
+      // Strum ball: strokes from the current and neighbouring bars (continuity of the hand motion)
       let strumBall = null as ReturnType<typeof computeStrumBall>;
       if (st.inst === 'guitar' && c !== null && c >= 0 && ph >= 0 && isAudible) {
         const fv = Math.max(0.25, tr.fastVal);

@@ -29,13 +29,13 @@ const mk = (bars: number[]): StrumStroke[] =>
 const strokes = mk([-1, 0, 1]);
 const pass = 0.08; // spread ~0.45 (akustyk)
 
-// 1) siatka i faza: 8 slotow na takt, parzyste = D, wszystkie uderzenia zgodne
+// 1) grid and phase: 8 slots per bar, even = D, all strokes consistent
 const grid = inferStrumGrid(strokes, barSec)!;
 ok(grid.slots === 8 && grid.parity === 0, `grid 8 slots, even=D (got ${JSON.stringify(grid)})`);
 ok(near(grid.gSec, slot, 1e-9), 'slot length = bar/8');
 
-// 2) SYNCHRONIZACJA: w chwili kazdego uderzenia reka jest na pierwszej strunie
-//    (D: gora = 0, U: dol = 1) i porusza sie w dobra strone
+// 2) SYNCHRONISATION: at the moment of every stroke the hand is at the first string
+//    (D: top = 0, U: bottom = 1) and moves in the right direction
 for (const s of strokes.filter((x) => x.t >= 0 && x.t < barSec)) {
   const st = computeStrumBall(strokes, s.t + 1e-6, pass, barSec, grid)!;
   ok(st.dir === s.dir && st.sounding, `stroke at ${s.t.toFixed(3)} must be ${s.dir} & sounding`);
@@ -44,7 +44,7 @@ for (const s of strokes.filter((x) => x.t >= 0 && x.t < barSec)) {
   ok(near(later.pos, s.dir === 'D' ? 1 : 0, 0.02), `hand on last string after spread time (${s.dir}) pos=${later.pos}`);
 }
 
-// 3) pauza "~" = ruch w powietrzu: slot 1 to U (nic nie gra), slot 4 to D (nic nie gra)
+// 3) rest "~" = air stroke: slot 1 is U (nothing plays), slot 4 is D (nothing plays)
 const air1 = computeStrumBall(strokes, 1 * slot + 1e-6, pass, barSec, grid)!;
 ok(air1.dir === 'U' && !air1.sounding && near(air1.pos, 1, 0.01), 'slot 1: air up-stroke starts at bottom');
 const air4 = computeStrumBall(strokes, 4 * slot + 1e-6, pass, barSec, grid)!;
@@ -55,18 +55,18 @@ const eMax = handSwingWidth(slot, pass);
 let maxOut = 0;
 for (let tau = 0; tau < slot; tau += slot / 2000) maxOut = Math.max(maxOut, handPosition(tau, slot, pass, 'D') - 1);
 ok(near(maxOut, eMax, 0.002), `swing width ${maxOut.toFixed(4)} should equal (g-p)/(4p)=${eMax.toFixed(4)}`);
-// wolniejsze tempo => szerszy wymach; wolniejsza reka (wiekszy spread) => wezszy
+// slower tempo => wider swing; slower hand (bigger spread) => narrower
 ok(handSwingWidth(slot * 2, pass) > handSwingWidth(slot, pass), 'slower tempo => wider swing');
 ok(handSwingWidth(slot, pass * 0.5) > handSwingWidth(slot, pass), 'faster hand (smaller pass time) => wider swing');
 
-// 5) predkosc przejscia przez struny = 1 / passSec (spread), stala
+// 5) crossing speed over the strings = 1 / passSec (spread), constant
 for (const p of [0.03, 0.08, 0.15]) {
   const d = 1e-4;
   const v = (handPosition(p * 0.5 + d, slot, p, 'D') - handPosition(p * 0.5, slot, p, 'D')) / d;
   ok(near(v, 1 / p, (1 / p) * 0.01), `crossing speed 1/p for p=${p}: ${v.toFixed(2)}`);
 }
 
-// 6) CIAGLOSC: brak skokow polozenia i predkosci ~ ograniczona (metronom, nie teleportacja)
+// 6) CONTINUITY: no position jumps, speed roughly bounded (metronome, not teleportation)
 {
   let prev = computeStrumBall(strokes, 0, pass, barSec, grid)!.pos;
   const dt = 0.001;
@@ -79,14 +79,14 @@ for (const p of [0.03, 0.08, 0.15]) {
   ok(maxStep <= (1 / pass) * dt * 1.05, `hand never jumps (max step ${maxStep.toFixed(4)})`);
 }
 
-// 7) OKRESOWOSC: ruch powtarza sie co 2 sloty (gora-gora = okres metronomu)
+// 7) PERIODICITY: the motion repeats every 2 slots (down-down = metronome period)
 for (const t of [0.05, 0.13, 0.2]) {
   const a = computeStrumBall(strokes, t, pass, barSec, grid)!.pos;
   const b = computeStrumBall(strokes, t + 2 * slot, pass, barSec, grid)!.pos;
   ok(near(a, b, 1e-6), `period = 2 slots (${a} vs ${b})`);
 }
 
-// 8) Wzorzec "D ~ ~ ~" co cwierc (same D): siatka musi miec naprzemienne D/U (powietrzne U pomiedzy)
+// 8) Pattern "D ~ ~ ~" on quarters (all D): the grid must alternate D/U (air U strokes in between)
 {
   const q: StrumStroke[] = [0, 1, 2, 3].map((i) => ({ t: (i * barSec) / 4, dir: 'D' as const }));
   const g2 = inferStrumGrid(q, barSec)!;
@@ -95,12 +95,12 @@ for (const t of [0.05, 0.13, 0.2]) {
   ok(st.dir === 'U' && !st.sounding, 'between two D strokes the hand goes up (air)');
 }
 
-// 9) Reka znika, gdy od dawna nic nie gra
+// 9) The hand disappears when nothing has played for a long time
 ok(computeStrumBall(strokes.slice(0, 1), barSec * 5, pass, barSec) === null, 'hand hidden long after last stroke');
 ok(inferStrumGrid([], barSec) === null, 'no strokes -> no grid');
 
-// 10) INTEGRACJA z prawdziwym silnikiem DSL (ta sama sciezka zdarzen, co dla grania):
-//     chord(...).strum("island") => siatka 8 slotow, sloty grajace = wzor island, ruch zgodny z D/U
+// 10) INTEGRATION with the real DSL engine (same event path as playback):
+//     chord(...).strum("island") => 8-slot grid, sounding slots = island pattern, motion consistent with D/U
 {
   const code = '$G: chord("<Am Dm>").strum("island").i("guitar").spread(0.45)';
   const r = evaluateCode(code);
@@ -126,8 +126,8 @@ ok(inferStrumGrid([], barSec) === null, 'no strokes -> no grid');
   }
 }
 
-// 11) KIERUNEK NA EKRANIE = kierunek strzalki przy gryfie (bas na dole, wysokie struny na gorze):
-//     D gra od basu do wysokich strun => kulka jedzie W GORE na ekranie; U => W DOL.
+// 11) SCREEN DIRECTION = direction of the arrow next to the fretboard (bass at the bottom, treble at the top):
+//     D plays from bass to treble => the ball moves UP on screen; U => DOWN.
 {
   const top = 28, bot = 70;
   const yD0 = strumBallScreenY(computeStrumBall(strokes, 0 + 1e-6, pass, barSec, grid)!.pos, top, bot);
