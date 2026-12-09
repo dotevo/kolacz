@@ -15,6 +15,7 @@ import {
 import { FretHit, drawGuitarFretboard } from './guitarFretboard';
 import { extractIpaBadge } from './highlight';
 import { midiToName } from './scales';
+import { formatChordNotesSummary } from './dslCatalog';
 import { I18N, Lang } from '../i18n';
 
 export interface RollBar {
@@ -63,6 +64,8 @@ export interface DomSyncCache {
   dynDotsByKey: Map<string, { el: HTMLElement; min: number; max: number }[]>;
   dynValsByKey: Map<string, HTMLElement[]>;
   dynChoicesByKey: Map<string, HTMLElement[]>;
+  chordLiveByBlock: Map<number, HTMLElement[]>;
+  prevChordLiveText: Map<number, string>;
   prevNowText: Map<number, string>;
   prevDynDotTransform: Map<string, string>;
   prevDynValText: Map<string, string>;
@@ -91,6 +94,8 @@ export function createDomSyncCache(): DomSyncCache {
     dynDotsByKey: new Map(),
     dynValsByKey: new Map(),
     dynChoicesByKey: new Map(),
+    chordLiveByBlock: new Map(),
+    prevChordLiveText: new Map(),
     prevNowText: new Map(),
     prevDynDotTransform: new Map(),
     prevDynValText: new Map(),
@@ -208,6 +213,7 @@ export function renderStudioVisualFrame({
         if (ph >= e.t0 && ph < e.t1) {
           matchedAny = true;
           activeTokenIds.add(`${st.pat.id}:${e.k}`);
+          activeTokenIds.add(`t${tr.block}|${st.pat.id}:${e.k}`);
           if (e.srcPatId !== undefined && e.srcK !== undefined) {
             activeTokenIds.add(`${e.srcPatId}:${e.srcK}`);
           }
@@ -340,6 +346,18 @@ export function renderStudioVisualFrame({
   }
 
   const stateByBlock = new Map<number, (typeof resolvedStates)[number]>();
+  // Zywy podglad skladu akordu przy .chord(...): podaza za aktualnie granym akordem
+  if (cache.chordLiveByBlock.size > 0) {
+    for (const [blk, els] of cache.chordLiveByBlock) {
+      const rs = resolvedStates.find((r) => r.tr.block === blk);
+      if (!rs || !rs.activeChordName || rs.activeMidis.length === 0) continue;
+      const txt = `${rs.activeChordName}: ${formatChordNotesSummary(rs.activeMidis)}`;
+      if (cache.prevChordLiveText.get(blk) === txt) continue;
+      cache.prevChordLiveText.set(blk, txt);
+      for (let i = 0; i < els.length; i++) els[i].textContent = txt;
+    }
+  }
+
   for (let ti = 0; ti < resolvedStates.length; ti++) {
     stateByBlock.set(resolvedStates[ti].tr.block, resolvedStates[ti]);
   }

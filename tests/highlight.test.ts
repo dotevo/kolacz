@@ -1220,7 +1220,7 @@ async function runAsyncTests() {
 
     // Section-map widgets (.pickup({ acoustic: "mid", _: "bridge" }))
     const mapWidgets = scanInlineWidgets(p04.code);
-    const pickupWidgets = mapWidgets.filter((w) => w.type === 'pickup');
+    const pickupWidgets = mapWidgets.filter((w) => w.type === 'pickup') as any[];
     assert(
       pickupWidgets.some((w) => w.mapKey === 'acoustic' && w.val === 'mid' && w.replaceValueOnly === true) &&
         pickupWidgets.some((w) => w.mapKey === '_' && w.val === 'bridge' && w.replaceValueOnly === true),

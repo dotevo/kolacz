@@ -75,6 +75,7 @@ export function buildGhostLineHtml(
     label?: string;
     gatedOff?: boolean;
     needsScale?: boolean;
+    trackBlock?: number;
     mapTokenLabel?: (tok: string, evT0: number) => string | null;
   }
 ): string {
@@ -107,9 +108,11 @@ export function buildGhostLineHtml(
               const mapped = opts.mapTokenLabel(ev.tok, ev.t0);
               if (mapped) label = mapped;
             }
+            // Kazde uderzenie ma wlasny znacznik (nie znacznik akordu zrodlowego),
+            // a przy torze - znacznik per tor, zeby nie swiecilo sie przy grze innego toru.
             const tid =
-              ev.srcPatId !== undefined && ev.srcK !== undefined
-                ? `${ev.srcPatId}:${ev.srcK}`
+              opts?.trackBlock !== undefined
+                ? `t${opts.trackBlock}|${pat.id}:${ev.k}`
                 : `${pat.id}:${ev.k}`;
             return `<span class="tk tk-ghost" data-id="${tid}">${formatTokHtml(label)}</span>`;
           })

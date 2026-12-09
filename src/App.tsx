@@ -1004,7 +1004,7 @@ export default function App() {
           const label = isDynamicSrc && st.sectionName !== 'main' ? st.sectionName : undefined;
           map.set(
             b.line,
-            buildGhostLineHtml(st.pat, st.localCycle, { label, mapTokenLabel, needsScale })
+            buildGhostLineHtml(st.pat, st.localCycle, { label, mapTokenLabel, needsScale, trackBlock: tr.block })
           );
         } else if (tr.main) {
           map.set(
@@ -1047,7 +1047,11 @@ export default function App() {
         } else if (typeof b.value === 'function' && isCurrentKey && st?.pat) {
           map.set(
             b.line,
-            buildGhostLineHtml(st.pat, st.localCycle, { mapTokenLabel, needsScale })
+            buildGhostLineHtml(st.pat, st.localCycle, {
+              mapTokenLabel,
+              needsScale,
+              trackBlock: tr?.block,
+            })
           );
         }
       } else if (b.kind === 'var' || b.kind === 'fn') {
@@ -1059,7 +1063,11 @@ export default function App() {
           if (st?.active && st.pat) {
             map.set(
               b.line,
-              buildGhostLineHtml(st.pat, st.localCycle, { mapTokenLabel, needsScale })
+              buildGhostLineHtml(st.pat, st.localCycle, {
+                mapTokenLabel,
+                needsScale,
+                trackBlock: linkedTr.block,
+              })
             );
             continue;
           }
@@ -1136,7 +1144,7 @@ export default function App() {
                 const notesSummary = formatChordNotesSummary(midis);
                 if (chordName && notesSummary) {
                   const gatedCls = !st.active ? ' ghost-gated' : '';
-                  const notesHtml = `<span class="ghost-expand${gatedCls}"><span class="ghost-prefix">↳ [${escHtml(chordName)}: ${escHtml(notesSummary)}]</span></span>`;
+                  const notesHtml = `<span class="ghost-expand${gatedCls}"><span class="ghost-prefix">↳ [<span data-chord-live="${tr.block}">${escHtml(chordName)}: ${escHtml(notesSummary)}</span>]</span></span>`;
                   const prev = map.get(ctrl.line);
                   map.set(ctrl.line, prev ? `${prev}  ${notesHtml}` : notesHtml);
                 }
@@ -1173,6 +1181,8 @@ export default function App() {
     cache.dynDotsByKey.clear();
     cache.dynValsByKey.clear();
     cache.dynChoicesByKey.clear();
+    cache.chordLiveByBlock.clear();
+    cache.prevChordLiveText.clear();
     cache.prevDynDotTransform.clear();
     cache.prevDynValText.clear();
     cache.prevDynChoiceText.clear();
@@ -1231,6 +1241,16 @@ export default function App() {
       }
       list.push(el);
     };
+    edRoot.querySelectorAll<HTMLElement>('[data-chord-live]').forEach((el) => {
+      const blk = Number(el.dataset.chordLive);
+      if (!Number.isFinite(blk)) return;
+      let list = cache.chordLiveByBlock.get(blk);
+      if (!list) {
+        list = [];
+        cache.chordLiveByBlock.set(blk, list);
+      }
+      list.push(el);
+    });
     edRoot.querySelectorAll<HTMLElement>('[data-dyn-choice]').forEach(addDynChoice);
     insRoot.querySelectorAll<HTMLElement>('[data-dyn-choice]').forEach(addDynChoice);
   }, [sections, tracks, ghostLines]);
