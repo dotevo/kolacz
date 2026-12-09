@@ -1,0 +1,41 @@
+[
+  {
+    "text": "bpm(72)\nsong(\n  [2, \"mist\"],\n  [2, \"rise\"],\n  [4, \"hero\"]\n)\nconst KEY = scale(\"d\", \"minor\", 2)\nconst PROG = \"0 5 2 6\"\n\n"
+  },
+  {
+    "lang:pl": "// FILMOWO: WZLOT — 8 taktów = 26,7 s @ 72 BPM",
+    "lang:en": "// CINEMATIC: ASCENT — 8 bars = 26.7 s @ 72 BPM",
+    "lang:de": "// FILMISCH: AUFSTIEG — 8 Takte = 26,7 s @ 72 BPM",
+    "lang:es": "// CINEMATOGRÁFICO: ASCENSO — 8 compases = 26,7 s @ 72 BPM",
+    "lang:fr": "// CINÉMATIQUE : ASCENSION — 8 mesures = 26,7 s @ 72 BPM",
+    "lang:pt": "// CINEMATOGRÁFICO: ASCENSÃO — 8 compassos = 26,7 s @ 72 BPM",
+    "lang:eo": "// KINECE: SUPRENIRO — 8 taktoj = 26,7 s @ 72 BPM"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Smyczki, mosiądz i chór; bębny wchodzą dopiero w ostatniej sekcji.",
+    "lang:en": "// Strings, brass and choir; the drums only enter in the last section.",
+    "lang:de": "// Streicher, Blech und Chor; das Schlagzeug setzt erst im letzten Abschnitt ein.",
+    "lang:es": "// Cuerdas, metales y coro; la percusión solo entra en la última sección.",
+    "lang:fr": "// Cordes, cuivres et chœur ; la batterie n'entre que dans la dernière section.",
+    "lang:pt": "// Cordas, metais e coro; a percussão só entra na última seção.",
+    "lang:eo": "// Kordoj, latuno kaj ĥoro; la tamburoj eniras nur en la lasta sekcio."
+  },
+  {
+    "text": "\n\n$TIMPANI: s({ mist: \"~\", rise: \"[t3 ~ ~ ~ t3 ~ t2 ~]\", hero: \"<[t3 ~ t3 ~ t2 ~ t1 ~] [t3 ~ t3 ~ t2 t2 t1 t1]>\" })\n  .room(0.55).gain(0.7)\n$HIT: s(\"<im ~ ~ ~>\").only(\"hero\").gain(0.5)\n\n$STRINGS: deg(PROG).chord(\"triad\")\n  .scale(KEY).oct(1).i(\"strings\")\n  .lpf({ mist: 900, rise: 1800, hero: 3200 })\n  .room(0.65).gain(0.34)\n\n$CELLO: deg(\"<0 5 2 6>\").scale(KEY).oct(-1).i(\"cello\").room(0.5).gain(0.44)\n\n"
+  },
+  {
+    "lang:pl": "// @2 / @4: długie nuty, jak w fanfarze",
+    "lang:en": "// @2 / @4: long notes, like a fanfare",
+    "lang:de": "// @2 / @4: lange Noten, wie in einer Fanfare",
+    "lang:es": "// @2 / @4: notas largas, como en una fanfarria",
+    "lang:fr": "// @2 / @4 : notes longues, comme dans une fanfare",
+    "lang:pt": "// @2 / @4: notas longas, como numa fanfarra",
+    "lang:eo": "// @2 / @4: longaj notoj, kiel en fanfaro"
+  },
+  {
+    "text": "\n$BRASS: deg(\"<[7@2 9@2] [10@4] [9@2 7@2] [6@4] [7@2 9@2] [12@4] [11@2 9@2] [9@4]>\")\n  .only(\"hero\")\n  .scale(KEY).oct(1).i(\"brass\").room(0.55).gain(0.4)\n\n$CHOIR: deg(\"<0,2,4 5,7,9 2,4,6 6,8,10>\")\n  .skip(\"mist\")\n  .scale(KEY).oct(1).i(\"choir\").room(0.7).gain(0.3)\n\n$BELL: deg(\"[0 ~ ~ ~]\").only(\"mist\").scale(KEY).oct(2).i(\"bell\").room(0.7).delay(0.5).gain(0.3)\n"
+  }
+]

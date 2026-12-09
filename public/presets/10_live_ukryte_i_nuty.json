@@ -1,0 +1,125 @@
+[
+  {
+    "text": "bpm(116)\nsongBars(8)\nconst KEY = scale(\"e\", \"minor\", 2)\n\n// =========================================================================\n"
+  },
+  {
+    "lang:pl": "// 10. ABSOLUTNE NAZWY NUT, UKRYTE EFEKTY (._param) I PRACA NA ZYWO",
+    "lang:en": "// 10. ABSOLUTE NOTE NAMES, HIDDEN FX (._param) & LIVE WORKFLOW",
+    "lang:eo": "// 10. ABSOLUTAJ NOTNOMOJ, KAŜITAJ EFEKTOJ (._param) KAJ VIVA LABORO",
+    "lang:de": "// 10. ABSOLUTE NOTENNAMEN, VERSTECKTE FX (._param) & LIVE-WORKFLOW",
+    "lang:es": "// 10. NOTAS ABSOLUTAS, EFECTOS OCULTOS (._param) Y FLUJO EN VIVO",
+    "lang:fr": "// 10. NOTES ABSOLUES, EFFETS CACHÉS (._param) & JEU EN DIRECT",
+    "lang:pt": "// 10. NOTAS ABSOLUTAS, EFEITOS OCULTOS (._param) E FLUXO AO VIVO"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Otworz prawy panel TRACKS: zobaczysz tylko suwaki bez przedrostka \"._\"!",
+    "lang:en": "// Open the right TRACKS panel: only knobs without the \"._\" prefix appear!",
+    "lang:eo": "// Malfermu la dekstran panelon TRACKS: videblos nur regiloj sen prefikso \"._\"!",
+    "lang:de": "// Öffne rechts das TRACKS-Panel: Nur Regler ohne das Präfix \"._\" werden gezeigt!",
+    "lang:es": "// Abre el panel TRACKS a la derecha: ¡solo verás controles sin prefijo \"._\"!",
+    "lang:fr": "// Ouvrez le panneau TRACKS à droite : seuls les réglages sans préfixe \"._\" s'affichent !",
+    "lang:pt": "// Abra o painel direito TRACKS: só aparecem controles sem o prefixo \"._\"!"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   ._lpf(), ._room() = dziala w dzwieku, ale ukrywa suwak w panelu TRACKS",
+    "lang:en": "//   ._lpf(), ._room() = active in audio, hidden from the TRACKS sliders",
+    "lang:eo": "//   ._lpf(), ._room() = aktiva en sono, kaŝita en la panelo TRACKS",
+    "lang:de": "//   ._lpf(), ._room() = im Klang aktiv, aber im TRACKS-Panel ausgeblendet",
+    "lang:es": "//   ._lpf(), ._room() = activo en el audio, oculto en los deslizadores TRACKS",
+    "lang:fr": "//   ._lpf(), ._room() = actif dans le son, masqué dans le panneau TRACKS",
+    "lang:pt": "//   ._lpf(), ._room() = ativo no áudio, oculto nos controles TRACKS"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   e3, fs4, bf3      = absolutne nuty w note(...) (nie wymagaja .scale())",
+    "lang:en": "//   e3, fs4, bf3      = absolute note names in note(...) (no .scale() needed)",
+    "lang:eo": "//   e3, fs4, bf3      = absolutaj notoj en note(...) (ne bezonas .scale())",
+    "lang:de": "//   e3, fs4, bf3      = absolute Noten in note(...) (kein .scale() nötig)",
+    "lang:es": "//   e3, fs4, bf3      = notas absolutas en note(...) (sin .scale())",
+    "lang:fr": "//   e3, fs4, bf3      = notes absolues dans note(...) (sans .scale())",
+    "lang:pt": "//   e3, fs4, bf3      = notas absolutas em note(...) (sem .scale())"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   Alt+M (Ctrl+/)    = szybkie wyciszenie sciezki pod kursorem (_$)",
+    "lang:en": "//   Alt+M (Ctrl+/)    = quick-mute the track under the cursor (_$)",
+    "lang:eo": "//   Alt+M (Ctrl+/)    = rapida silentigo de la trako sub la kursoro (_$)",
+    "lang:de": "//   Alt+M (Ctrl+/)    = Spur unter dem Cursor schnell stummschalten (_$)",
+    "lang:es": "//   Alt+M (Ctrl+/)    = silenciar rápido la pista bajo el cursor (_$)",
+    "lang:fr": "//   Alt+M (Ctrl+/)    = couper rapidement la piste sous le curseur (_$)",
+    "lang:pt": "//   Alt+M (Ctrl+/)    = silenciar rápido a faixa sob o cursor (_$)"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   [JAM] / [S] / WAV = gra na klawiaturze, Solo sciezki i eksport audio",
+    "lang:en": "//   [JAM] / [S] / WAV = live keyboard jam, track Solo & audio export",
+    "lang:eo": "//   [JAM] / [S] / WAV = klavara ludado, traka Soloo kaj sona eksporto",
+    "lang:de": "//   [JAM] / [S] / WAV = Keyboard-Jam, Spur-Solo & Audio-Export",
+    "lang:es": "//   [JAM] / [S] / WAV = tocar con el teclado, Solo de pista y exportar WAV",
+    "lang:fr": "//   [JAM] / [S] / WAV = jeu au clavier, Solo de piste et export audio WAV",
+    "lang:pt": "//   [JAM] / [S] / WAV = tocar no teclado, Solo de faixa e exportar WAV"
+  },
+  {
+    "text": "\n// =========================================================================\n\n$KICK: s(\"bd*4\")._duck(0.42).gain(slider(0.88, 0, 1.2))\n$SNARE: s(\"~ sd ~ sd\")._room(0.28)._gain(0.68)\n\n"
+  },
+  {
+    "lang:pl": "// rand() losuje pozycje stereo kazdego uderzenia hi-hatu (dziala tez na lpf, gain...):",
+    "lang:en": "// rand() randomizes stereo placement on every hi-hat hit (works on lpf, gain...):",
+    "lang:eo": "// rand() hazarde lokigas ĉiun ĉarlestono-baton (funkcias ankaŭ je lpf, gain...):",
+    "lang:de": "// rand() verteilt jeden Hi-Hat-Schlag zufällig im Panorama (auch für lpf, gain...):",
+    "lang:es": "// rand() aleatoriza la posición estéreo de cada hi-hat (vale para lpf, gain...):",
+    "lang:fr": "// rand() place aléatoirement chaque coup en stéréo (marche aussi sur lpf, gain...) :",
+    "lang:pt": "// rand() sorteia a posição estéreo de cada chimbal (vale para lpf, gain...):"
+  },
+  {
+    "text": "\n$HAT: s(\"hh*8\").pan(rand(0.18, 0.82))._gain(0.24)\n\n"
+  },
+  {
+    "lang:pl": "// note() przyjmuje absolutne nazwy nut (e2, c2, d2, b1) bez potrzeby .scale():",
+    "lang:en": "// note() takes absolute pitch names (e2, c2, d2, b1) directly with no .scale():",
+    "lang:eo": "// note() akceptas absolutajn notojn (e2, c2, d2, b1) rekte sen .scale():",
+    "lang:de": "// note() nimmt absolute Noten (e2, c2, d2, b1) direkt ohne .scale():",
+    "lang:es": "// note() toma notas absolutas (e2, c2, d2, b1) directamente sin .scale():",
+    "lang:fr": "// note() prend des notes absolues (e2, c2, d2, b1) directement sans .scale() :",
+    "lang:pt": "// note() usa notas absolutas (e2, c2, d2, b1) direto sem precisar de .scale():"
+  },
+  {
+    "text": "\n$BASS_NOTES: note(\"<[e2 ~ e2 e2] [c2 ~ c2 c2] [d2 ~ d2 d2] [b1 ~ d2 ~]>\")\n  .i(\"bass\")\n  .lpf(slider(780, 180, 3200))\n  ._gain(0.68)\n\n"
+  },
+  {
+    "lang:pl": "// sweep() plynnie przesuwa arpeggio od lewej do prawej strony i z powrotem:",
+    "lang:en": "// sweep() smoothly sweeps the arpeggio left-to-right and back:",
+    "lang:eo": "// sweep() glate movas la arpeĝon de maldekstro al dekstro kaj reen:",
+    "lang:de": "// sweep() schwenkt das Arpeggio weich von links nach rechts und zurück:",
+    "lang:es": "// sweep() barre suavemente el arpegio de izquierda a derecha y viceversa:",
+    "lang:fr": "// sweep() balaie doucement l'arpège de gauche à droite et retour :",
+    "lang:pt": "// sweep() move suavemente o arpejo da esquerda para a direita e volta:"
+  },
+  {
+    "text": "\n$PIANO: note(\"<[e4 g4 b4 e5] [c4 e4 g4 c5] [d4 fs4 a4 d5] [b3 d4 fs4 b4]>\")\n  .i(\"piano\")\n  .pan(sweep(0.15, 0.85, 8))\n  .delay(slider(0.38, 0, 0.8))\n  ._room(0.45)\n  .gain(slider(0.5, 0, 1))\n\n"
+  },
+  {
+    "lang:pl": "// Czysta gitara z wyraznymi nazwami nut (mozna podgladac dokladne progi na gryfie!):",
+    "lang:en": "// Clean guitar with explicit note names (watch exact frets light up on the neck!):",
+    "lang:eo": "// Pura gitaro kun eksplicitaj notnomoj (observu precizajn fretojn sur la kolo!):",
+    "lang:de": "// Cleane Gitarre mit expliziten Noten (sieh dir die exakten Bünde auf dem Griffbrett an!):",
+    "lang:es": "// Guitarra limpia con notas explícitas (¡mira los trastes exactos en el mástil!):",
+    "lang:fr": "// Guitare claire avec notes explicites (observez les frettes exactes sur le manche !) :",
+    "lang:pt": "// Guitarra limpa com notas explícitas (veja as casas exatas no braço!):"
+  },
+  {
+    "text": "\n$GTR_CLEAN: note(\"<[~ b3 ~ e4] [~ g3 ~ c4] [~ a3 ~ d4] [~ fs3 ~ b3]>\")\n  .i(\"guitar\").amp(\"clean\").cab(\"combo\").pickup(\"neck\")\n  .chorus(slider(0.45, 0, 1))\n  ._delay(0.32)._room(0.38)._gain(0.48)\n"
+  }
+]

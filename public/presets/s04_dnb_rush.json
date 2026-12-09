@@ -1,0 +1,41 @@
+[
+  {
+    "text": "bpm(174)\nsong(\n  [4, \"intro\"],\n  [8, \"drop\"],\n  [4, \"break\"],\n  [4, \"drop2\"]\n)\nconst KEY = scale(\"f\", \"minor\", 1)\n\n"
+  },
+  {
+    "lang:pl": "// DRUM & BASS — 20 taktów = 27,6 s @ 174 BPM",
+    "lang:en": "// DRUM & BASS — 20 bars = 27.6 s @ 174 BPM",
+    "lang:de": "// DRUM & BASS — 20 Takte = 27,6 s @ 174 BPM",
+    "lang:es": "// DRUM & BASS — 20 compases = 27,6 s @ 174 BPM",
+    "lang:fr": "// DRUM & BASS — 20 mesures = 27,6 s @ 174 BPM",
+    "lang:pt": "// DRUM & BASS — 20 compassos = 27,6 s @ 174 BPM",
+    "lang:eo": "// DRUM & BASS — 20 taktoj = 27,6 s @ 174 BPM"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Przełamany beat, bas \"reese\" i pad.",
+    "lang:en": "// A broken beat, a \"reese\" bass and a pad.",
+    "lang:de": "// Ein gebrochener Beat, ein „Reese“-Bass und ein Pad.",
+    "lang:es": "// Un beat roto, un bajo «reese» y un pad.",
+    "lang:fr": "// Un beat brisé, une basse « reese » et un pad.",
+    "lang:pt": "// Um beat quebrado, um baixo \"reese\" e um pad.",
+    "lang:eo": "// Rompita ritmo, \"reese\"-baso kaj pad."
+  },
+  {
+    "text": "\n\n$KICK: s({ intro: \"[bd ~ ~ ~]\", break: \"~\", _: \"<[bd ~ ~ ~ ~ ~ bd ~] [bd ~ ~ ~ ~ ~ bd ~] [bd ~ ~ ~ ~ bd ~ ~] [bd ~ ~ bd ~ ~ bd ~]>\" })\n  .duck(0.45).gain(1.0)\n$SNARE: s({ break: \"~\", _: \"[~ ~ ~ ~ sd ~ ~ ~]\" }).room(0.25).gain(1.0)\n"
+  },
+  {
+    "lang:pl": "// xor(A, B): tylko uderzenia, które są w jednym ze wzorców — nierówne szesnastki",
+    "lang:en": "// xor(A, B): only the hits that are in just one pattern — uneven sixteenths",
+    "lang:de": "// xor(A, B): nur die Schläge, die in genau einem Muster liegen — ungleichmäßige Sechzehntel",
+    "lang:es": "// xor(A, B): solo los golpes que están en un único patrón: semicorcheas irregulares",
+    "lang:fr": "// xor(A, B) : seulement les frappes présentes dans un seul motif — doubles croches inégales",
+    "lang:pt": "// xor(A, B): só as batidas que estão em apenas um padrão — semicolcheias irregulares",
+    "lang:eo": "// xor(A, B): nur la baton en nur unu ŝablono — malegalaj dekses-onaj"
+  },
+  {
+    "text": "\n$HAT: s(xor(\"[hh*8]\", \"[~ hh ~ ~ ~ hh ~ ~]\")).only(\"intro\", \"drop\", \"drop2\").pan(pingpong(0.3, 0.7)).gain(0.32)\n$RIDE: s(\"[~ oh]*2\").only(\"drop2\").gain(0.3)\n\n$REESE: deg(\"<[0 ~ 0 ~ ~ 0 ~ 0] [0 ~ 0 ~ ~ 3 ~ 5] [-2 ~ -2 ~ ~ -2 ~ -2] [-2 ~ -2 ~ ~ -1 ~ 0]>\")\n  .only(\"drop\", \"drop2\")\n  .scale(KEY).oct(-1).i(\"wob\").lpf(slider(900, 200, 4000)).gain(0.95)\n\n$PAD: deg(\"<0,2,4 5,7,9 3,5,7 -2,0,2>\")\n  .scale(KEY).oct(1).i(\"pad\").lpf({ break: 3000, _: 1500 }).room(0.6).gain({ break: 0.6, _: 0.4 })\n\n$STAB: deg(\"<[7 ~ ~ 9 ~ ~ 7 ~] [8 ~ ~ 10 ~ ~ 8 ~]>\")\n  .only(\"drop2\")\n  .scale(KEY).oct(1).i(\"saw\").lpf(3200).delay(0.3).pan(0.7).gain(0.5)\n"
+  }
+]

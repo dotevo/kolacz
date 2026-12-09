@@ -1,0 +1,41 @@
+[
+  {
+    "text": "bpm(150)\nsong(\n  [4, \"start\"],\n  [4, \"run\"],\n  [4, \"boss\"],\n  [4, \"win\"]\n)\n"
+  },
+  {
+    "lang:pl": "// modulate(2, 8): po 8 taktach tonacja skacze o 2 półtony w górę",
+    "lang:en": "// modulate(2, 8): after 8 bars the key jumps up two semitones",
+    "lang:de": "// modulate(2, 8): nach 8 Takten springt die Tonart zwei Halbtöne nach oben",
+    "lang:es": "// modulate(2, 8): tras 8 compases la tonalidad sube dos semitonos",
+    "lang:fr": "// modulate(2, 8) : après 8 mesures la tonalité monte de deux demi-tons",
+    "lang:pt": "// modulate(2, 8): após 8 compassos a tonalidade sobe dois semitons",
+    "lang:eo": "// modulate(2, 8): post 8 taktoj la tonalo saltas du duontonojn supren"
+  },
+  {
+    "text": "\nmodulate(2, 8)\nconst KEY = scale(\"c\", \"major\", 2)\nconst PROG = \"0 5 3 4\"\n\n"
+  },
+  {
+    "lang:pl": "// 8-BIT: PRZYGODA — 16 taktów = 25,6 s @ 150 BPM",
+    "lang:en": "// 8-BIT: ADVENTURE — 16 bars = 25.6 s @ 150 BPM",
+    "lang:de": "// 8-BIT: ABENTEUER — 16 Takte = 25,6 s @ 150 BPM",
+    "lang:es": "// 8 BITS: AVENTURA — 16 compases = 25,6 s @ 150 BPM",
+    "lang:fr": "// 8 BITS : AVENTURE — 16 mesures = 25,6 s @ 150 BPM",
+    "lang:pt": "// 8 BITS: AVENTURA — 16 compassos = 25,6 s @ 150 BPM",
+    "lang:eo": "// 8-BITA: AVENTURO — 16 taktoj = 25,6 s @ 150 BPM"
+  },
+  {
+    "text": "\n\n$KICK: s({ win: \"[bd ~ bd ~]\", _: \"[bd ~ ~ bd ~ ~ bd ~]\" }).gain(1.0)\n$SNARE: s(\"[~ sd ~ sd]\").skip(\"start\").gain(0.8)\n$HAT: s(\"[hh hh]*4\").pan(0.35).gain(0.3)\n\n$BASS: deg(\"<[0 0 0 0 0 0 0 0] [5 5 5 5 5 5 5 5] [3 3 3 3 3 3 3 3] [4 4 4 4 4 4 4 4]>\")\n  .scale(KEY).oct(-1).i(\"8bit\").gain(0.72)\n\n$ARP: deg(arp(PROG, \"up\"))\n  .scale(KEY).oct(1).i(\"8bit\").pan(pingpong(0.25, 0.75)).gain(0.46)\n\n"
+  },
+  {
+    "lang:pl": "// Melodia: skok, skok, długa nuta (@2)",
+    "lang:en": "// The melody: hop, hop, long note (@2)",
+    "lang:de": "// Die Melodie: hopp, hopp, lange Note (@2)",
+    "lang:es": "// La melodía: salto, salto, nota larga (@2)",
+    "lang:fr": "// La mélodie : saut, saut, note longue (@2)",
+    "lang:pt": "// A melodia: pulo, pulo, nota longa (@2)",
+    "lang:eo": "// La melodio: salto, salto, longa noto (@2)"
+  },
+  {
+    "text": "\n$LEAD: deg(\"<[7 ~ 9 11] [12@2 11 9] [9 ~ 7 5] [7@2 ~ ~] [7 9 11 12] [14@2 12 11] [9 11 12 11] [12@4]>\")\n  .skip(\"start\")\n  .scale(KEY).oct(1).i(\"8bit\").vib(0.2).gain(0.62)\n\n$NOISE: s(\"cr\").when(\"1, 5, 9, 13\").gain(0.6)\n"
+  }
+]

@@ -1,0 +1,173 @@
+[
+  {
+    "text": "bpm(128)\nsong(\n  [4, \"intro\"],\n  [4, \"verse\"],\n  [4, \"chorus\"],\n  [4, \"outro\"]\n)\n"
+  },
+  {
+    "lang:pl": "// Odkomentuj ponizsza linijke, aby automatycznie podnosic tonacje o +1 polton co 8 taktow:",
+    "lang:en": "// Uncomment the line below to transpose up +1 semitone every 8 bars:",
+    "lang:eo": "// Malkomentu la suban linion por altigi la tonalon je +1 duontono ĉiujn 8 taktojn:",
+    "lang:de": "// Entkommentiere die Zeile unten, um alle 8 Takte um +1 Halbton zu modulieren:",
+    "lang:es": "// Descomenta la línea de abajo para subir +1 semitono cada 8 compases:",
+    "lang:fr": "// Décommentez la ligne ci-dessous pour monter d'un demi-ton toutes les 8 mesures :",
+    "lang:pt": "// Descomente a linha abaixo para subir +1 semitom a cada 8 compassos:"
+  },
+  {
+    "text": "\n// modulate(1, 8)\n\nconst KEY = scale(\"e\", \"minor\", 2)\n\n// =========================================================================\n"
+  },
+  {
+    "lang:pl": "// 03. BUDOWANIE CALYCH UTWOROW: song(), SEKCJE, .only() / .skip(), .when() / .unless()",
+    "lang:en": "// 03. SONG ARRANGEMENT: song(), SECTIONS, .only() / .skip(), .when() / .unless()",
+    "lang:eo": "// 03. KANTA STRUKTURO: song(), SEKCIOJ, .only() / .skip(), .when() / .unless()",
+    "lang:de": "// 03. SONG-AUFBAU: song(), SEKTIONEN, .only() / .skip(), .when() / .unless()",
+    "lang:es": "// 03. ESTRUCTURA DEL TEMA: song(), SECCIONES, .only() / .skip(), .when() / .unless()",
+    "lang:fr": "// 03. STRUCTURE DU MORCEAU : song(), SECTIONS, .only() / .skip(), .when() / .unless()",
+    "lang:pt": "// 03. ESTRUTURA DA MÚSICA: song(), SEÇÕES, .only() / .skip(), .when() / .unless()"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Kliknij nazwe sekcji na pasku SONG u gory, aby zapetlic wybrana czesc!",
+    "lang:en": "// Click any section pill on the top SONG bar to loop that part!",
+    "lang:eo": "// Alklaku nomon de sekcio en la supra stango SONG por bukli tiun parton!",
+    "lang:de": "// Klicke oben in der SONG-Leiste auf eine Sektion, um sie zu loopen!",
+    "lang:es": "// ¡Haz clic en una sección de la barra SONG arriba para ponerla en bucle!",
+    "lang:fr": "// Cliquez sur une section dans la barre SONG en haut pour la mettre en boucle !",
+    "lang:pt": "// Clique em uma seção na barra SONG acima para colocá-la em loop!"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Klucz \"_\" w slowniku { ... } oznacza wartosc domyslna dla reszty sekcji.",
+    "lang:en": "// The \"_\" key inside { ... } acts as the default fallback for all other sections.",
+    "lang:eo": "// La ŝlosilo \"_\" en { ... } signifas defaŭltan valoron por ceteraj sekcioj.",
+    "lang:de": "// Der Schlüssel \"_\" in { ... } dient als Standardwert für alle übrigen Sektionen.",
+    "lang:es": "// La clave \"_\" en { ... } define el valor por defecto para el resto de secciones.",
+    "lang:fr": "// La clé \"_\" dans { ... } sert de valeur par défaut pour les autres sections.",
+    "lang:pt": "// A chave \"_\" em { ... } define o valor padrão para as demais seções."
+  },
+  {
+    "text": "\n// =========================================================================\n\n"
+  },
+  {
+    "lang:pl": "// Slownik na bebny i parametry (.duck, .gain) zmienia energie w trakcie utworu:",
+    "lang:en": "// Section maps on drums and params (.duck, .gain) shift energy dynamically:",
+    "lang:eo": "// Sekciaj mapoj sur drumoj kaj parametroj (.duck, .gain) ŝanĝas energion:",
+    "lang:de": "// Sektions-Maps auf Drums und Parametern (.duck, .gain) steuern die Dynamik:",
+    "lang:es": "// Los mapas por sección en batería y parámetros (.duck, .gain) varían la energía:",
+    "lang:fr": "// Les tables par section sur batterie et effets (.duck, .gain) modulent l'énergie :",
+    "lang:pt": "// Mapas por seção em bateria e parâmetros (.duck, .gain) mudam a energia:"
+  },
+  {
+    "text": "\n$KICK: s({\n  intro:  \"[bd ~ ~ ~]*2\",\n  chorus: \"bd*4\",\n  outro:  \"[bd ~ ~ ~]*2\",\n  _:      \"bd*4\"\n}).duck({ intro: 0.15, chorus: 0.6, _: 0.4 }).gain({ intro: 0.6, _: 0.9 })\n\n"
+  },
+  {
+    "lang:pl": "// .skip(\"intro\") wylacza werbel podczas wstepu:",
+    "lang:en": "// .skip(\"intro\") mutes the snare during the intro:",
+    "lang:eo": "// .skip(\"intro\") silentigas la knartamburon dum la enkonduko:",
+    "lang:de": "// .skip(\"intro\") schaltet die Snare während des Intros aus:",
+    "lang:es": "// .skip(\"intro\") silencia la caja durante la intro:",
+    "lang:fr": "// .skip(\"intro\") coupe la caisse claire pendant l'intro :",
+    "lang:pt": "// .skip(\"intro\") silencia a caixa durante a introdução:"
+  },
+  {
+    "text": "\n$SNARE: s(\"<[~ sd ~ sd]!3 [~ sd ~ [sd sd]]>\")\n  .skip(\"intro\")\n  .room(0.28).gain(0.72)\n\n$HAT: s({\n  intro:  \"[~ hh]*2\",\n  chorus: \"[hh hh oh hh]*4\",\n  _:      \"[~ hh]*4\"\n}).pan(pingpong(0.32, 0.68)).gain(0.28)\n\n"
+  },
+  {
+    "lang:pl": "// arrange() laczy rozne bloki niezaleznie od nazw sekcji song():",
+    "lang:en": "// arrange() sequences custom bar blocks independently of song() section names:",
+    "lang:eo": "// arrange() kunigas blokojn sendepende de la sekcinomoj en song():",
+    "lang:de": "// arrange() verknüpft Taktblöcke unabhängig von den song()-Sektionsnamen:",
+    "lang:es": "// arrange() encadena bloques por compases aparte de los nombres de song():",
+    "lang:fr": "// arrange() enchaîne des blocs de mesures indépendamment des noms de song() :",
+    "lang:pt": "// arrange() encadeia blocos independentemente dos nomes de seção em song():"
+  },
+  {
+    "text": "\n$BASS: deg(arrange(\n  [4, \"<0 5 3 4>\"],\n  [4, \"<[0*4] [5*4] [3*4] [4*4]>\"]\n)).scale(KEY).i(\"bass\")\n  .lpf({ intro: 420, chorus: 1300, _: 750 })\n  .gain(0.68)\n\n"
+  },
+  {
+    "lang:pl": "// .only(\"chorus\") uruchamia glowny motyw wylacznie w refrenie:",
+    "lang:en": "// .only(\"chorus\") plays the main hook exclusively in the chorus:",
+    "lang:eo": "// .only(\"chorus\") ludas la ĉefan motivon nur en la refreno:",
+    "lang:de": "// .only(\"chorus\") spielt das Hauptmotiv ausschließlich im Refrain:",
+    "lang:es": "// .only(\"chorus\") activa el motivo principal solo en el estribillo:",
+    "lang:fr": "// .only(\"chorus\") joue le thème principal uniquement dans le refrain :",
+    "lang:pt": "// .only(\"chorus\") toca o tema principal apenas no refrão:"
+  },
+  {
+    "text": "\n$LEAD: deg(arp(\"<0 5 3 4>\", \"trance\"))\n  .only(\"chorus\")\n  .scale(KEY).oct(2).i(\"saw\")\n  .lpf(slider(3200, 600, 9000)).delay(0.4).room(0.4).gain(0.45)\n\n"
+  },
+  {
+    "lang:pl": "// Podklad akordowy gra w kazdej sekcji oprocz refrenu (.skip(\"chorus\")):",
+    "lang:en": "// Background pad plays in every section except the chorus (.skip(\"chorus\")):",
+    "lang:eo": "// Fona pad-akordo ludas en ĉiu sekcio krom la refreno (.skip(\"chorus\")):",
+    "lang:de": "// Das Pad spielt in jeder Sektion außer dem Refrain (.skip(\"chorus\")):",
+    "lang:es": "// El colchón armónico suena en todo menos en el estribillo (.skip(\"chorus\")):",
+    "lang:fr": "// La nappe d'accords joue partout sauf au refrain (.skip(\"chorus\")) :",
+    "lang:pt": "// A cama de acordes toca em todas as seções exceto no refrão (.skip(\"chorus\")):"
+  },
+  {
+    "text": "\n$PAD: deg(\"<0,2,4 5,7,9 3,5,7 4,6,8>\")\n  .skip(\"chorus\")\n  .scale(KEY).oct(1).i(\"strings\")\n  .lpf(1800).room(0.55).gain(0.32)\n\n"
+  },
+  {
+    "lang:pl": "// .when(\"bary\") wlacza sciezke tylko w podanych taktach (liczonych od 1 w calym utworze),",
+    "lang:en": "// .when(\"bars\") enables a track only on listed bars (1-based across the song),",
+    "lang:eo": "// .when(\"taktoj\") ŝaltas trakon nur en donitaj taktoj (ekde 1 tra la kanto),",
+    "lang:de": "// .when(\"Takte\") aktiviert eine Spur nur in angegebenen Takten (ab 1 gezählt),",
+    "lang:es": "// .when(\"compases\") activa la pista solo en los compases indicados (desde 1),",
+    "lang:fr": "// .when(\"mesures\") active la piste uniquement aux mesures données (dès 1),",
+    "lang:pt": "// .when(\"compassos\") ativa a faixa apenas nos compassos indicados (desde 1),"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// .unless(\"bary\") robi odwrotnie. Mozna podac zakresy i listy: .when(\"5-8, 12\").",
+    "lang:en": "// .unless(\"bars\") does the opposite. Ranges and lists work: .when(\"5-8, 12\").",
+    "lang:eo": "// .unless(\"taktoj\") faras la malon. Intervaloj kaj listoj eblas: .when(\"5-8, 12\").",
+    "lang:de": "// .unless(\"Takte\") macht das Gegenteil. Bereiche sind möglich: .when(\"5-8, 12\").",
+    "lang:es": "// .unless(\"compases\") hace lo contrario. Admite rangos y listas: .when(\"5-8, 12\").",
+    "lang:fr": "// .unless(\"mesures\") fait l'inverse. Plages et listes acceptées : .when(\"5-8, 12\").",
+    "lang:pt": "// .unless(\"compassos\") faz o inverso. Aceita intervalos e listas: .when(\"5-8, 12\")."
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// UWAGA: petle utworu daje song(...) (albo songBars(n)). Bez nich numer taktu rosnie",
+    "lang:en": "// NOTE: song(...) (or songBars(n)) loops the bar counter. Without them, bar numbers grow",
+    "lang:eo": "// NOTU: song(...) (aŭ songBars(n)) buklas taktojn. Sen ili taktonumeroj kreskas",
+    "lang:de": "// HINWEIS: song(...) (oder songBars(n)) setzt die Taktschleife. Ohne sie zählt der Takt",
+    "lang:es": "// NOTA: song(...) (o songBars(n)) crea el bucle del tema. Sin ellos, el compás sube",
+    "lang:fr": "// NOTE : song(...) (ou songBars(n)) boucle la structure. Sans eux, le compteur monte",
+    "lang:pt": "// NOTA: song(...) (ou songBars(n)) define o ciclo da música. Sem eles, o compasso sobe"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// w nieskonczonosc i taka sciezka zagralaby tylko RAZ.",
+    "lang:en": "// forever and a .when() track would only play ONCE.",
+    "lang:eo": "// senfine kaj tia trako ludus nur UNU Fojon.",
+    "lang:de": "// endlos weiter und die Spur würde nur EINMAL spielen.",
+    "lang:es": "// sin fin y esa pista sonaría solo UNA vez.",
+    "lang:fr": "// à l'infini et cette piste ne jouerait qu'UNE fois.",
+    "lang:pt": "// sem parar e essa faixa tocaria apenas UMA vez."
+  },
+  {
+    "text": "\n$FILL: s(\"[~ ~ t1 t2]\")\n  .when(\"4, 8, 12, 16\")\n  .room(0.2).gain(0.6)\n\n"
+  },
+  {
+    "lang:pl": "// Talerz wchodzi dopiero po wstepie (takty 1-4 pomijamy):",
+    "lang:en": "// Ride enters right after the intro (skipping bars 1-4):",
+    "lang:eo": "// Ride-cimbalo eniras post la enkonduko (preterlasas taktojn 1-4):",
+    "lang:de": "// Das Ride-Becken setzt nach dem Intro ein (Takte 1-4 übersprungen):",
+    "lang:es": "// El plato ride entra tras la intro (omite los compases 1-4):",
+    "lang:fr": "// La cymbale ride entre après l'intro (mesures 1-4 ignorées) :",
+    "lang:pt": "// O prato ride entra depois da intro (pula os compassos 1-4):"
+  },
+  {
+    "text": "\n$RIDE: s(\"[~ oh]*2\")\n  .unless(\"1-4\")\n  .gain(0.22)\n"
+  }
+]

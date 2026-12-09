@@ -1,0 +1,65 @@
+[
+  {
+    "text": "bpm(108)\nsong([4, \"intro\"], [4, \"verse\"], [4, \"chorus\"], [4, \"outro\"])\n\n// =========================================================================\n"
+  },
+  {
+    "lang:pl": "// 14. PIOSENKA OGNISKOWA: akordy (Am Dm G C), chord() i rytmika z kropka @1.5",
+    "lang:en": "// 14. CAMPFIRE SONG: standard chords (Am Dm G C), chord() & dotted @1.5",
+    "lang:eo": "// 14. TENDARFAJRA KANTO: akordoj (Am Dm G C), chord() & punktita @1.5",
+    "lang:de": "// 14. LAGERFEUER-SONG: Akkordsymbole (Am Dm G C), chord() & punktiert @1.5",
+    "lang:es": "// 14. CANCIÓN DE FOGATA: acordes (Am Dm G C), chord() y puntillo @1.5",
+    "lang:fr": "// 14. FEU DE CAMP : accords (Am Dm G C), chord() et note pointée @1.5",
+    "lang:pt": "// 14. CANÇÃO DE FOGUEIRA: acordes (Am Dm G C), chord() e pontuada @1.5"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Nie musisz pamietac oktaw ani skal — wystarczy zwykly zapis akordow (Am, Dm, G7, Dsus4):",
+    "lang:en": "// You can write standard chord symbols directly (Am, Dm, C, G7, Dsus4):",
+    "lang:eo": "// Vi povas skribi normajn akord-simbolojn rekte (Am, Dm, C, G7, Dsus4):",
+    "lang:de": "// Du kannst normale Akkordsymbole direkt schreiben (Am, Dm, C, G7, Dsus4):",
+    "lang:es": "// Puedes escribir símbolos de acordes directamente (Am, Dm, C, G7, Dsus4):",
+    "lang:fr": "// Vous pouvez écrire des symboles d'accords directement (Am, Dm, C, G7, Dsus4) :",
+    "lang:pt": "// Você pode escrever cifras de acordes diretamente (Am, Dm, C, G7, Dsus4):"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   chord(\"<Am F C G>\").strum(\"island\").i(\"guitar\")  -> gotowa gitara akustyczna + bicie ogniskowe!",
+    "lang:en": "//   chord(\"<Am F C G>\").strum(\"island\").i(\"guitar\")  -> instant acoustic guitar + island strum!",
+    "lang:eo": "//   chord(\"<Am F C G>\").strum(\"island\").i(\"guitar\")  -> tuja akustika gitaro + batstilo!",
+    "lang:de": "//   chord(\"<Am F C G>\").strum(\"island\").i(\"guitar\")  -> sofortige Akustikgitarre + Schlagmuster!",
+    "lang:es": "//   chord(\"<Am F C G>\").strum(\"island\").i(\"guitar\")  -> guitarra acústica + rasgueo al instante!",
+    "lang:fr": "//   chord(\"<Am F C G>\").strum(\"island\").i(\"guitar\")  -> guitare acoustique + rythmique instantanée !",
+    "lang:pt": "//   chord(\"<Am F C G>\").strum(\"island\").i(\"guitar\")  -> violão acústico + batida instantânea!"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Wewnatrz { ... } nacisnij Ctrl+Space lub wpisz znak, aby podpowiedziec sekcje utworu.",
+    "lang:en": "// Inside { ... } press Ctrl+Space (or type) to autocomplete section names from song().",
+    "lang:eo": "// Ene de { ... } premu Ctrl+Space por aŭtomate kompletigi sekciojn el song().",
+    "lang:de": "// In { ... } drücke Ctrl+Space für Autovervollständigung der Sektionen aus song().",
+    "lang:es": "// Dentro de { ... } pulsa Ctrl+Space para autocompletar secciones de song().",
+    "lang:fr": "// Dans { ... }, appuyez sur Ctrl+Space pour compléter les sections de song().",
+    "lang:pt": "// Dentro de { ... } pressione Ctrl+Space para autocompletar seções de song()."
+  },
+  {
+    "text": "\n\nconst PROG = \"<Am F C G>\"\n\n$CAMPFIRE: chord({\n  intro: \"<Am Dm>\",\n  verse: PROG,\n  chorus: \"<Am F C G>\",\n  outro: \"<Am!2 E7 [Am ~]>\"\n}).strum(\"island\").i(\"guitar\").amp(\"acoustic\").cab(\"acoustic\").spread(0.45).gain(slider(0.76, 0, 1))\n\n"
+  },
+  {
+    "lang:pl": "// Podglad akordow dziala tez w note(...) gdy uzyjesz wzorca .chord(\"min maj [sus2 maj] min\")",
+    "lang:en": "// Pattern-based .chord(...) previews resolved chord names live + dotted note a3@1.5:",
+    "lang:eo": "// Ŝablono en .chord(...) montras akordnomojn + punktita noto a3@1.5:",
+    "lang:de": "// .chord(...) als Muster zeigt Akkordnamen live + punktierte Note a3@1.5:",
+    "lang:es": "// .chord(...) como patrón muestra nombres de acordes + nota con puntillo a3@1.5:",
+    "lang:fr": "// .chord(...) en motif affiche les accords en direct + note pointée a3@1.5 :",
+    "lang:pt": "// .chord(...) em padrão mostra os nomes dos acordes + nota pontuada a3@1.5:"
+  },
+  {
+    "text": "\n$KEYS: note({\n  intro: \"~\",\n  verse: \"a3 f3 c4 g3\",\n  chorus: \"a3@1.5 g3@0.5 [c4 g3] a3\",\n  outro: \"a3@2 ~\"\n}).chord({\n  verse: \"min maj maj maj\",\n  chorus: \"min maj [sus2 maj] min\",\n  _: \"min\"\n}).i(\"epiano\").room(0.45).pan(0.3).gain(slider(0.32, 0, 1))\n\n$BASS: note(\"<a2 f2 c3 g2>\").i(\"bass\").lpf(720).gain(slider(0.62, 0, 1)).only(\"verse\", \"chorus\")\n\n$SHAKER: s({\n  intro: \"sh*4\",\n  verse: \"[~ sh]*4\",\n  chorus: \"[bd ~ hh ~] [~ sh bd ~]\",\n  outro: \"sh ~ ~ ~\"\n}).gain(slider(0.42, 0, 1))\n"
+  }
+]

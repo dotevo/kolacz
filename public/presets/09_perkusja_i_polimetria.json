@@ -1,0 +1,137 @@
+[
+  {
+    "text": "bpm(124)\nconst KEY = scale(\"a\", \"harmonic\", 2)\n\n// =========================================================================\n"
+  },
+  {
+    "lang:pl": "// 09. PELNA PERKUSJA, PRZEJSCIA, IMPACT/RISER I POLIMETRIA",
+    "lang:en": "// 09. FULL DRUMS, FILLS, IMPACT/RISER & POLYMETER",
+    "lang:eo": "// 09. PLENA DRUMARO, TRANSIROJ, IMPACT/RISER KAJ POLIMETRIO",
+    "lang:de": "// 09. VOLLE DRUMS, FILLS, IMPACT/RISER & POLYMETRIK",
+    "lang:es": "// 09. BATERÍA COMPLETA, REDOBLES, IMPACT/RISER Y POLIMETRÍA",
+    "lang:fr": "// 09. BATTERIE COMPLÈTE, BREAKS, IMPACT/RISER & POLYMÉTRIE",
+    "lang:pt": "// 09. BATERIA COMPLETA, VIRADAS, IMPACT/RISER E POLIMETRIA"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Poznaj wszystkie probki perkusyjne i zobacz jak rozne dlugosci fraz sie mijaja!",
+    "lang:en": "// Explore all drum samples and hear how unequal phrase lengths shift against each other!",
+    "lang:eo": "// Ekkonu ĉiujn drum-specimenojn kaj aŭdu kiel malsamaj frazlongoj interkruĉiĝas!",
+    "lang:de": "// Entdecke alle Drum-Samples und höre, wie ungleiche Phrasenlängen wandern!",
+    "lang:es": "// ¡Explora todos los golpes de batería y cómo se cruzan frases de distinta duración!",
+    "lang:fr": "// Découvrez tous les sons de batterie et comment des phrases inégales se décalent !",
+    "lang:pt": "// Conheça todas as peças de bateria e ouça frases de tamanhos diferentes se cruzarem!"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   bd / bk = stopa klubowa / metalowa    t1 t2 t3 = tomy (wysoki -> niski)",
+    "lang:en": "//   bd / bk = club / metal kick           t1 t2 t3 = toms (high -> low)",
+    "lang:eo": "//   bd / bk = kluba / metala piedtamburo  t1 t2 t3 = tomoj (alta -> malalta)",
+    "lang:de": "//   bd / bk = Club- / Metal-Kick          t1 t2 t3 = Toms (hoch -> tief)",
+    "lang:es": "//   bd / bk = bombo club / metal          t1 t2 t3 = toms (agudo -> grave)",
+    "lang:fr": "//   bd / bk = grosse caisse club / métal  t1 t2 t3 = toms (aigu -> grave)",
+    "lang:pt": "//   bd / bk = bumbo club / metal          t1 t2 t3 = tons (agudo -> grave)"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   sd / cp = werbel / klaskanie          cr / rd / ch = crash / ride / china",
+    "lang:en": "//   sd / cp = snare / clap                cr / rd / ch = crash / ride / china",
+    "lang:eo": "//   sd / cp = knartamburo / manklako      cr / rd / ch = crash / ride / china",
+    "lang:de": "//   sd / cp = Snare / Clap                cr / rd / ch = Crash / Ride / China",
+    "lang:es": "//   sd / cp = caja / palmada              cr / rd / ch = crash / ride / china",
+    "lang:fr": "//   sd / cp = caisse claire / clap        cr / rd / ch = crash / ride / china",
+    "lang:pt": "//   sd / cp = caixa / palma               cr / rd / ch = crash / ride / china"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   hh / oh = zamkniety / otwarty hi-hat  im / rs = uderzenie sub-drop / riser",
+    "lang:en": "//   hh / oh = closed / open hi-hat        im / rs = sub-drop impact / riser",
+    "lang:eo": "//   hh / oh = fermita / malferma ĉarlest. im / rs = sub-frapo / supreniro",
+    "lang:de": "//   hh / oh = geschl. / offene Hi-Hat     im / rs = Sub-Drop-Impact / Riser",
+    "lang:es": "//   hh / oh = hi-hat cerrado / abierto    im / rs = impacto sub-drop / riser",
+    "lang:fr": "//   hh / oh = charley fermé / ouvert      im / rs = impact sub-drop / riser",
+    "lang:pt": "//   hh / oh = chimbal fechado / aberto    im / rs = impacto sub-drop / riser"
+  },
+  {
+    "text": "\n// =========================================================================\n\n"
+  },
+  {
+    "lang:pl": "// Stopa z przejsciem co 4 takty (!3 powtarza pierwsze trzy takty):",
+    "lang:en": "// Kick with a fill every 4th bar (!3 repeats the first three bars):",
+    "lang:eo": "// Piedtamburo kun transiro ĉiun 4-an takton (!3 ripetas la unuajn tri):",
+    "lang:de": "// Kick mit Fill jeden 4. Takt (!3 wiederholt die ersten drei Takte):",
+    "lang:es": "// Bombo con cambio cada 4.º compás (!3 repite los tres primeros):",
+    "lang:fr": "// Grosse caisse avec break toutes les 4 mesures (!3 répète les 3 premières) :",
+    "lang:pt": "// Bumbo com variação a cada 4º compasso (!3 repete os três primeiros):"
+  },
+  {
+    "text": "\n$KICK: s(\"<[bd ~ ~ bd ~ ~ bd ~]!3 [bd ~ bk bk ~ bk bk bk]>\")\n  .duck(0.38).gain(0.88)\n\n"
+  },
+  {
+    "lang:pl": "// Werbel z narastajacym przejsciem na tomach t1-t2-t3 w 4. takcie:",
+    "lang:en": "// Snare with a rolling t1-t2-t3 tom fill on bar 4:",
+    "lang:eo": "// Knartamburo kun kreskanta tom-transiro t1-t2-t3 en la 4-a takto:",
+    "lang:de": "// Snare mit Tom-Fill über t1-t2-t3 in Takt 4:",
+    "lang:es": "// Caja con redoble descendente en toms t1-t2-t3 en el 4.º compás:",
+    "lang:fr": "// Caisse claire avec descente de toms t1-t2-t3 à la 4e mesure :",
+    "lang:pt": "// Caixa com virada nos tons t1-t2-t3 no 4º compasso:"
+  },
+  {
+    "text": "\n$SNARE: s(\"<[~ sd ~ sd]!3 [~ sd t1 [t2 t3]]>\").room(0.25).gain(0.7)\n\n"
+  },
+  {
+    "lang:pl": "// Talerze i akcenty: crash (cr) na 1. takcie, china (ch) na 3., otwarty hat (oh):",
+    "lang:en": "// Cymbals and accents: crash (cr) on bar 1, china (ch) on 3, open hat (oh):",
+    "lang:eo": "// Cimbaloj kaj akcentoj: crash (cr) en takto 1, china (ch) en 3, malferma ĉarlestono (oh):",
+    "lang:de": "// Becken und Akzente: Crash (cr) auf Takt 1, China (ch) auf 3, offene Hat (oh):",
+    "lang:es": "// Platos y acentos: crash (cr) en el 1, china (ch) en el 3, hi-hat abierto (oh):",
+    "lang:fr": "// Cymbales et accents : crash (cr) mesure 1, china (ch) mesure 3, hat ouvert (oh) :",
+    "lang:pt": "// Pratos e acentos: crash (cr) no 1º, china (ch) no 3º, chimbal aberto (oh):"
+  },
+  {
+    "text": "\n$CYMBALS: s(\"<[cr ~ hh oh hh hh oh hh] [rd ~ rd ~ rd ~ rd oh] [ch ~ hh hh oh ~ hh hh] [hh*4 [t1 t2] [t3 cp]]>\")\n  .pan(pingpong(0.28, 0.72)).gain(0.34)\n\n"
+  },
+  {
+    "lang:pl": "// Kinowe efekty FX: \"im\" (impact) w 1. takcie oraz \"rs\" (riser) w 4. takcie przed powrotem:",
+    "lang:en": "// Cinematic FX: \"im\" (impact) on bar 1 and \"rs\" (riser) on bar 4 before looping:",
+    "lang:eo": "// Kinaj efektoj FX: \"im\" (impact) en takto 1 kaj \"rs\" (riser) en takto 4 antaŭ reveno:",
+    "lang:de": "// Kino-FX: \"im\" (Impact) auf Takt 1 und \"rs\" (Riser) auf Takt 4 vor dem Loop:",
+    "lang:es": "// FX de cine: \"im\" (impacto) en compás 1 y \"rs\" (riser) en el 4 antes de volver:",
+    "lang:fr": "// FX cinéma : \"im\" (impact) mesure 1 et \"rs\" (riser) mesure 4 avant le retour :",
+    "lang:pt": "// FX cinematográficos: \"im\" (impacto) no compasso 1 e \"rs\" (riser) no 4 antes da volta:"
+  },
+  {
+    "text": "\n$FX: s(\"<[im ~ ~ ~] ~ ~ [~ ~ rs ~]>\").room(0.55).gain(0.5)\n\n"
+  },
+  {
+    "lang:pl": "// POLIMETRIA: 5 nut basu gra w tempie .fast(0.75) na tle taktu 4/4!",
+    "lang:en": "// POLYMETER: 5 bass notes running at .fast(0.75) over a 4/4 beat!",
+    "lang:eo": "// POLIMETRIO: 5 basnotoj ludas je .fast(0.75) kontraŭ 4/4-takto!",
+    "lang:de": "// POLYMETRIK: 5 Bassnoten laufen mit .fast(0.75) über dem 4/4-Takt!",
+    "lang:es": "// POLIMETRÍA: ¡5 notas de bajo a .fast(0.75) sobre un compás de 4/4!",
+    "lang:fr": "// POLYMÉTRIE : 5 notes de basse en .fast(0.75) sur un rythme 4/4 !",
+    "lang:pt": "// POLIMETRIA: 5 notas de baixo tocando em .fast(0.75) sobre o 4/4!"
+  },
+  {
+    "text": "\n$BASS_POLY: deg(\"0 ~ 0 3 4\")\n  .scale(KEY).oct(-1).i(\"bass\")\n  .fast(0.75).lpf(880).gain(0.62)\n\n"
+  },
+  {
+    "lang:pl": "// 7 nut na plucku stale przesuwa akcenty wzgledem 4 uderzen stopy:",
+    "lang:en": "// 7 pluck notes continually shift accents against the 4-on-the-floor kick:",
+    "lang:eo": "// 7 plukitaj notoj senĉese ŝovas akcentojn rilate al la 4 piedtamburaj batoj:",
+    "lang:de": "// 7 Pluck-Noten verschieben ihre Akzente laufend gegen den 4/4-Kick:",
+    "lang:es": "// 7 notas de pluck desplazan continuamente los acentos frente a los 4 bombos:",
+    "lang:fr": "// 7 notes de pluck décalent sans cesse leurs accents face aux 4 kicks :",
+    "lang:pt": "// 7 notas de pluck deslocam os acentos continuamente contra os 4 bumbos:"
+  },
+  {
+    "text": "\n$PLUCK_7: deg(\"7 ~ 5 4 ~ 3 2\")\n  .scale(KEY).oct(1).i(\"pluck\")\n  .pan(wave(0.5, 0.2, 0.8))\n  .delay(0.38).room(0.35).gain(0.42)\n"
+  }
+]

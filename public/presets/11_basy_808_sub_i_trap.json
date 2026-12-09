@@ -1,0 +1,137 @@
+[
+  {
+    "text": "bpm(136)\nsongBars(8)\nconst KEY = scale(\"f\", \"minor\", 2)\n\n// =========================================================================\n"
+  },
+  {
+    "lang:pl": "// 11. TRAP & MODERN BEAT: 808, CLEAN SUB ORAZ PERKUSJA (rim, sh, cb, cp)",
+    "lang:en": "// 11. TRAP & MODERN BEAT: 808, CLEAN SUB & PERCUSSION (rim, sh, cb, cp)",
+    "lang:eo": "// 11. TRAP & MODERNA TAKTO: 808, PURA SUBBASO KAJ PERKUTO (rim, sh, cb, cp)",
+    "lang:de": "// 11. TRAP & MODERN BEAT: 808, CLEAN SUB & PERCUSSION (rim, sh, cb, cp)",
+    "lang:es": "// 11. TRAP & BEAT MODERNO: 808, SUB LIMPIO Y PERCUSIÓN (rim, sh, cb, cp)",
+    "lang:fr": "// 11. TRAP & BEAT MODERNE : 808, SUB PROPRE & PERCUSSIONS (rim, sh, cb, cp)",
+    "lang:pt": "// 11. TRAP & BEAT MODERNO: 808, SUB LIMPO E PERCUSSÃO (rim, sh, cb, cp)"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Poznaj nowoczesny dol pasma oraz nowe brzmienia perkusyjne:",
+    "lang:en": "// Meet modern low-end bass engines and classic percussive hits:",
+    "lang:eo": "// Ekkonu modernajn malaltfrekvencajn basojn kaj klasikajn perkut-sonojn:",
+    "lang:de": "// Entdecke modernen Tiefbass und klassische Percussion-Sounds:",
+    "lang:es": "// Descubre graves modernos y nuevos sonidos de percusión:",
+    "lang:fr": "// Découvrez des basses modernes et des percussions classiques :",
+    "lang:pt": "// Conheça graves modernos e novas peças de percussão:"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   .i(\"808\")  = subbas trapowy z uderzeniem ataku i cieplym przesterem",
+    "lang:en": "//   .i(\"808\")  = trap 808 sub with punchy attack and warm saturation",
+    "lang:eo": "//   .i(\"808\")  = trapa 808-subbaso kun forta atako kaj varma saturado",
+    "lang:de": "//   .i(\"808\")  = Trap-808-Sub mit knackigem Attack und warmer Sättigung",
+    "lang:es": "//   .i(\"808\")  = sub 808 de trap con pegada inicial y saturación cálida",
+    "lang:fr": "//   .i(\"808\")  = sub 808 trap avec attaque franche et saturation chaude",
+    "lang:pt": "//   .i(\"808\")  = sub 808 de trap com ataque firme e saturação quente"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   .i(\"sub\")  = czysty, gleboki analogowy subbas (idealny pod akordy)",
+    "lang:en": "//   .i(\"sub\")  = clean, deep analog sub-bass (great under chords)",
+    "lang:eo": "//   .i(\"sub\")  = pura, profunda analoga subbaso (ideala sub akordoj)",
+    "lang:de": "//   .i(\"sub\")  = sauberer, tiefer Analog-Subbass (ideal unter Akkorden)",
+    "lang:es": "//   .i(\"sub\")  = subgrave analógico puro y profundo (ideal bajo acordes)",
+    "lang:fr": "//   .i(\"sub\")  = sub-basse analogique pure et profonde (idéale sous des accords)",
+    "lang:pt": "//   .i(\"sub\")  = subgrave analógico limpo e profundo (ótimo sob acordes)"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   rim / sh / cb = rimshot / shaker / cowbell (klasyk 808)",
+    "lang:en": "//   rim / sh / cb = rimshot / shaker / cowbell (808 classics)",
+    "lang:eo": "//   rim / sh / cb = rimshot / skuilo / bovtintilo (klasikaj 808)",
+    "lang:de": "//   rim / sh / cb = Rimshot / Shaker / Cowbell (808-Klassiker)",
+    "lang:es": "//   rim / sh / cb = rimshot / shaker / cencerro (clásicos 808)",
+    "lang:fr": "//   rim / sh / cb = rimshot / shaker / cowbell (classiques 808)",
+    "lang:pt": "//   rim / sh / cb = rimshot / chocalho / cowbell (clássicos 808)"
+  },
+  {
+    "text": "\n// =========================================================================\n\n"
+  },
+  {
+    "lang:pl": "// Stopa trapowa: mocny atak + szybkie podwojenia pod koniec 4. taktu:",
+    "lang:en": "// Trap kick: punchy attack + rapid doubles at the end of bar 4:",
+    "lang:eo": "// Trapa piedtamburo: forta atako + rapidaj duobloj fine de la 4-a takto:",
+    "lang:de": "// Trap-Kick: druckvoller Attack + schnelle Doppelschläge am Ende von Takt 4:",
+    "lang:es": "// Bombo trap: ataque potente + dobles rápidos al final del compás 4:",
+    "lang:fr": "// Kick trap : attaque percutante + doubles rapides à la fin de la mesure 4 :",
+    "lang:pt": "// Bumbo trap: ataque forte + duplas rápidas no fim do 4º compasso:"
+  },
+  {
+    "text": "\n$KICK: s(\"<[bd ~ ~ ~ ~ ~ bd ~] [bd ~ ~ ~ ~ ~ bd ~] [bd ~ ~ ~ ~ ~ bd ~] [bd ~ ~ ~ ~ [bd bd] ~ ~]>\")\n  .duck(slider(0.45, 0, 0.85)).gain(0.88)\n\n"
+  },
+  {
+    "lang:pl": "// Werbel / klaskanie na 3. miare + suchy rimshot (rim) i cowbell (cb):",
+    "lang:en": "// Half-time snare/clap on beat 3 + crisp rimshot (rim) and cowbell (cb):",
+    "lang:eo": "// Knartamburo/klako sur la 3-a bato + seka rimshot (rim) kaj bovtintilo (cb):",
+    "lang:de": "// Snare/Clap auf Zählzeit 3 + trockener Rimshot (rim) und Cowbell (cb):",
+    "lang:es": "// Caja/palmada en el tiempo 3 + rimshot seco (rim) y cencerro (cb):",
+    "lang:fr": "// Caisse claire/clap sur le 3e temps + rimshot sec (rim) et cowbell (cb) :",
+    "lang:pt": "// Caixa/palma no tempo 3 + rimshot seco (rim) e cowbell (cb):"
+  },
+  {
+    "text": "\n$SNARE_PERC: s(\"<[~ ~ cp ~ ~ rim ~ ~] [~ ~ cp ~ ~ [rim cb] ~ cb]>\")\n  .room(0.24).gain(0.7)\n\n"
+  },
+  {
+    "lang:pl": "// Hi-haty z szybkimi 16-tkami + shaker (sh) i otwarty hat (oh):",
+    "lang:en": "// Trap hi-hats with 16th rolls + shaker (sh) and open hat (oh):",
+    "lang:eo": "// Ĉarlestonoj kun rapidaj 16-onoj + skuilo (sh) kaj malferma ĉarlestono (oh):",
+    "lang:de": "// Hi-Hats mit schnellen 16tel-Rolls + Shaker (sh) und offener Hat (oh):",
+    "lang:es": "// Hi-hats con redobles de semicorcheas + shaker (sh) y abierto (oh):",
+    "lang:fr": "// Charleys avec roulements en doubles croches + shaker (sh) et hat ouvert (oh) :",
+    "lang:pt": "// Chimbais com rolos em semicolcheia + shaker (sh) e aberto (oh):"
+  },
+  {
+    "text": "\n$HATS: s(\"<[hh*4 [hh hh hh hh] hh*2 [hh oh]] [sh*2 hh*2 [hh*4] sh [hh oh]]>\")\n  .pan(pingpong(0.28, 0.72)).gain(0.32)\n\n"
+  },
+  {
+    "lang:pl": "// Bas 808: krec suwakiem .drive(), zeby uslyszec jak harmoniczne przebijaja sie w miksie!",
+    "lang:en": "// 808 bass: sweep .drive() live to hear upper harmonics cut through the mix!",
+    "lang:eo": "// 808-baso: turnu .drive() por aŭdi kiel harmonoj trarompas la miksaĵon!",
+    "lang:de": "// 808-Bass: Drehe .drive(), um zu hören, wie Obertöne im Mix durchkommen!",
+    "lang:es": "// Bajo 808: mueve .drive() para oír cómo los armónicos destacan en la mezcla!",
+    "lang:fr": "// Basse 808 : tournez .drive() pour entendre les harmoniques percer le mix !",
+    "lang:pt": "// Baixo 808: ajuste .drive() para ouvir os harmônicos cortarem a mixagem!"
+  },
+  {
+    "text": "\n$SUB_808: deg(\"<[0 ~ ~ 0 ~ ~ 0 ~] [0 ~ ~ 0 ~ ~ 3 ~] [4 ~ ~ 4 ~ ~ 3 ~] [2 ~ ~ 2 ~ ~ 4 ~]>\")\n  .scale(KEY).oct(-1).i(\"808\")\n  .drive(slider(0.24, 0, 0.75))\n  .gain(0.78)\n\n"
+  },
+  {
+    "lang:pl": "// Czysty subbas grajacy w wyzszej oktawie tylko co drugi cykl (mozesz zamienic na \"808\"):",
+    "lang:en": "// Clean sub playing an upper octave every other cycle (swap with \"808\" anytime):",
+    "lang:eo": "// Pura subbaso ludanta en pli alta oktavo ĉiun duan ciklon (ŝanĝebla al \"808\"):",
+    "lang:de": "// Sauberer Sub eine Oktave höher jeden zweiten Zyklus (gegen \"808\" tauschbar):",
+    "lang:es": "// Sub limpio en octava superior cada dos ciclos (puedes cambiarlo por \"808\"):",
+    "lang:fr": "// Sub propre à l'octave supérieure un cycle sur deux (échangeable avec \"808\") :",
+    "lang:pt": "// Sub limpo tocando uma oitava acima a cada dois ciclos (troque por \"808\" se quiser):"
+  },
+  {
+    "text": "\n$EPIANO_HOOK: deg(\"<[7 ~ 9 10] [12 ~ 10 9] [7 ~ 5 4] [5 ~ 7 ~]>\")\n  .scale(KEY).oct(1).i(choose(0, \"epiano\", \"bell\", \"pluck\"))\n  .chorus(0.35).delay(0.34).room(0.44).gain(0.42)\n\n"
+  },
+  {
+    "lang:pl": "// Opcjonalna warstwa czystego \"sub\" z cichym padem — usun \"_\" z przodu, aby dodac tlo:",
+    "lang:en": "// Optional clean \"sub\" pad layer — remove leading \"_\" to add atmosphere:",
+    "lang:eo": "// Laŭvola pura \"sub\"-tavolo kun mallaŭta pad — forigu \"_\" por aldoni fonon:",
+    "lang:de": "// Optionale \"sub\"-Pad-Ebene — entferne \"_\" vorn für mehr Atmosphäre:",
+    "lang:es": "// Capa opcional de \"sub\" suave — quita el \"_\" inicial para añadir fondo:",
+    "lang:fr": "// Couche optionnelle de \"sub\" douce — retirez \"_\" devant pour ajouter du fond :",
+    "lang:pt": "// Camada opcional de \"sub\" suave — remova o \"_\" da frente para somar fundo:"
+  },
+  {
+    "text": "\n_$SUB_PAD: deg(\"<0 0 4 2>\").scale(KEY).i(\"sub\").gain(0.42)\n"
+  }
+]

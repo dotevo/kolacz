@@ -1,0 +1,53 @@
+[
+  {
+    "text": "bpm(84)\nsongBars(8)\nconst KEY = scale(\"d\", \"dorian\", 2)\nconst PROG = \"0 3 4 2\"\n\n"
+  },
+  {
+    "lang:pl": "// LOFI: WIECZORNY CHILL — 8 taktów = 22,9 s @ 84 BPM",
+    "lang:en": "// LOFI: EVENING CHILL — 8 bars = 22.9 s @ 84 BPM",
+    "lang:de": "// LOFI: ABEND-CHILL — 8 Takte = 22,9 s @ 84 BPM",
+    "lang:es": "// LOFI: RELAX DE TARDE — 8 compases = 22,9 s @ 84 BPM",
+    "lang:fr": "// LOFI : DÉTENTE DU SOIR — 8 mesures = 22,9 s @ 84 BPM",
+    "lang:pt": "// LOFI: RELAX DE FIM DE TARDE — 8 compassos = 22,9 s @ 84 BPM",
+    "lang:eo": "// LOFI: VESPERA MALSTRESO — 8 taktoj = 22,9 s @ 84 BPM"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Miękkie bębny, akordy 7th na epiano, bas z akordu i flet.",
+    "lang:en": "// Soft drums, 7th chords on the electric piano, a bass taken from the chord and a flute.",
+    "lang:de": "// Weiche Drums, Septakkorde auf dem E-Piano, ein aus dem Akkord gewonnener Bass und eine Flöte.",
+    "lang:es": "// Batería suave, acordes de séptima en el piano eléctrico, un bajo sacado del acorde y una flauta.",
+    "lang:fr": "// Batterie douce, accords de septième au piano électrique, une basse tirée de l'accord et une flûte.",
+    "lang:pt": "// Bateria suave, acordes de sétima no piano elétrico, um baixo tirado do acorde e uma flauta.",
+    "lang:eo": "// Mola tamburaro, sepaj akordoj sur la elektra piano, baso prenita el la akordo kaj fluto."
+  },
+  {
+    "text": "\n\n$KICK: s(\"<[bd ~ ~ ~ ~ ~ bd ~] [bd ~ ~ bd ~ ~ ~ ~]>\").duck(0.25).gain(0.7)\n$SNARE: s(\"[~ ~ ~ ~ rs ~ ~ ~]\").room(0.4).gain(0.45)\n"
+  },
+  {
+    "lang:pl": "// prob(0.7): każde uderzenie hi-hatu gra z szansą 70% (zawsze tak samo)",
+    "lang:en": "// prob(0.7): each hat hit plays with a 70% chance (always the same way)",
+    "lang:de": "// prob(0.7): jeder Hi-Hat-Schlag spielt mit 70 % Wahrscheinlichkeit (immer auf dieselbe Weise)",
+    "lang:es": "// prob(0.7): cada golpe de hi-hat suena con un 70 % de probabilidad (siempre igual)",
+    "lang:fr": "// prob(0.7) : chaque frappe de charleston joue avec 70 % de chances (toujours de la même façon)",
+    "lang:pt": "// prob(0.7): cada batida do hi-hat toca com 70% de chance (sempre da mesma forma)",
+    "lang:eo": "// prob(0.7): ĉiu bato de hi-hat sonas kun 70 % da ŝanco (ĉiam same)"
+  },
+  {
+    "text": "\n$HAT: s(seq(\"[hh hh hh hh]*2\").prob(0.7)).pan(pingpong(0.35, 0.65)).gain(0.2)\n\n$EPIANO: deg(PROG).chord(\"7th\")\n  .scale(KEY).i(\"epiano\").chorus(0.45).room(0.5).gain(0.42)\n\n"
+  },
+  {
+    "lang:pl": "// lowest(): z akordu zostaje tylko najniższy dźwięk — gotowy bas",
+    "lang:en": "// lowest(): only the lowest note of each chord remains — a ready bass line",
+    "lang:de": "// lowest(): von jedem Akkord bleibt nur der tiefste Ton — eine fertige Basslinie",
+    "lang:es": "// lowest(): de cada acorde solo queda la nota más grave: una línea de bajo lista",
+    "lang:fr": "// lowest() : seule la note la plus grave de chaque accord reste — une ligne de basse toute prête",
+    "lang:pt": "// lowest(): de cada acorde só resta a nota mais grave — uma linha de baixo pronta",
+    "lang:eo": "// lowest(): el ĉiu akordo restas nur la plej malalta tono — preta basa linio"
+  },
+  {
+    "text": "\n$BASS: deg(and(\"<[0,2,4,6]*8 [3,5,7,9]*8 [4,6,8,10]*8 [2,4,6,8]*8>\", \"x ~ ~ x ~ ~ x ~\").lowest())\n  .scale(KEY).oct(-1).i(\"bass\").lpf(600).gain(0.62)\n\n$FLUTE: deg(\"<[7 ~ ~ 9 8@2 ~ ~] [10 ~ 9 ~ 7 ~ ~ ~] [11 ~ ~ 10 9@2 ~ 7] [9 ~ 7 ~ 4 ~ ~ ~]>\")\n  .when(\"3-8\")\n  .scale(KEY).oct(1).i(\"flute\").vib(0.35).delay(0.45).room(0.55).pan(0.7).gain(0.34)\n"
+  }
+]

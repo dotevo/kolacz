@@ -1,0 +1,113 @@
+[
+  {
+    "text": "bpm(134)\nconst KEY = scale(\"f\", \"minor\", 2)\n\n// =========================================================================\n"
+  },
+  {
+    "lang:pl": "// 07. GENERATORY (seq, arp, chug), ZMIENNE I WLASNE FUNKCJE JS",
+    "lang:en": "// 07. GENERATORS (seq, arp, chug), VARIABLES & CUSTOM JS FUNCTIONS",
+    "lang:eo": "// 07. GENERATOROJ (seq, arp, chug), VARIABLOJ KAJ PROPRAJ JS-FUNKCIOJ",
+    "lang:de": "// 07. GENERATOREN (seq, arp, chug), VARIABLEN & EIGENE JS-FUNKTIONEN",
+    "lang:es": "// 07. GENERADORES (seq, arp, chug), VARIABLES Y FUNCIONES JS PROPIAS",
+    "lang:fr": "// 07. GÉNÉRATEURS (seq, arp, chug), VARIABLES ET FONCTIONS JS",
+    "lang:pt": "// 07. GERADORES (seq, arp, chug), VARIÁVEIS E FUNÇÕES JS PRÓPRIAS"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Zamiast pisac kazda nutke recznie, mozesz uzywac generatorow i funkcji!",
+    "lang:en": "// Instead of typing every note manually, use generators and functions!",
+    "lang:eo": "// Anstataŭ tajpi ĉiun noton mane, uzu generatorojn kaj funkciojn!",
+    "lang:de": "// Statt jede Note einzeln zu schreiben, nutze Generatoren und Funktionen!",
+    "lang:es": "// En vez de escribir cada nota a mano, ¡usa generadores y funciones!",
+    "lang:fr": "// Au lieu d'écrire chaque note à la main, utilisez générateurs et fonctions !",
+    "lang:pt": "// Em vez de digitar cada nota à mão, use geradores e funções!"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Kliknij nazwe w seq(...), arp(...) albo chug(...), zeby zmienic styl.",
+    "lang:en": "// Click the preset name inside seq(...), arp(...) or chug(...) to switch styles.",
+    "lang:eo": "// Alklaku la nomon en seq(...), arp(...) aŭ chug(...) por ŝanĝi stilon.",
+    "lang:de": "// Klicke auf den Namen in seq(...), arp(...) oder chug(...), um den Stil zu wählen.",
+    "lang:es": "// Haz clic en el nombre dentro de seq(...), arp(...) o chug(...) para cambiar estilo.",
+    "lang:fr": "// Cliquez sur le nom dans seq(...), arp(...) ou chug(...) pour changer de style.",
+    "lang:pt": "// Clique no nome em seq(...), arp(...) ou chug(...) para trocar o estilo."
+  },
+  {
+    "text": "\n// =========================================================================\n\n"
+  },
+  {
+    "lang:pl": "// Zmienne pomagaja unikac powtarzania tych samych progresji na roznych sciezkach:",
+    "lang:en": "// Variables let you reuse the same progression across multiple tracks:",
+    "lang:eo": "// Variabloj evitas ripeti la saman progresion sur diversaj trakoj:",
+    "lang:de": "// Variablen vermeiden doppelte Akkordfolgen auf verschiedenen Spuren:",
+    "lang:es": "// Las variables evitan repetir la misma progresión en varias pistas:",
+    "lang:fr": "// Les variables évitent de recopier la même progression sur plusieurs pistes :",
+    "lang:pt": "// Variáveis evitam repetir a mesma progressão em várias faixas:"
+  },
+  {
+    "text": "\nconst PROGRESSION = \"<0 5 3 4>\"\n\n"
+  },
+  {
+    "lang:pl": "// seq(\"trance_drums\") uruchamia gotowy schemat stopy:",
+    "lang:en": "// seq(\"trance_drums\") loads a built-in kick drum groove:",
+    "lang:eo": "// seq(\"trance_drums\") lanĉas pretan piedtamburan ŝablonon:",
+    "lang:de": "// seq(\"trance_drums\") startet ein fertiges Kick-Pattern:",
+    "lang:es": "// seq(\"trance_drums\") lanza un patrón de bombo listo para usar:",
+    "lang:fr": "// seq(\"trance_drums\") lance un motif de grosse caisse prêt à l'emploi :",
+    "lang:pt": "// seq(\"trance_drums\") ativa um padrão pronto de bumbo:"
+  },
+  {
+    "text": "\n$KICK: s(seq(\"trance_drums\")).duck(0.42).gain(0.88)\n\n$SNARE: s(\"<[~ sd ~ sd]!3 [~ sd [t1 t2] [sd cp]]>\").room(0.24).gain(0.68)\n\n"
+  },
+  {
+    "lang:pl": "// Wlasna funkcja JS (b => ...) otwiera filtr co 4. takt na przejsciu:",
+    "lang:en": "// A custom JS function (b => ...) opens the filter on every 4th bar:",
+    "lang:eo": "// Propra JS-funkcio (b => ...) malfermas la filtrilon ĉiun 4-an takton:",
+    "lang:de": "// Eine eigene JS-Funktion (b => ...) öffnet das Filter jeden 4. Takt:",
+    "lang:es": "// Una función JS (b => ...) abre el filtro cada 4.º compás:",
+    "lang:fr": "// Une fonction JS (b => ...) ouvre le filtre toutes les 4 mesures :",
+    "lang:pt": "// Uma função JS (b => ...) abre o filtro a cada 4º compasso:"
+  },
+  {
+    "text": "\n$HAT: s(\"hh*8\")\n  .hpf(b => (b % 4 === 0 ? 1800 : 400))\n  .pan(pingpong(0.3, 0.7))\n  .gain(0.26)\n\n"
+  },
+  {
+    "lang:pl": "// chug(PROGRESSION, \"djent\") zamienia prosta liste stopni na rytmiczny riff/bas:",
+    "lang:en": "// chug(PROGRESSION, \"djent\") turns simple degrees into a tight riff/bassline:",
+    "lang:eo": "// chug(PROGRESSION, \"djent\") transformas simplajn ŝtupojn en ritman rifon/bason:",
+    "lang:de": "// chug(PROGRESSION, \"djent\") macht aus Stufen ein rhythmisches Riff/Bassline:",
+    "lang:es": "// chug(PROGRESSION, \"djent\") convierte grados simples en un riff/bajo rítmico:",
+    "lang:fr": "// chug(PROGRESSION, \"djent\") transforme les degrés en riff/basse rythmique :",
+    "lang:pt": "// chug(PROGRESSION, \"djent\") transforma graus simples em riff/baixo rítmico:"
+  },
+  {
+    "text": "\n$BASS: deg(chug(PROGRESSION, \"djent\"))\n  .scale(KEY).oct(-1).i(\"bass\")\n  .lpf(920).gain(0.66)\n\n"
+  },
+  {
+    "lang:pl": "// arp() przyjmuje nie tylko nazwe stylu (\"trance\"), ale tez wlasna liste [0, 4, 7, 12]:",
+    "lang:en": "// arp() accepts either a style name (\"trance\") or custom intervals [0, 4, 7, 12]:",
+    "lang:eo": "// arp() akceptas kaj stilnomon (\"trance\") kaj propran liston [0, 4, 7, 12]:",
+    "lang:de": "// arp() nimmt sowohl Stilnamen (\"trance\") als auch eigene Listen [0, 4, 7, 12]:",
+    "lang:es": "// arp() acepta nombres de estilo (\"trance\") o listas propias [0, 4, 7, 12]:",
+    "lang:fr": "// arp() accepte un style (\"trance\") ou une liste personnalisée [0, 4, 7, 12] :",
+    "lang:pt": "// arp() aceita um estilo (\"trance\") ou uma lista própria [0, 4, 7, 12]:"
+  },
+  {
+    "text": "\n$ARP: deg(arp(PROGRESSION, [0, 4, 7, 12]))\n  .scale(KEY).oct(1).i(\"pluck\")\n  .delay(0.35).room(0.32).gain(0.42)\n\n"
+  },
+  {
+    "lang:pl": "// seq(\"uplift_lead\") wchodzi w 3. i 4. takcie z kazdych czterech - .when() przyjmuje tez funkcje (b => ...):",
+    "lang:en": "// seq(\"uplift_lead\") enters on bars 3 & 4 of every 4-bar cycle — .when() accepts (b => ...) too:",
+    "lang:eo": "// seq(\"uplift_lead\") eniras en taktoj 3 kaj 4 el ĉiu 4-opo — .when() akceptas (b => ...):",
+    "lang:de": "// seq(\"uplift_lead\") setzt in Takt 3 & 4 jeder Vierergruppe ein — .when() nimmt auch (b => ...):",
+    "lang:es": "// seq(\"uplift_lead\") entra en los compases 3 y 4 de cada 4 — .when() acepta (b => ...):",
+    "lang:fr": "// seq(\"uplift_lead\") entre aux mesures 3 et 4 sur 4 — .when() accepte aussi (b => ...) :",
+    "lang:pt": "// seq(\"uplift_lead\") entra nos compassos 3 e 4 de cada 4 — .when() aceita (b => ...):"
+  },
+  {
+    "text": "\n$LEAD: deg(seq(\"uplift_lead\"))\n  .when(b => b % 4 === 3 || b % 4 === 0)\n  .scale(KEY).oct(1).i(\"epiano\")\n  .pan(0.62).delay(0.4).room(0.42).gain(0.44)\n"
+  }
+]

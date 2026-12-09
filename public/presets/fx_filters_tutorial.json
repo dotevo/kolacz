@@ -1,0 +1,125 @@
+[
+  {
+    "text": "bpm(136)\nsongBars(8)\nconst KEY = scale(\"f\", \"minor\", 2)\n\n// =========================================================================\n"
+  },
+  {
+    "lang:pl": "// PRZEWODNIK PO FILTRACH, PANORAMIE L/R, SEKWENCJACH I INSTRUMENTACH",
+    "lang:en": "// GUIDE TO FILTERS, L/R PANNING, SEQUENCES & INSTRUMENTS",
+    "lang:eo": "// GVIDILO PRI FILTRILOJ, L/R-PANORAMO, SEKVENCIOJ KAJ INSTRUMENTOJ",
+    "lang:de": "// LEITFADEN FÜR FILTER, L/R-PANNING, SEQUENZEN & INSTRUMENTE",
+    "lang:es": "// GUÍA DE FILTROS, PANORAMA L/R, SECUENCIAS E INSTRUMENTOS",
+    "lang:fr": "// GUIDE DES FILTRES, PANORAMIQUE G/D, SÉQUENCES & INSTRUMENTS",
+    "lang:pt": "// GUIA DE FILTROS, PANORAMA E/D, SEQUÊNCIAS E INSTRUMENTOS"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Kliknij dowolny slider(...) lub scale(...) albo nacisnij F2 na nim!",
+    "lang:en": "// Click any slider(...) or scale(...) token — or press F2 on it!",
+    "lang:eo": "// Alklaku iun ajn slider(...) aŭ scale(...) — aŭ premu F2 sur ĝi!",
+    "lang:de": "// Klicke auf ein beliebiges slider(...) oder scale(...) — oder drücke F2!",
+    "lang:es": "// ¡Haz clic en cualquier slider(...) o scale(...) o pulsa F2 sobre él!",
+    "lang:fr": "// Cliquez sur n'importe quel slider(...) ou scale(...), ou appuyez sur F2 !",
+    "lang:pt": "// Clique em qualquer slider(...) ou scale(...), ou aperte F2 nele!"
+  },
+  {
+    "text": "\n// =========================================================================\n\n"
+  },
+  {
+    "lang:pl": "// 1. Bębny wspierają .hpf(), .lpf(), .room(), .delay(), .pan()",
+    "lang:en": "// 1. Drums support .hpf(), .lpf(), .room(), .delay(), .pan()",
+    "lang:eo": "// 1. Drumoj subtenas .hpf(), .lpf(), .room(), .delay(), .pan()",
+    "lang:de": "// 1. Drums unterstützen .hpf(), .lpf(), .room(), .delay(), .pan()",
+    "lang:es": "// 1. La batería admite .hpf(), .lpf(), .room(), .delay(), .pan()",
+    "lang:fr": "// 1. La batterie prend en charge .hpf(), .lpf(), .room(), .delay(), .pan()",
+    "lang:pt": "// 1. A bateria aceita .hpf(), .lpf(), .room(), .delay(), .pan()"
+  },
+  {
+    "text": "\n$KICK: s(\"bd*4\")\n  .hpf(b => (b % 4 === 0) ? 320 : 20)\n  .duck(slider(0.65, 0, 1))\n  .gain(0.92)\n\n"
+  },
+  {
+    "lang:pl": "// 2. Werbel z pogłosem (.room) i stereofonicznym echem (.delay)",
+    "lang:en": "// 2. Snare with reverb (.room) and stereo echo (.delay)",
+    "lang:eo": "// 2. Knartamburo kun eĥo (.room) kaj sterea prokrasto (.delay)",
+    "lang:de": "// 2. Snare mit Hall (.room) und Stereo-Echo (.delay)",
+    "lang:es": "// 2. Caja con reverberación (.room) y eco estéreo (.delay)",
+    "lang:fr": "// 2. Caisse claire avec réverb (.room) et écho stéréo (.delay)",
+    "lang:pt": "// 2. Caixa com reverberação (.room) e eco estéreo (.delay)"
+  },
+  {
+    "text": "\n$SNARE: s(\"~ sd ~ sd\")\n  .room(slider(0.45, 0, 1))\n  .delay(slider(0.25, 0, 0.8))\n  .gain(0.68)\n\n"
+  },
+  {
+    "lang:pl": "// 3. Prawdziwe stereo: 0 / \"left\" = lewy kanal, 0.5 / \"center\" = srodek, 1 / \"right\" = prawy",
+    "lang:en": "// 3. True stereo: 0 / \"left\" = left, 0.5 / \"center\" = center, 1 / \"right\" = right",
+    "lang:eo": "// 3. Vera stereo: 0 / \"left\" = maldekstra, 0.5 / \"center\" = mezo, 1 / \"right\" = dekstra",
+    "lang:de": "// 3. Echtes Stereo: 0 / \"left\" = links, 0.5 / \"center\" = Mitte, 1 / \"right\" = rechts",
+    "lang:es": "// 3. Estéreo real: 0 / \"left\" = izq., 0.5 / \"center\" = centro, 1 / \"right\" = der.",
+    "lang:fr": "// 3. Vraie stéréo : 0 / \"left\" = gauche, 0.5 / \"center\" = centre, 1 / \"right\" = droite",
+    "lang:pt": "// 3. Estéreo real: 0 / \"left\" = esq., 0.5 / \"center\" = centro, 1 / \"right\" = dir."
+  },
+  {
+    "text": "\n$HAT: s(\"[~ hh]*4\").pan(\"left right left right\").gain(0.34)\n\n"
+  },
+  {
+    "lang:pl": "// 4. Rezonansowy filtr dolnoprzepustowy (.lpf + .lpq) na basie",
+    "lang:en": "// 4. Resonant low-pass filter (.lpf + .lpq) on the bass",
+    "lang:eo": "// 4. Resonanca malaltpasa filtrilo (.lpf + .lpq) sur la baso",
+    "lang:de": "// 4. Resonantes Tiefpassfilter (.lpf + .lpq) auf dem Bass",
+    "lang:es": "// 4. Filtro paso bajo resonante (.lpf + .lpq) en el bajo",
+    "lang:fr": "// 4. Filtre passe-bas résonant (.lpf + .lpq) sur la basse",
+    "lang:pt": "// 4. Filtro passa-baixas ressonante (.lpf + .lpq) no baixo"
+  },
+  {
+    "text": "\n$BASS: deg(gallop(\"<0 5 2 6>\", \"offbass\"))\n  .scale(KEY).i(\"bass\")\n  .lpf(slider(680, 150, 3500))\n  .lpq(slider(2.8, 0.5, 12))\n  .gain(0.68)\n\n"
+  },
+  {
+    "lang:pl": "// 5. Smyczki (.i(\"strings\")) z funkcyjną strukturą arrange() i pogłosem",
+    "lang:en": "// 5. Strings (.i(\"strings\")) with functional arrange() structure and reverb",
+    "lang:eo": "// 5. Kordinstrumentoj (.i(\"strings\")) kun strukturo arrange() kaj eĥo",
+    "lang:de": "// 5. Streicher (.i(\"strings\")) mit funktionalem arrange() und Hall",
+    "lang:es": "// 5. Cuerdas (.i(\"strings\")) con estructura arrange() y reverberación",
+    "lang:fr": "// 5. Cordes (.i(\"strings\")) avec arrange() et réverbération",
+    "lang:pt": "// 5. Cordas (.i(\"strings\")) com estrutura arrange() e reverberação"
+  },
+  {
+    "text": "\n$PAD: deg(arrange(\n  [4, \"<0 5 2 6>\"],\n  [4, \"<0 3 5 4>\"]\n))\n  .scale(KEY).oct(1).i(\"strings\").chord(\"triad\")\n  .lpf(slider(2600, 300, 8000))\n  .room(slider(0.62, 0, 1))\n  .pan(0.32)\n  .gain(0.36)\n\n"
+  },
+  {
+    "lang:pl": "// 6. Gitara po prawej stronie (.pan(0.78)) z gotowym rytmem gallop() w taktach 5-8",
+    "lang:en": "// 6. Guitar panned right (.pan(0.78)) playing gallop() pattern in bars 5-8",
+    "lang:eo": "// 6. Gitaro dekstre (.pan(0.78)) kun ritmo gallop() en taktoj 5-8",
+    "lang:de": "// 6. Gitarre rechts (.pan(0.78)) mit gallop()-Rhythmus in Takten 5-8",
+    "lang:es": "// 6. Guitarra a la derecha (.pan(0.78)) con patrón gallop() en compases 5-8",
+    "lang:fr": "// 6. Guitare à droite (.pan(0.78)) avec rythme gallop() aux mesures 5-8",
+    "lang:pt": "// 6. Guitarra à direita (.pan(0.78)) com ritmo gallop() nos compassos 5-8"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// .when(\"5-8\") znasz z 03. Tu nie ma song(...), wiec songBars(8) (na gorze) zapetla utwor co 8 taktow.",
+    "lang:en": "// Remember .when(\"5-8\") from lesson 03. With no song(), songBars(8) loops every 8 bars.",
+    "lang:eo": "// Vi konas .when(\"5-8\") el 03. Sen song(), songBars(8) supre buklas ĉiujn 8 taktojn.",
+    "lang:de": "// .when(\"5-8\") kennst du aus 03. Ohne song() loopt songBars(8) oben alle 8 Takte.",
+    "lang:es": "// Ya conoces .when(\"5-8\") de la 03. Sin song(), songBars(8) repite cada 8 compases.",
+    "lang:fr": "// Vous connaissez .when(\"5-8\") de la leçon 03. Sans song(), songBars(8) boucle sur 8 mesures.",
+    "lang:pt": "// Você conhece .when(\"5-8\") da 03. Sem song(), songBars(8) repete a cada 8 compassos."
+  },
+  {
+    "text": "\n\n$GTR: deg(gallop(\"<0 3 5 4>\", \"maiden\")).when(\"5-8\")\n  .scale(KEY).i(\"guitar\").chord(\"power\")\n  .pm(slider(0.3, 0, 1))\n  .drive(slider(0.78, 0, 1))\n  .pan(slider(0.78, 0, 1))\n  .room(0.25)\n  .gain(0.56)\n\n"
+  },
+  {
+    "lang:pl": "// 7. Szybkie arpeggio z generatora arp() na Rhodesie (epiano) w ping-pongu!",
+    "lang:en": "// 7. Fast arp() arpeggio on Rhodes (epiano) in stereo ping-pong!",
+    "lang:eo": "// 7. Rapida arpeĝo el arp() per Rhodes (epiano) en sterea ping-pongo!",
+    "lang:de": "// 7. Schnelles arp()-Arpeggio auf Rhodes (epiano) im Ping-Pong-Stereo!",
+    "lang:es": "// 7. Arpegio rápido de arp() en Rhodes (epiano) con ping-pong estéreo!",
+    "lang:fr": "// 7. Arpège rapide via arp() sur Rhodes (epiano) en ping-pong stéréo !",
+    "lang:pt": "// 7. Arpejo rápido de arp() em Rhodes (epiano) com ping-pong estéreo!"
+  },
+  {
+    "text": "\n$ARP: deg(arp(\"<0 5 2 6>\", \"updown\"))\n  .when(\"3-4, 7-8\")\n  .scale(KEY).oct(2).i(\"epiano\")\n  .pan(pingpong(\"left\", \"right\"))\n  .delay(0.45).room(0.4).gain(0.38)\n"
+  }
+]

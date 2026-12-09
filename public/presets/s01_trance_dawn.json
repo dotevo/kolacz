@@ -1,0 +1,65 @@
+[
+  {
+    "text": "bpm(138)\nsong(\n  [4, \"intro\"],\n  [4, \"build\"],\n  [4, \"drop\"],\n  [4, \"break\"]\n)\nconst KEY = scale(\"a\", \"minor\", 2)\nconst PROG = \"0 5 2 6\"\n\n"
+  },
+  {
+    "lang:pl": "// TRANCE: ŚWIT — 16 taktów = 27,8 s @ 138 BPM",
+    "lang:en": "// TRANCE: DAWN — 16 bars = 27.8 s @ 138 BPM",
+    "lang:de": "// TRANCE: MORGENDÄMMERUNG — 16 Takte = 27,8 s @ 138 BPM",
+    "lang:es": "// TRANCE: AMANECER — 16 compases = 27,8 s @ 138 BPM",
+    "lang:fr": "// TRANCE : AUBE — 16 mesures = 27,8 s @ 138 BPM",
+    "lang:pt": "// TRANCE: AMANHECER — 16 compassos = 27,8 s @ 138 BPM",
+    "lang:eo": "// TRANCE: TAGIĜO — 16 taktoj = 27,8 s @ 138 BPM"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Offbeatowy bas, supersaw, arpeggio i drop.",
+    "lang:en": "// Offbeat bass, supersaw, arpeggio and a drop.",
+    "lang:de": "// Offbeat-Bass, Supersaw, Arpeggio und ein Drop.",
+    "lang:es": "// Bajo a contratiempo, supersaw, arpegio y un drop.",
+    "lang:fr": "// Basse sur les contretemps, supersaw, arpège et un drop.",
+    "lang:pt": "// Baixo em contratempo, supersaw, arpejo e um drop.",
+    "lang:eo": "// Kontraŭtakta baso, supersaw, arpeĝo kaj drop."
+  },
+  {
+    "text": "\n\n$KICK: s({ intro: \"bd ~ bd ~\", break: \"~\", _: \"bd*4\" })\n  .duck(0.55).gain(0.92)\n\n"
+  },
+  {
+    "lang:pl": "// or(A, B) dokłada B tam, gdzie A milczy: open-hat dopisany do ósemek",
+    "lang:en": "// or(A, B) adds B where A is silent: an open hat on top of the eighths",
+    "lang:de": "// or(A, B) fügt B dort hinzu, wo A schweigt: eine offene Hi-Hat über den Achteln",
+    "lang:es": "// or(A, B) añade B donde A calla: un hi-hat abierto sobre las corcheas",
+    "lang:fr": "// or(A, B) ajoute B là où A se tait : un charleston ouvert sur les croches",
+    "lang:pt": "// or(A, B) acrescenta B onde A está em silêncio: um hi-hat aberto sobre as colcheias",
+    "lang:eo": "// or(A, B) aldonas B kie A silentas: malfermitan hi-hat super la okonoj"
+  },
+  {
+    "text": "\n$HAT: s(or(\"[~ hh]*4\", \"[~ ~ ~ oh]\"))\n  .only(\"build\", \"drop\")\n  .pan(pingpong(0.3, 0.7)).gain(0.3)\n\n$CLAP: s(\"[~ cp]*2\").only(\"drop\").room(0.3).gain(0.62)\n\n$BASS: deg(\"<[~ 0 0 0]*4 [~ 5 5 5]*4 [~ 2 2 2]*4 [~ 6 6 6]*4>\")\n  .only(\"build\", \"drop\")\n  .scale(KEY).oct(-1).i(\"bass\").lpf({ build: 520, _: 820 }).gain(0.66)\n\n"
+  },
+  {
+    "lang:pl": "// Filtr akordów otwiera się z sekcji na sekcję (słownik { })",
+    "lang:en": "// The chord filter opens up from section to section (the { } map)",
+    "lang:de": "// Der Akkordfilter öffnet sich von Abschnitt zu Abschnitt (die { }-Map)",
+    "lang:es": "// El filtro de los acordes se abre de sección en sección (el mapa { })",
+    "lang:fr": "// Le filtre des accords s'ouvre de section en section (la table { })",
+    "lang:pt": "// O filtro dos acordes abre de seção em seção (o mapa { })",
+    "lang:eo": "// La filtrilo de la akordoj malfermiĝas de sekcio al sekcio (la { }-mapo)"
+  },
+  {
+    "text": "\n$SUPERSAW: deg(PROG).chord(\"triad\")\n  .scale(KEY).oct(1).i(\"saw\")\n  .lpf({ intro: 900, build: 2200, drop: 4200, break: 1500 })\n  .chorus(0.4).room({ break: 0.6, _: 0.35 }).gain(0.3)\n\n$ARP: deg(arp(PROG, \"trance\"))\n  .only(\"build\", \"drop\")\n  .scale(KEY).oct(2).i(\"pluck\")\n  .pan(pingpong(0.2, 0.8)).delay(0.4).room(0.3).gain(0.28)\n\n$LEAD: deg(\"<[7 ~ 9 ~ 11 ~ 9 ~] [12 ~ 11 ~ 9 ~ 7 ~] [9 ~ 7 ~ 6 ~ 4 ~] [8@2 ~ 10 ~ 11 ~]>\")\n  .only(\"drop\")\n  .scale(KEY).oct(1).i(\"saw\").lpf(5200).vib(0.3)\n  .delay(0.4).room(0.4).gain(0.36)\n\n"
+  },
+  {
+    "lang:pl": "// Riser w ostatnim takcie sekcji build",
+    "lang:en": "// A riser on the last bar of the build",
+    "lang:de": "// Ein Riser im letzten Takt des Builds",
+    "lang:es": "// Un riser en el último compás del build",
+    "lang:fr": "// Un riser sur la dernière mesure du build",
+    "lang:pt": "// Um riser no último compasso do build",
+    "lang:eo": "// Altiĝo (riser) en la lasta takto de la build"
+  },
+  {
+    "text": "\n$RISER: s(\"rs\").when(\"8\").gain(0.6)\n"
+  }
+]

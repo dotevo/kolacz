@@ -1,0 +1,185 @@
+[
+  {
+    "text": "bpm(118)\nconst KEY = scale(\"c\", \"minor\", 2)\n\n// =========================================================================\n"
+  },
+  {
+    "lang:pl": "// 02. MINI-NOTACJA I RYTMIKA (NAUKA ZAPISU KROKOW)",
+    "lang:en": "// 02. MINI-NOTATION & RHYTHM (STEP SYNTAX)",
+    "lang:eo": "// 02. MINI-NOTACIO KAJ RITMO (PAŜA SKRIBO)",
+    "lang:de": "// 02. MINI-NOTATION & RHYTHMIK (STEP-SYNTAX)",
+    "lang:es": "// 02. MINI-NOTACIÓN Y RÍTMICA (ESCRITURA DE PASOS)",
+    "lang:fr": "// 02. MINI-NOTATION ET RYTHMIQUE (SYNTAXE DES PAS)",
+    "lang:pt": "// 02. MINI-NOTAÇÃO E RÍTMICA (SINTAXE DE PASSOS)"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "// Obserwuj podswietlanie znakow w nawiasach podczas odtwarzania!",
+    "lang:en": "// Watch tokens light up inside quotes during playback!",
+    "lang:eo": "// Observu kiel signoj lumiĝas dum ludado!",
+    "lang:de": "// Beobachte während der Wiedergabe die aufleuchtenden Zeichen!",
+    "lang:es": "// ¡Observa cómo se iluminan los pasos durante la reproducción!",
+    "lang:fr": "// Observez les symboles s'illuminer en direct pendant la lecture !",
+    "lang:pt": "// Observe os símbolos acenderem no código durante a reprodução!"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   ~       = pauza (cisza)",
+    "lang:en": "//   ~       = rest (silence)",
+    "lang:eo": "//   ~       = paŭzo (silento)",
+    "lang:de": "//   ~       = Pause (Stille)",
+    "lang:es": "//   ~       = silencio",
+    "lang:fr": "//   ~       = silence (pause)",
+    "lang:pt": "//   ~       = pausa (silêncio)"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   *4      = powtorz 4 razy w tym kroku",
+    "lang:en": "//   *4      = repeat 4 times within this step",
+    "lang:eo": "//   *4      = ripetu 4 fojojn en tiu paŝo",
+    "lang:de": "//   *4      = 4-mal in diesem Schritt wiederholen",
+    "lang:es": "//   *4      = repetir 4 veces en este paso",
+    "lang:fr": "//   *4      = répéter 4 fois dans ce pas",
+    "lang:pt": "//   *4      = repetir 4 vezes neste passo"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   [a b]   = podziel krok na mniejsze czesci",
+    "lang:en": "//   [a b]   = subdivide step into smaller parts",
+    "lang:eo": "//   [a b]   = subdividu paŝon en pli malgrandajn partojn",
+    "lang:de": "//   [a b]   = Schritt in kleinere Teile unterteilen",
+    "lang:es": "//   [a b]   = subdividir el paso en partes iguales",
+    "lang:fr": "//   [a b]   = subdiviser le pas en parts égales",
+    "lang:pt": "//   [a b]   = subdividir o passo em partes iguais"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   <a b>   = graj \"a\" w takcie 1, \"b\" w takcie 2 itd.",
+    "lang:en": "//   <a b>   = play \"a\" on bar 1, \"b\" on bar 2, etc.",
+    "lang:eo": "//   <a b>   = ludu \"a\" en takto 1, \"b\" en takto 2 ktp.",
+    "lang:de": "//   <a b>   = spiele \"a\" in Takt 1, \"b\" in Takt 2 usw.",
+    "lang:es": "//   <a b>   = toca \"a\" en el compás 1, \"b\" en el 2, etc.",
+    "lang:fr": "//   <a b>   = jouer \"a\" mesure 1, \"b\" mesure 2, etc.",
+    "lang:pt": "//   <a b>   = toque \"a\" no compasso 1, \"b\" no 2, etc."
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   !3      = powtorz ten sam takt 3 razy zanim przejdziesz dalej",
+    "lang:en": "//   !3      = repeat the same bar 3 times before advancing",
+    "lang:eo": "//   !3      = ripetu la saman takton 3 fojojn antaŭ ol pluiri",
+    "lang:de": "//   !3      = denselben Takt 3-mal wiederholen vor dem Wechsel",
+    "lang:es": "//   !3      = repetir el mismo compás 3 veces antes de avanzar",
+    "lang:fr": "//   !3      = répéter la même mesure 3 fois avant de passer à la suite",
+    "lang:pt": "//   !3      = repetir o mesmo compasso 3 vezes antes de avançar"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   0,2,4   = zagraj trzy nuty jednoczesnie (akord)",
+    "lang:en": "//   0,2,4   = play three notes together (chord)",
+    "lang:eo": "//   0,2,4   = ludu tri notojn samtempe (akordo)",
+    "lang:de": "//   0,2,4   = drei Noten gleichzeitig spielen (Akkord)",
+    "lang:es": "//   0,2,4   = tocar tres notas a la vez (acorde)",
+    "lang:fr": "//   0,2,4   = jouer trois notes ensemble (accord)",
+    "lang:pt": "//   0,2,4   = tocar três notas juntas (acorde)"
+  },
+  {
+    "text": "\n"
+  },
+  {
+    "lang:pl": "//   0@2     = ta nuta jest 2x dluzsza od sasiadow w kroku ([0@2 2 4] = dlugo, krotko, krotko)",
+    "lang:en": "//   0@2     = note is 2x longer than neighbors ([0@2 2 4] = long, short, short)",
+    "lang:eo": "//   0@2     = noto estas 2x pli longa ol najbaroj ([0@2 2 4] = longa, mallonga, mallonga)",
+    "lang:de": "//   0@2     = Note ist 2x länger als Nachbarn ([0@2 2 4] = lang, kurz, kurz)",
+    "lang:es": "//   0@2     = nota 2x más larga ([0@2 2 4] = larga, corta, corta)",
+    "lang:fr": "//   0@2     = note 2x plus longue ([0@2 2 4] = longue, courte, courte)",
+    "lang:pt": "//   0@2     = nota 2x mais longa ([0@2 2 4] = longa, curta, curta)"
+  },
+  {
+    "text": "\n// =========================================================================\n\n"
+  },
+  {
+    "lang:pl": "// !3 powtarza glowny takt 3 razy, a w 4. takcie robi przejscie na tomach [t1 t2]:",
+    "lang:en": "// !3 repeats the main bar 3 times, then plays a tom fill [t1 t2] on bar 4:",
+    "lang:eo": "// !3 ripetas la ĉeftakton 3 fojojn kaj faras tom-transiron [t1 t2] en la 4-a:",
+    "lang:de": "// !3 wiederholt den Haupttakt 3-mal und spielt in Takt 4 ein Tom-Fill [t1 t2]:",
+    "lang:es": "// !3 repite el compás 3 veces y hace un redoble de toms [t1 t2] en el 4.º:",
+    "lang:fr": "// !3 répète la mesure 3 fois puis joue un break de toms [t1 t2] à la 4e :",
+    "lang:pt": "// !3 repete o compasso 3 vezes e faz uma virada de tons [t1 t2] no 4º:"
+  },
+  {
+    "text": "\n$DRUMS: s(\"<[bd ~ sd ~]!3 [bd sd [t1 t2] cp]>\")\n  .room(0.24).gain(0.85)\n\n"
+  },
+  {
+    "lang:pl": "// *8 gra 8 uderzen na takt; nawiasy w < > zmieniaja rytm co takt:",
+    "lang:en": "// *8 hits 8 times per bar; groups in < > alternate pattern every bar:",
+    "lang:eo": "// *8 batas 8 fojojn en takto; grupoj en < > alternas ĉiun takton:",
+    "lang:de": "// *8 spielt 8 Schläge pro Takt; Gruppen in < > wechseln jeden Takt:",
+    "lang:es": "// *8 da 8 golpes por compás; los grupos en < > alternan cada compás:",
+    "lang:fr": "// *8 joue 8 coups par mesure ; les groupes dans < > alternent chaque mesure :",
+    "lang:pt": "// *8 toca 8 batidas por compasso; grupos em < > alternam a cada compasso:"
+  },
+  {
+    "text": "\n$PERC: s(\"<[hh*8] [hh*4 [oh hh] hh*2]>\")\n  .pan(pingpong(0.3, 0.7)).gain(0.3)\n\n"
+  },
+  {
+    "lang:pl": "// Przecinek \"0,2,4\" tworzy trojdzwiek z trzech stopni skali bez .chord():",
+    "lang:en": "// Comma \"0,2,4\" stacks three scale degrees into a triad without .chord():",
+    "lang:eo": "// Komo \"0,2,4\" kunmetas tri skalŝtupojn en trisonon sen .chord():",
+    "lang:de": "// Das Komma \"0,2,4\" stapelt drei Stufen zu einem Dreiklang ohne .chord():",
+    "lang:es": "// La coma \"0,2,4\" forma una tríada sin necesidad de .chord():",
+    "lang:fr": "// La virgule \"0,2,4\" empile trois degrés en accord sans .chord() :",
+    "lang:pt": "// A vírgula \"0,2,4\" forma uma tríade de três graus sem .chord():"
+  },
+  {
+    "text": "\n$CHORDS: deg(\"<0,2,4 5,7,9 3,5,7 4,6,8>\")\n  .scale(KEY).oct(1).i(\"epiano\")\n  .room(0.42).gain(0.38)\n\n"
+  },
+  {
+    "lang:pl": "// Zagniezdzone podzialy [0 [0 0] 0 ~] — im wiecej nawiasow, tym gestszy podzial:",
+    "lang:en": "// Nested subdivisions [0 [0 0] 0 ~] — deeper brackets mean faster hits:",
+    "lang:eo": "// Nestitaj subdividoj [0 [0 0] 0 ~] — pli da krampoj donas pli densan ritmon:",
+    "lang:de": "// Verschachtelte Teilungen [0 [0 0] 0 ~] — mehr Klammern = dichterer Rhythmus:",
+    "lang:es": "// Subdivisiones anidadas [0 [0 0] 0 ~] — más corchetes, más densidad:",
+    "lang:fr": "// Subdivisions imbriquées [0 [0 0] 0 ~] — plus il y a de crochets, plus c'est dense :",
+    "lang:pt": "// Subdivisões aninhadas [0 [0 0] 0 ~] — mais colchetes, ritmo mais denso:"
+  },
+  {
+    "text": "\n$BASS: deg(\"<[0 [0 0] 0 ~] [5 [5 5] 5 ~] [3 ~ [3 4] 5] [4 [4 4] 7 4]>\")\n  .scale(KEY).i(\"bass\").lpf(880).gain(0.66)\n\n"
+  },
+  {
+    "lang:pl": "// Gotowe arpeggio z generatora arp() oraz test predkosci .fast() / .slow():",
+    "lang:en": "// Built-in arp() generator plus .fast() / .slow() speed testing:",
+    "lang:eo": "// Preta arpeĝo el arp() kaj rapido-testo per .fast() / .slow():",
+    "lang:de": "// Eingebauter arp()-Generator plus .fast() / .slow() Tempotest:",
+    "lang:es": "// Arpegio automático con arp() y prueba de velocidad .fast() / .slow():",
+    "lang:fr": "// Arpège généré par arp() et test de vitesse .fast() / .slow() :",
+    "lang:pt": "// Arpejo automático de arp() e teste de velocidade .fast() / .slow():"
+  },
+  {
+    "text": "\n$MELODY: deg(arp(\"<0 5 3 4>\", \"alberti\"))\n  .scale(KEY).oct(2).i(\"pluck\")\n  .fast(1).delay(0.35).gain(0.36)\n\n"
+  },
+  {
+    "lang:pl": "// @N rozciaga nute w kroku: [0@2 2 4] = pierwsza nuta trwa tyle, co dwie pozostale razem:",
+    "lang:en": "// @N stretches a note's weight: [0@2 2 4] = first note lasts as long as the next two:",
+    "lang:eo": "// @N plilongigas noton: [0@2 2 4] = unua noto daŭras kiel la du ceteraj kune:",
+    "lang:de": "// @N dehnt eine Note: [0@2 2 4] = die erste Note dauert so lang wie die nächsten zwei:",
+    "lang:es": "// @N alarga una nota: [0@2 2 4] = la primera dura tanto como las otras dos juntas:",
+    "lang:fr": "// @N étire une note : [0@2 2 4] = la première dure autant que les deux suivantes :",
+    "lang:pt": "// @N alonga uma nota: [0@2 2 4] = a primeira dura o mesmo que as outras duas juntas:"
+  },
+  {
+    "text": "\n$LONG: deg(\"<[0@2 2 4] [5@3 4] [3@2 5 4] [4 ~ 7@2]>\")\n  .scale(KEY).oct(2).i(\"flute\").vib(0.3)\n  .room(0.4).gain(0.3)\n"
+  }
+]

@@ -1,0 +1,53 @@
+[
+  {
+    "text": "bpm(100)\nsongBars(12)\nconst KEY = scale(\"g\", \"major\", 2)\nconst PROG = \"0 4 5 3\"\n"
+  },
+  {
+    "lang:pl": "// Bicie to JEDNA stała. Gitara gra całość, bas tylko bicia w dół z najniższym dźwiękiem.",
+    "lang:en": "// The strum is ONE constant. The guitar plays all of it, the bass takes only the down-strums, lowest note.",
+    "lang:de": "// Das Strumming ist EINE Konstante. Die Gitarre spielt alles, der Bass nimmt nur die Abschläge, tiefster Ton.",
+    "lang:es": "// El rasgueo es UNA constante. La guitarra toca todo, el bajo toma solo los rasgueos hacia abajo, nota más grave.",
+    "lang:fr": "// Le strumming est UNE constante. La guitare joue tout, la basse ne prend que les coups vers le bas, note la plus grave.",
+    "lang:pt": "// O strumming é UMA constante. A guitarra toca tudo, o baixo pega só as batidas para baixo, nota mais grave.",
+    "lang:eo": "// La strum-ado estas UNU konstanto. La gitaro ludas ĉion, la baso prenas nur la malsupren-frapojn, plej malaltan tonon."
+  },
+  {
+    "text": "\nconst STYLE = strum(PROG, \"folk\")\n\n"
+  },
+  {
+    "lang:pl": "// FOLK: OGNISKO — 12 taktów = 28,8 s @ 100 BPM",
+    "lang:en": "// FOLK: CAMPFIRE — 12 bars = 28.8 s @ 100 BPM",
+    "lang:de": "// FOLK: LAGERFEUER — 12 Takte = 28,8 s @ 100 BPM",
+    "lang:es": "// FOLK: FOGATA — 12 compases = 28,8 s @ 100 BPM",
+    "lang:fr": "// FOLK : FEU DE CAMP — 12 mesures = 28,8 s @ 100 BPM",
+    "lang:pt": "// FOLK: FOGUEIRA — 12 compassos = 28,8 s @ 100 BPM",
+    "lang:eo": "// FOLK: TENDUMFAJRO — 12 taktoj = 28,8 s @ 100 BPM"
+  },
+  {
+    "text": "\n\n$GUITAR: deg(STYLE)\n  .scale(KEY).i(\"guitar\").chord(\"guitar\").amp(\"acoustic\").cab(\"acoustic\")\n  .spread(0.55).gain(0.95)\n\n$BASS: deg(STYLE.match(\"D\").lowest())\n  .when(\"5-12\")\n  .scale(KEY).oct(-1).i(\"bass\").lpf(500).gain(0.8)\n\n"
+  },
+  {
+    "lang:pl": "// every(2): co drugie uderzenie; prob: czasem pomija — żywy shaker",
+    "lang:en": "// every(2): every other hit; prob: sometimes skips — a lively shaker",
+    "lang:de": "// every(2): jeder zweite Schlag; prob: lässt manchmal aus — ein lebendiger Shaker",
+    "lang:es": "// every(2): un golpe de cada dos; prob: a veces se salta: un shaker vivo",
+    "lang:fr": "// every(2) : une frappe sur deux ; prob : saute parfois — un shaker vivant",
+    "lang:pt": "// every(2): uma batida sim, outra não; prob: às vezes pula — um shaker vivo",
+    "lang:eo": "// every(2): ĉiu dua bato; prob: foje preterlasas — viva ŝekilo"
+  },
+  {
+    "text": "\n$SHAKER: s(seq(\"[sh sh sh sh]*2\").every(2).prob(0.85)).when(\"3-12\").pan(0.7).gain(0.3)\n$KICK: s(\"[bd ~ ~ ~ bd ~ ~ ~]\").when(\"5-12\").gain(0.7)\n\n"
+  },
+  {
+    "lang:pl": "// Melodia skrzypiec — @2 wydłuża nutę",
+    "lang:en": "// A violin melody — @2 lengthens a note",
+    "lang:de": "// Eine Violinmelodie — @2 verlängert eine Note",
+    "lang:es": "// Una melodía de violín: @2 alarga una nota",
+    "lang:fr": "// Une mélodie de violon — @2 allonge une note",
+    "lang:pt": "// Uma melodia de violino — @2 alonga uma nota",
+    "lang:eo": "// Violona melodio — @2 plilongigas notojn"
+  },
+  {
+    "text": "\n$VIOLIN: deg(\"<[4 ~ 4 5] [4@2 2@2] [2 ~ 2 3] [2@2 0@2] [4 ~ 4 5] [4@2 7@2] [9 7 5 4] [2@4]>\")\n  .when(\"5-12\")\n  .scale(KEY).oct(1).i(\"violin\").vib(0.3).room(0.45).pan(0.62).gain(0.58)\n"
+  }
+]
