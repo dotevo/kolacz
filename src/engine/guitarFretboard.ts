@@ -1,5 +1,6 @@
 import { StrumDir } from './dsl';
 import { midiToName } from './scales';
+import { strumBallScreenY, type StrumBallState } from './strumBall';
 
 export interface GuitarTuning {
   label: string;
@@ -265,6 +266,7 @@ export interface FretboardDrawOpts {
   vibAmt?: number;
   legatoKind?: 'H' | 'P' | null;
   pm?: number;
+  strumBall?: StrumBallState | null;
 }
 
 function mapSlideToSingleString(
@@ -504,7 +506,8 @@ export function drawGuitarFretboard(
 
   // Fretboard geometry
   const padLeft = 28; // String labels + open string zone
-  const padRight = strumDir ? 18 : 8;
+  const strumBall = opts.strumBall ?? null;
+  const padRight = strumBall ? 34 : strumDir ? 18 : 8;
   const neckTop = 18;
   const neckBot = H - 12;
   const neckH = Math.max(42, neckBot - neckTop);
@@ -992,6 +995,46 @@ export function drawGuitarFretboard(
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(strumDir, ax, H - 6);
+  }
+
+  // Reka przy strummingu (kulka): tor po prawej. Wymachuje jak metronom - w kazdym slocie
+  // siatki raz w dol / raz w gore. Jasna kulka = w tym slocie gra dzwiek, przyciemniona =
+  // ruch w powietrzu ("~"). Poza struny wylatuje i znika za krawedzia (szerokosc wymachu
+  // zalezy od tempa i spreadu - patrz strumBall.ts).
+  if (strumBall && !muted) {
+    const rx = W - 26;
+    const top = neckTop + 10;
+    const bot = neckBot - 14;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(rx - 14, 0, 28, H);
+    ctx.clip();
+    ctx.strokeStyle = 'rgba(139, 233, 168, 0.22)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(rx, 2);
+    ctx.lineTo(rx, H - 2);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(139, 233, 168, 0.55)';
+    for (let i = 0; i < 6; i++) {
+      const y = top + (i / 5) * (bot - top);
+      ctx.beginPath();
+      ctx.moveTo(rx - 5, y);
+      ctx.lineTo(rx + 5, y);
+      ctx.stroke();
+    }
+    const by = strumBallScreenY(strumBall.pos, top, bot);
+    const col = strumBall.dir === 'U' ? '255, 224, 138' : '61, 255, 122';
+    ctx.globalAlpha = (strumBall.sounding ? 1 : 0.3) * strumBall.alpha;
+    if (strumBall.sounding) {
+      ctx.shadowColor = `rgb(${col})`;
+      ctx.shadowBlur = 8;
+    }
+    ctx.fillStyle = `rgb(${col})`;
+    ctx.beginPath();
+    ctx.arc(rx, by, strumBall.sounding ? 5 : 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
   }
 
   return hits;

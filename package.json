@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist dist-single",
     "lint": "tsc --noEmit",
-    "test": "tsx tests/engine.dsp.test.ts && tsx tests/highlight.test.ts && tsx tests/mini.test.ts && tsx tests/when.test.ts && tsx tests/logic.test.ts && tsx tests/presets.test.ts",
+    "test": "tsx tests/strumball.test.ts && tsx tests/engine.dsp.test.ts && tsx tests/highlight.test.ts && tsx tests/mini.test.ts && tsx tests/when.test.ts && tsx tests/logic.test.ts && tsx tests/presets.test.ts",
     "build:single": "SINGLE_FILE=1 vite build"
   },
   "dependencies": {

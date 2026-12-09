@@ -1218,6 +1218,17 @@ async function runAsyncTests() {
     const eGtrSummary = formatChordNotesSummary(resolveTokenMidis(new Scale('e', 'minor', 1), 0, 'guitar', 0, 40, 0));
     assert(ePowSummary !== eGtrSummary && ePowSummary.includes('E2') && eGtrSummary.length > ePowSummary.length, `Chord summary should distinguish power (${ePowSummary}) vs guitar (${eGtrSummary})`);
 
+    // Ghost: kazde uderzenie ma wlasny, unikalny znacznik per tor (nie wspolny znacznik akordu)
+    {
+      const rg = evaluateCode('$C: chord("<Am F C G>").strum("island").i("guitar")');
+      const trg = rg.tracks[0];
+      const sg = trg.resolveAtBar(1);
+      const hg = buildGhostLineHtml(sg.pat!, sg.localCycle, { trackBlock: trg.block });
+      const ids = [...hg.matchAll(/data-id="([^"]+)"/g)].map((m) => m[1]);
+      assert(ids.length >= 5 && new Set(ids).size === ids.length, `strum ghost ids must be unique per stroke: ${ids.join(' ')}`);
+      assert(ids.every((i) => i.startsWith(`t${trg.block}|`)), 'strum ghost ids must be per-track');
+    }
+
     // Section-map widgets (.pickup({ acoustic: "mid", _: "bridge" }))
     const mapWidgets = scanInlineWidgets(p04.code);
     const pickupWidgets = mapWidgets.filter((w) => w.type === 'pickup') as any[];

@@ -16,6 +16,7 @@ import { FretHit, drawGuitarFretboard } from './guitarFretboard';
 import { extractIpaBadge } from './highlight';
 import { midiToName } from './scales';
 import { formatChordNotesSummary } from './dslCatalog';
+import { computeStrumBall, collectStrumStrokes } from './strumBall';
 import { I18N, Lang } from '../i18n';
 
 export interface RollBar {
@@ -789,6 +790,29 @@ export function renderStudioVisualFrame({
           ? Math.max(0.05, ((activeEvEndPh - activeEvStartPh) * barDur) / Math.max(0.25, tr.fastVal))
           : 0.35;
       const trackVib = st.p.vib ?? 0;
+
+      // Kulka strummingu: uderzenia z biezacego i sasiednich taktow (ciaglosc ruchu reki)
+      let strumBall = null as ReturnType<typeof computeStrumBall>;
+      if (st.inst === 'guitar' && c !== null && c >= 0 && ph >= 0 && isAudible) {
+        const fv = Math.max(0.25, tr.fastVal);
+        const kBar = Math.floor(cc * tr.fastVal);
+        const secPerBar = barDur / fv;
+        const strokes = collectStrumStrokes(
+          (off) => {
+            const kk = kBar + off;
+            if (kk < 0) return null;
+            const sk = off === 0 ? st : tr.resolveAtBar(kk);
+            return sk.active && sk.pat ? { active: true, events: sk.pat.allEvents(sk.localCycle) } : null;
+          },
+          secPerBar,
+          (tok) => (tr.kind === 'note' ? parseNoteToken(tok, tr.parseMode)?.strum ?? null : null)
+        );
+        if (strokes.length > 0) {
+          const amt = st.p.spread ?? 0.48;
+          const step = st.amp === 'acoustic' ? 0.036 : st.amp === 'clean' ? 0.028 : 0.014;
+          strumBall = computeStrumBall(strokes, ph * secPerBar, step * Math.max(0, amt) * 5, secPerBar);
+        }
+      }
       const renderedHits = drawGuitarFretboard(fctx, targetW, FH, {
         activeMidis,
         barMidis,
@@ -810,6 +834,7 @@ export function renderStudioVisualFrame({
         vibAmt: Math.max(activeVib ? 0.75 : 0, trackVib),
         legatoKind: activeLegatoKind,
         pm: st.p.pm ?? 0,
+        strumBall,
       });
       if (!isAudible || !st.active || !st.pat) {
         cache.fretPrevHitByBlock.delete(tr.block);
