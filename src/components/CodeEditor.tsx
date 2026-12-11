@@ -1291,7 +1291,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = React.memo(({
                     {lineWidgets?.map((w) => {
                       const isActive = activeWidget?.id === w.id;
                       // Keep chained numeric methods unobtrusive until focused/clicked
-                      if (w.type === 'numMethod' && !isActive) return null;
+                      if ((w.type === 'numMethod' || w.type === 'noteConv') && !isActive) return null;
                       let badgeText = '';
                       const secTag = 'mapKey' in w && w.mapKey ? `@${w.mapKey}` : '';
                       if (w.type === 'slider') {
@@ -1329,6 +1329,8 @@ export const CodeEditor: React.FC<CodeEditorProps> = React.memo(({
                         badgeText = `${w.type}${secTag}:${w.val}`;
                       } else if (w.type === 'seq') {
                         badgeText = `seq:${w.val}`;
+                      } else if (w.type === 'noteConv') {
+                        badgeText = '→deg';
                       }
                       return (
                         <button

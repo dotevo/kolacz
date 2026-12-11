@@ -108,6 +108,23 @@ export type InlineWidget =
       replaceValueOnly?: boolean;
     }
   | {
+      // `note("a3 c4")` / `n("...")`: offers a conversion to `deg("0 2").scale(...)`.
+      id: string;
+      occIndex: number;
+      type: 'noteConv';
+      start: number;
+      /** End of the whole call; the popup is only active on the keyword part (up to kwEnd). */
+      end: number;
+      kwEnd: number;
+      line: number;
+      fnName: string;
+      body: string;
+      /** A literal `.scale("a", "minor", 3)` found in the same method chain. */
+      scaleLit: { root: string; mode: string; oct: number } | null;
+      /** A `.scale(...)` in the chain that is not a literal (e.g. a const), so it cannot be read here. */
+      otherScale: boolean;
+    }
+  | {
       id: string;
       occIndex: number;
       type: 'numMethod';
@@ -512,12 +529,45 @@ export function scanInlineWidgets(code: string): InlineWidget[] {
     });
   }
 
+  // note("...") calls that can be converted to degrees
+  const noteConvRe = /(?<![\w.$])(note|n)\(\s*"([^"]*)"\s*\)/g;
+  while ((m = noteConvRe.exec(code))) {
+    if (isCommentedOut(code, m.index)) continue;
+    // the method chain: following lines that start with "."
+    let chainEnd = code.indexOf('\n', m.index + m[0].length);
+    if (chainEnd < 0) chainEnd = code.length;
+    while (chainEnd < code.length) {
+      const nl = code.indexOf('\n', chainEnd + 1);
+      const lineEnd = nl < 0 ? code.length : nl;
+      if (!code.slice(chainEnd + 1, lineEnd).trimStart().startsWith('.')) break;
+      chainEnd = lineEnd;
+    }
+    const chain = code.slice(m.index + m[0].length, chainEnd).replace(/\/\/.*$/gm, '');
+    const lit = /\.scale\(\s*"([^"]+)"\s*,\s*"([^"]+)"(?:\s*,\s*(-?\d+))?\s*\)/.exec(chain);
+    const occIndex = nextOcc('noteConv');
+    widgets.push({
+      id: `noteConv:${occIndex}`,
+      occIndex,
+      type: 'noteConv',
+      start: m.index,
+      end: m.index + m[0].length,
+      kwEnd: m.index + m[1].length + 1,
+      line: offsetToLine(code, m.index),
+      fnName: m[1],
+      body: m[2],
+      scaleLit: lit ? { root: lit[1].toLowerCase(), mode: resolveMode(lit[2]), oct: lit[3] !== undefined ? +lit[3] : 3 } : null,
+      otherScale: !lit && /\.scale\(/.test(chain),
+    });
+  }
+
   widgets.sort((a, b) => a.start - b.start);
   return widgets;
 }
 
 export function findWidgetAtCursor(widgets: InlineWidget[], cursor: number): InlineWidget | null {
-  const hits = widgets.filter((w) => cursor >= w.start && cursor <= w.end);
+  const hits = widgets.filter(
+    (w) => cursor >= w.start && cursor <= (w.type === 'noteConv' ? w.kwEnd : w.end)
+  );
   if (hits.length === 0) return null;
   if (hits.length === 1) return hits[0];
   hits.sort((a, b) => a.end - a.start - (b.end - b.start));

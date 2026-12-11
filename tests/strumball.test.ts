@@ -19,7 +19,7 @@ const ok = (c: boolean, m: string) => {
 };
 const near = (a: number, b: number, e = 0.01) => Math.abs(a - b) <= e;
 
-// --- wzor island: D ~ D U ~ U D U (8 slotow) przy 108 BPM, 4/4 ---
+// --- island pattern: D ~ D U ~ U D U (8 slots) at 108 BPM, 4/4 ---
 const bpm = 108;
 const barSec = (4 * 60) / bpm;
 const slot = barSec / 8;
@@ -27,7 +27,7 @@ const island: [number, 'D' | 'U'][] = [[0, 'D'], [2, 'D'], [3, 'U'], [5, 'U'], [
 const mk = (bars: number[]): StrumStroke[] =>
   bars.flatMap((b) => island.map(([j, d]) => ({ t: (b * 8 + j) * slot, dir: d })));
 const strokes = mk([-1, 0, 1]);
-const pass = 0.08; // spread ~0.45 (akustyk)
+const pass = 0.08; // spread ~0.45 (acoustic)
 
 // 1) grid and phase: 8 slots per bar, even = D, all strokes consistent
 const grid = inferStrumGrid(strokes, barSec)!;

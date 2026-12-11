@@ -11,7 +11,7 @@ const ons = (p: Pat, c = 0) => p.events(c).map((e) => +e.t0.toFixed(4));
 // base pattern: 8 strokes D U D U ...
 const base = new Pat('[0D 0U 0D 0U 0D 0U 0D 0U]', 'b');
 
-// and / or / xor / not na maskach
+// and / or / xor / not on masks
 eq(ons(base.and('x ~ x ~')), [0, 0.5], 'and: 4-step mask over 8 strokes');
 eq(ons(base.not('x ~ x ~')), [0.125, 0.25, 0.375, 0.625, 0.75, 0.875], 'not: reszta');
 eq(ons(base.and('x ~ ~ ~').or('~ ~ x ~')), [0, 0.5], 'or: laczy');

@@ -36,6 +36,7 @@ import {
   rootSemi,
 } from '../engine/scales';
 import { I18N, Lang } from '../i18n';
+import { NoteConvertPanel } from './NoteConvertPanel';
 
 interface NcursesPopoverProps {
   widget: InlineWidget;
@@ -563,7 +564,9 @@ export const NcursesPopover: React.FC<NcursesPopoverProps> = ({
 
   const mapTag = 'mapKey' in widget && widget.mapKey ? ` · ${widget.mapKey}` : '';
   const title =
-    widget.type === 'slider'
+    widget.type === 'noteConv'
+      ? t.noteConvTitle
+      : widget.type === 'slider'
       ? `SLIDER ${widget.label}`
       : widget.type === 'numMethod'
       ? `PARAM ${widget.isGlobalFn ? widget.method : `.${widget.hidden ? '_' : ''}${widget.method}`}`
@@ -571,6 +574,7 @@ export const NcursesPopover: React.FC<NcursesPopoverProps> = ({
 
   const isWideGen =
     widget.type === 'scale' ||
+    widget.type === 'noteConv' ||
     widget.type === 'strum' ||
     widget.type === 'fnArp' ||
     widget.type === 'gallop' ||
@@ -635,6 +639,16 @@ export const NcursesPopover: React.FC<NcursesPopoverProps> = ({
 
       {/* Body */}
       <div className="p-2.5 space-y-2">
+        {widget.type === 'noteConv' && (
+          <NoteConvertPanel
+            key={widget.id + widget.body}
+            widget={widget}
+            lang={lang}
+            onApply={(replacement) =>
+              replaceWidgetRef.current(widget.type, widget.occIndex, () => replacement)
+            }
+          />
+        )}
         {(widget.type === 'slider' || widget.type === 'numMethod') && (
           <>
             <div className="flex items-center justify-between text-[11px] text-[#6fa883]">

@@ -5,6 +5,9 @@ import { HelpModal } from './components/HelpModal';
 import { JamPanel } from './components/JamPanel';
 import { TimelineBar } from './components/TimelineBar';
 import { TrackControlAction, TrackInspector } from './components/TrackInspector';
+import { DjConsolePanel } from './components/DjConsole';
+import { DjConsole } from './engine/djConsole';
+import { DjController } from './engine/djController';
 import { AudioEngine, AudioPerfStats, LoopRange } from './engine/audio';
 import {
   ArrangePattern,
@@ -147,7 +150,9 @@ export default function App() {
   const [jamOct, setJamOct] = useState(3);
   const [jamActiveMidis, setJamActiveMidis] = useState<Set<number>>(() => new Set());
   const [jamHistory, setJamHistory] = useState<string[]>([]);
-  const [mobileTab, setMobileTab] = useState<'editor' | 'tracks'>('editor');
+  const [mobileTab, setMobileTab] = useState<'editor' | 'tracks' | 'dj'>('editor');
+  // Desktop: the left column shows either the code or the DJ console.
+  const [leftTab, setLeftTab] = useState<'code' | 'dj'>('code');
   const [midiStatus, setMidiStatus] = useState(() => I18N[loadSavedLang()].midiUnsupported);
   const [showHelp, setShowHelp] = useState(false);
   const [showPerf, setShowPerf] = useState(false);
@@ -216,6 +221,21 @@ export default function App() {
   if (!audioRef.current) {
     audioRef.current = new AudioEngine();
   }
+  const djRef = useRef<DjConsole | null>(null);
+  if (!djRef.current) djRef.current = new DjConsole();
+
+  // The DJ console keeps working (committing queued changes on bar boundaries) even when its tab is hidden.
+  useEffect(() => {
+    const audio = audioRef.current!;
+    const dj = djRef.current!;
+    audio.setDj(dj);
+    const ctl = new DjController(dj, audio);
+    ctl.start();
+    return () => {
+      ctl.stop();
+      audio.setDj(null);
+    };
+  }, []);
 
   const handleBufSecChange = useCallback((nextSec: number) => {
     setBufSec(nextSec);
@@ -366,6 +386,7 @@ export default function App() {
       const activeTxt =
         preserveSavedCode && preserveSavedCode.trim().length > 0 ? preserveSavedCode : baseTxt;
       audioRef.current?.pruneChains();
+      djRef.current?.reset();
       const emptySolo = new Set<string>();
       setSoloTracks(emptySolo);
       soloTracksRef.current = emptySolo;
@@ -1621,23 +1642,56 @@ export default function App() {
       )}
 
       <main className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[minmax(0,1.45fr)_minmax(340px,0.95fr)] gap-1.5 p-1 lg:p-1.5 overflow-hidden">
-        <div
-          ref={editorWrapRef}
-          className={`${
-            mobileTab === 'editor' ? 'block' : 'hidden lg:block'
-          } min-h-0 h-full overflow-hidden`}
-        >
-          <CodeEditor
-            code={code}
-            sections={sections}
-            ghostLines={ghostLines}
-            autoPopup={autoPopup}
-            lang={lang}
-            onChange={handleCodeChange}
-            onRun={handleRun}
-            onAuditionScale={handleAuditionScale}
-            jumpToOffsetRef={jumpToOffsetRef}
-          />
+        <div className={`${mobileTab === 'tracks' ? 'hidden' : 'flex'} lg:flex flex-col min-h-0 h-full overflow-hidden`}>
+          <div className="hidden lg:flex shrink-0 text-[11px] font-bold border border-b-0 border-[#193d25] bg-[#040906]">
+            {(['code', 'dj'] as const).map((id) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setLeftTab(id)}
+                className={`px-3 py-1 cursor-pointer ${
+                  leftTab === id ? 'bg-[#3dff7a] text-black' : 'text-[#8be9a8] hover:text-[#3dff7a]'
+                }`}
+              >
+                {id === 'code' ? t.tabEditor : t.tabDj}
+              </button>
+            ))}
+          </div>
+          <div
+            ref={editorWrapRef}
+            className={`${mobileTab === 'editor' ? 'block' : 'hidden'} ${
+              leftTab === 'code' ? 'lg:block' : 'lg:hidden'
+            } flex-1 min-h-0 overflow-hidden`}
+          >
+            <CodeEditor
+              code={code}
+              sections={sections}
+              ghostLines={ghostLines}
+              autoPopup={autoPopup}
+              lang={lang}
+              onChange={handleCodeChange}
+              onRun={handleRun}
+              onAuditionScale={handleAuditionScale}
+              jumpToOffsetRef={jumpToOffsetRef}
+            />
+          </div>
+          <div
+            className={`${mobileTab === 'dj' ? 'block' : 'hidden'} ${
+              leftTab === 'dj' ? 'lg:block' : 'lg:hidden'
+            } flex-1 min-h-0 overflow-hidden`}
+          >
+            <DjConsolePanel
+              lang={lang}
+              dj={djRef.current!}
+              tracks={tracks}
+              sections={sections}
+              timeline={timeline}
+              currentBarIndex={currentBarIndex}
+              currentBpm={currentBpm}
+              playing={playing}
+              visible={mobileTab === 'dj' || leftTab === 'dj'}
+            />
+          </div>
         </div>
         <div
           ref={inspectorWrapRef}
@@ -1662,7 +1716,7 @@ export default function App() {
       </main>
 
       {/* Mobile 2-tab switcher (thumb zone) */}
-      <nav className="lg:hidden shrink-0 grid grid-cols-2 border-t border-[#193d25] bg-[#040906] h-11 text-[12px] font-bold">
+      <nav className="lg:hidden shrink-0 grid grid-cols-3 border-t border-[#193d25] bg-[#040906] h-11 text-[12px] font-bold">
         <button
           type="button"
           onClick={() => setMobileTab('editor')}
@@ -1677,7 +1731,7 @@ export default function App() {
         <button
           type="button"
           onClick={() => setMobileTab('tracks')}
-          className={`flex items-center justify-center gap-1.5 cursor-pointer ${
+          className={`flex items-center justify-center gap-1.5 border-r border-[#193d25] cursor-pointer ${
             mobileTab === 'tracks'
               ? 'bg-[#3dff7a] text-black'
               : 'text-[#8be9a8] hover:text-[#3dff7a]'
@@ -1693,6 +1747,15 @@ export default function App() {
           >
             {tracks.length}
           </span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setMobileTab('dj')}
+          className={`flex items-center justify-center gap-1.5 cursor-pointer ${
+            mobileTab === 'dj' ? 'bg-[#3dff7a] text-black' : 'text-[#8be9a8] hover:text-[#3dff7a]'
+          }`}
+        >
+          <span>{t.tabDj}</span>
         </button>
       </nav>
 

@@ -1,3 +1,4 @@
+import type { DjConsole } from './djConsole';
 import {
   AudioPerfStats,
   AudioVoiceHost,
@@ -497,6 +498,19 @@ export class AudioEngine {
     const lenK = Math.max(1, (this.loopRange.endBar - this.loopRange.startBar + 1) * f);
     if (barK < startK) return barK;
     return startK + (((barK - startK) % lenK) + lenK) % lenK;
+  }
+
+  /** DJ console overlay (mute / solo / section mask / parameter ramps), applied per queued event. */
+  dj: DjConsole | null = null;
+
+  setDj(d: DjConsole | null): void {
+    this.dj = d;
+  }
+
+  /** Absolute cycle since playback start; unlike cyc() it is never wrapped by a loop range. */
+  rawCyc(): number | null {
+    if (!this.ctx || !this.playing) return null;
+    return this.anchorC + (this.ctx.currentTime - this.anchorT) / this.bar();
   }
 
   cyc(): number | null {
@@ -2519,6 +2533,9 @@ export class AudioEngine {
               const ac = (k + e.t0) / f;
               const tt = this.anchorT + (ac - this.anchorC) * b;
               if (ac >= a && ac < end && tt > now - 0.03) {
+                const dj = this.dj;
+                if (dj && !dj.eventAllowed(tr.name, st.sectionName, ac)) continue;
+                const evSt = dj ? dj.applyToState(tr.name, st, ac, tr.kind) : st;
                 const dur = ((e.t1 - e.t0) / f) * b;
                 const seq = this.eventSeq.get(tr) ?? 0;
                 this.eventSeq.set(tr, seq + 1);
@@ -2529,7 +2546,7 @@ export class AudioEngine {
                   dur,
                   barDur: b,
                   tr,
-                  st,
+                  st: evSt,
                   tok: e.tok,
                   stackToks,
                   eventIdx: seq,
