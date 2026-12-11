@@ -4,6 +4,8 @@ import { HeaderBar } from './components/HeaderBar';
 import { HelpModal } from './components/HelpModal';
 import { JamPanel } from './components/JamPanel';
 import { TimelineBar } from './components/TimelineBar';
+import { ShareDialog } from './components/ShareDialog';
+import { ShareResult, buildShare, readShareHash } from './engine/share';
 import { TrackControlAction, TrackInspector } from './components/TrackInspector';
 import { DjConsolePanel } from './components/DjConsole';
 import { DjConsole } from './engine/djConsole';
@@ -155,6 +157,7 @@ export default function App() {
   const [leftTab, setLeftTab] = useState<'code' | 'dj'>('code');
   const [midiStatus, setMidiStatus] = useState(() => I18N[loadSavedLang()].midiUnsupported);
   const [showHelp, setShowHelp] = useState(false);
+  const [shareResult, setShareResult] = useState<ShareResult | null>(null);
   const [showPerf, setShowPerf] = useState(false);
   const [perfSnap, setPerfSnap] = useState<{
     audio: AudioPerfStats;
@@ -428,6 +431,23 @@ export default function App() {
 
     let cancelled = false;
     (async () => {
+      // A shared link (#song=...) replaces the saved code; the hash is dropped so a reload keeps later edits.
+      if (window.location.hash.startsWith('#song=')) {
+        const shared = await readShareHash(window.location.hash);
+        try {
+          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        } catch {
+          /* ignore */
+        }
+        if (shared && shared.trim()) {
+          savedCode = shared;
+          codeRef.current = shared;
+          setCode(shared);
+          setStatusText(I18N[langRef.current].shareLoaded);
+        } else {
+          setStatusText(I18N[langRef.current].shareBroken);
+        }
+      }
       try {
         if (!CAN_FETCH) throw new Error('file://');
         const res = await fetch(`${import.meta.env.BASE_URL}presets/index.json`);
@@ -458,6 +478,11 @@ export default function App() {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleShare = useCallback(async () => {
+    const base = `${window.location.origin}${window.location.pathname}`;
+    setShareResult(await buildShare(codeRef.current, base));
   }, []);
 
   const handleCodeChange = useCallback(
@@ -1549,6 +1574,7 @@ export default function App() {
         onAddTrack={handleAddTrack}
         onOpenTxt={handleOpenTxt}
         onSaveTxt={handleSaveTxt}
+        onShare={handleShare}
         onExportWav={handleExportWav}
         onToggleRecord={handleToggleRecord}
         onToggleJam={() => setJamOpen((v) => !v)}
@@ -1673,6 +1699,7 @@ export default function App() {
               onRun={handleRun}
               onAuditionScale={handleAuditionScale}
               jumpToOffsetRef={jumpToOffsetRef}
+              dj={djRef.current!}
             />
           </div>
           <div
@@ -1700,6 +1727,7 @@ export default function App() {
           } min-h-0 h-full overflow-hidden`}
         >
           <TrackInspector
+            dj={djRef.current!}
             sections={sections}
             tracks={tracks}
             keyShift={keyShift}
@@ -1783,6 +1811,7 @@ export default function App() {
         </span>
       </footer>
 
+      {shareResult && <ShareDialog lang={lang} result={shareResult} onClose={() => setShareResult(null)} />}
       {showHelp && <HelpModal lang={lang} onClose={() => setShowHelp(false)} />}
     </div>
   );

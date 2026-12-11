@@ -27,6 +27,8 @@ import { buildWidgetUnderlayHtml, highlightCode } from '../engine/highlight';
 import { NOTE_NAMES, ROOT_OPTIONS, SCALE_DEFS, Scale, normalizeRoot, rootSemi } from '../engine/scales';
 import { AC_GLOBAL_DESC, AC_METHOD_DESC, I18N, Lang } from '../i18n';
 import { NcursesPopover } from './NcursesPopover';
+import { DjConsole } from '../engine/djConsole';
+import { djWidgetValue } from '../engine/djBadge';
 
 interface CodeEditorProps {
   code: string;
@@ -38,6 +40,7 @@ interface CodeEditorProps {
   onRun: () => void;
   onAuditionScale: (sc: Scale) => void;
   jumpToOffsetRef: React.MutableRefObject<((offset: number) => void) | null>;
+  dj?: DjConsole;
 }
 
 function makeMiniBar(val: number, min: number, max: number): string {
@@ -664,8 +667,23 @@ export const CodeEditor: React.FC<CodeEditorProps> = React.memo(({
   onRun,
   onAuditionScale,
   jumpToOffsetRef,
+  dj,
 }) => {
   const t = I18N[lang];
+  // Repaint badges while the DJ overlay holds something, so [lpf:900→400] follows the console.
+  const [, djBump] = useState(0);
+  useEffect(() => {
+    if (!dj) return;
+    let last = '';
+    const id = setInterval(() => {
+      const sig = `${dj.version}|${dj.pendingCount()}|${dj.clock.playing ? Math.floor(dj.clock.cyc * 8) : 0}`;
+      if (sig !== last && (dj.version > 0 || dj.pendingCount() > 0)) {
+        last = sig;
+        djBump((n) => n + 1);
+      }
+    }, 120);
+    return () => clearInterval(id);
+  }, [dj]);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const preRef = useRef<HTMLPreElement>(null);
   const underlayRef = useRef<HTMLPreElement>(null);
@@ -835,7 +853,8 @@ export const CodeEditor: React.FC<CodeEditorProps> = React.memo(({
       if (!fresh) return;
       const replacement = buildReplacement(fresh);
       if (!replacement) return;
-      const next = cur.slice(0, fresh.start) + replacement + cur.slice(fresh.end);
+      const replaceEnd = fresh.type === 'degConv' ? fresh.replaceEnd : fresh.end;
+      const next = cur.slice(0, fresh.start) + replacement + cur.slice(replaceEnd);
       if (next === cur) return;
       latestCodeRef.current = next;
       onChange(next);
@@ -1291,7 +1310,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = React.memo(({
                     {lineWidgets?.map((w) => {
                       const isActive = activeWidget?.id === w.id;
                       // Keep chained numeric methods unobtrusive until focused/clicked
-                      if ((w.type === 'numMethod' || w.type === 'noteConv') && !isActive) return null;
+                      if ((w.type === 'numMethod' || w.type === 'noteConv' || w.type === 'degConv') && !isActive) return null;
                       let badgeText = '';
                       const secTag = 'mapKey' in w && w.mapKey ? `@${w.mapKey}` : '';
                       if (w.type === 'slider') {
@@ -1331,7 +1350,14 @@ export const CodeEditor: React.FC<CodeEditorProps> = React.memo(({
                         badgeText = `seq:${w.val}`;
                       } else if (w.type === 'noteConv') {
                         badgeText = '→deg';
+                      } else if (w.type === 'degConv') {
+                        badgeText = '→note';
                       }
+                      const djSec = dj
+                        ? sections.find((sx) => lineIdx >= sx.startLine && lineIdx <= sx.endLine)
+                        : undefined;
+                      const djVal = dj ? djWidgetValue(dj, djSec?.trackName, w, dj.clock.cyc) : null;
+                      if (djVal !== null) badgeText += `→${djVal}`;
                       return (
                         <button
                           key={w.id}
@@ -1341,6 +1367,8 @@ export const CodeEditor: React.FC<CodeEditorProps> = React.memo(({
                           className={`pointer-events-auto px-1 text-[10px] leading-[15px] border cursor-pointer transition-colors ${
                             isActive
                               ? 'bg-[#3dff7a] text-black border-[#3dff7a] font-bold'
+                              : djVal !== null
+                              ? 'bg-[#1a0a20]/90 text-[#e08cff] border-[#7a3a8a] hover:border-[#e08cff]'
                               : 'bg-[#07130b]/90 text-[#8be9a8] border-[#1f4d2e] hover:border-[#3dff7a] hover:text-[#3dff7a]'
                           }`}
                         >

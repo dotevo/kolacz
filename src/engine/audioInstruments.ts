@@ -135,7 +135,7 @@ export function playGuitarVoice(
     host.trackSrc(srcR, stopR);
 
     if (wantVib) detuneParams.push(srcL.detune, srcR.detune);
-    if (art && (art.slideSemis || art.bendSemis)) {
+    if (art && (art.slideSemis || art.bendSemis || art.slidePath)) {
       detuneBases.push({ param: srcL.detune, base: 0 }, { param: srcR.detune, base: baseDetR });
     }
 
@@ -147,7 +147,7 @@ export function playGuitarVoice(
       sg.connect(ngL);
       sg.connect(ngR);
       if (wantVib) detuneParams.push(sub.detune);
-      if (art && (art.slideSemis || art.bendSemis)) {
+      if (art && (art.slideSemis || art.bendSemis || art.slidePath)) {
         detuneBases.push({ param: sub.detune, base: 0 });
       }
     }
@@ -189,7 +189,7 @@ function applyVoiceArtAndVib(
   defaultVib = 0,
   defaultVibDelay = 0.08
 ): void {
-  if (art && (art.slideSemis || art.bendSemis) && detuneBases.length > 0) {
+  if (art && (art.slideSemis || art.bendSemis || art.slidePath) && detuneBases.length > 0) {
     host.applyArticulation(detuneBases, t, dur, end, art);
   }
   const vibAmt = Math.max(pVib ?? defaultVib, art?.vib ? 0.72 : 0);
@@ -645,7 +645,7 @@ export function playMelodicOrBassVoice(
     const gR = ctx.createGain();
     const detunes: AudioParam[] = [];
     const detuneBases: { param: AudioParam; base: number }[] = [];
-    const hasPitchArt = Boolean(art && (art.slideSemis || art.bendSemis || art.legato));
+    const hasPitchArt = Boolean(art && (art.slideSemis || art.bendSemis || art.slidePath || art.legato));
     const spread = freqs.length > 1 ? [-5, 5] : [-7, 0, 7];
     for (const f of freqs) {
       for (const d of spread) {
@@ -947,7 +947,7 @@ export function playMelodicOrBassVoice(
     const g = ctx.createGain();
     const detunes: AudioParam[] = [];
     const detuneBases: { param: AudioParam; base: number }[] = [];
-    const hasPitchArt = Boolean(art && (art.slideSemis || art.bendSemis || art.legato));
+    const hasPitchArt = Boolean(art && (art.slideSemis || art.bendSemis || art.slidePath || art.legato));
     for (const f of freqs) {
       const o1 = host.waveOsc('koto', f, t, end, -2);
       const o2 = host.waveOsc('koto', f, t, end, 2);
@@ -987,7 +987,7 @@ export function playMelodicOrBassVoice(
     const g = ctx.createGain();
     const detunes: AudioParam[] = [];
     const detuneBases: { param: AudioParam; base: number }[] = [];
-    const hasPitchArt = Boolean(art && (art.slideSemis || art.bendSemis || art.legato));
+    const hasPitchArt = Boolean(art && (art.slideSemis || art.bendSemis || art.slidePath || art.legato));
     for (const f of freqs) {
       const o1 = host.waveOsc('sax', f, t, end, -3);
       const o2 = host.waveOsc('sax', f, t, end, 3);

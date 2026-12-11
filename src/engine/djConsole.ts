@@ -176,6 +176,8 @@ export function djNextBoundary(cyc: number, every: number): number {
 
 const key = (track: string, param: string) => `${track}|${param}`;
 
+const EMPTY_SET: ReadonlySet<string> = new Set();
+
 export class DjConsole {
   settings: DjSettings = { every: 1, shape: 'jump', bars: 2 };
   held = { now: false, freeze: false };
@@ -362,6 +364,11 @@ export class DjConsole {
     s.add(param);
   }
 
+  /** Parameters the DJ has ever touched on a track (empty when none). */
+  touchedParams(track: string): ReadonlySet<string> {
+    return this.touched.get(track) ?? EMPTY_SET;
+  }
+
   numAt(track: string, param: string, c: number): number | undefined {
     return this.num.get(key(track, param))?.valueAt(c);
   }
@@ -455,4 +462,43 @@ export class DjConsole {
     }
     return out ?? st;
   }
+}
+
+/** What the DJ overlay currently does to one track, for showing it in the track panel and code widgets. */
+export interface DjOverlay {
+  /** Silenced by DJ mute or by someone else's DJ solo. */
+  silenced: boolean;
+  /** DJ mute switch itself is on. */
+  muted: boolean;
+  solo: boolean;
+  nums: Record<string, number>;
+  steps: Record<string, string>;
+  /** Compact signature: equal signatures mean the UI has nothing new to show. */
+  sig: string;
+}
+
+export function djOverlay(dj: DjConsole, track: string, c: number): DjOverlay | null {
+  const params = dj.touchedParams(track);
+  const anyTouched = params.size > 0 || dj.audibleAt(track, c) === false;
+  if (!anyTouched) return null;
+  const nums: Record<string, number> = {};
+  const steps: Record<string, string> = {};
+  for (const p of params) {
+    if (p === 'mute' || p === 'solo' || p.startsWith('sec:') || p === 'vol') continue;
+    const n = dj.numAt(track, p, c);
+    if (n !== undefined) nums[p] = n;
+    else {
+      const v = dj.stepAt(track, p, c);
+      if (typeof v === 'string') steps[p] = v;
+    }
+  }
+  const muted = dj.stepAt(track, 'mute', c) === true;
+  const solo = dj.stepAt(track, 'solo', c) === true;
+  const silenced = !dj.audibleAt(track, c);
+  if (!muted && !solo && !silenced && Object.keys(nums).length === 0 && Object.keys(steps).length === 0) return null;
+  const sig =
+    `${silenced ? 1 : 0}${muted ? 1 : 0}${solo ? 1 : 0}|` +
+    Object.entries(nums).map(([k, v]) => `${k}=${v.toFixed(3)}`).join(',') + '|' +
+    Object.entries(steps).map(([k, v]) => `${k}=${v}`).join(',');
+  return { silenced, muted, solo, nums, steps, sig };
 }

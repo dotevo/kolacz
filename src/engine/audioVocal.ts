@@ -804,7 +804,7 @@ export function playVocalVoice(
         } else {
           routeToTracts(oGlot);
         }
-        if (!art?.legato && !art?.slideSemis && Math.abs(vcfg.scoop) >= 0.5) {
+        if (!art?.legato && !art?.slideSemis && !art?.slidePath && Math.abs(vcfg.scoop) >= 0.5) {
           const scoopDur = Math.max(0.005, Math.min(dur * 0.45, vcfg.scoopTime));
           const scoopEnd = Math.min(end - 0.04, envStart + scoopDur);
           oGlot.detune.setValueAtTime(d + vcfg.scoop, t);
@@ -832,7 +832,7 @@ export function playVocalVoice(
     }
   }
 
-  if (art && (art.slideSemis || art.bendSemis) && detuneBases.length > 0) {
+  if (art && (art.slideSemis || art.bendSemis || art.slidePath) && detuneBases.length > 0) {
     host.applyArticulation(detuneBases, t, dur, end, art);
   }
   if (vibLevel > 0.01 && detuneParams.length > 0 && !isRobot) {

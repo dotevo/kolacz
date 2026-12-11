@@ -1,4 +1,5 @@
 import type { DjConsole } from './djConsole';
+import { slidePathKeys } from './articulation';
 import {
   AudioPerfStats,
   AudioVoiceHost,
@@ -33,6 +34,7 @@ import {
   parseNoteToken,
   resolveTokenMidis,
   slideFromMidi,
+  slidePathOffsets,
 } from './dsl';
 import {
   AMP_STAGE_HEADROOM,
@@ -1130,6 +1132,15 @@ export class AudioEngine {
     art?: NoteArticulation
   ): void {
     if (!art || paramBases.length === 0) return;
+    if (art.slidePath && art.slidePath.length >= 3) {
+      // chain such as 2/4/3: glide through every pitch over the note
+      const keys = slidePathKeys(art.slidePath, t, Math.max(t + 0.06, end - 0.02));
+      for (const { param, base } of paramBases) {
+        param.setValueAtTime(base + keys[0].cents, t);
+        for (let i = 1; i < keys.length; i++) param.linearRampToValueAtTime(base + keys[i].cents, keys[i].time);
+      }
+      return;
+    }
     const slideCents = (art.slideSemis ?? 0) * 100;
     const bendCents = (art.bendSemis ?? 0) * 100;
     if (Math.abs(slideCents) < 1 && Math.abs(bendCents) < 1) return;
@@ -2222,6 +2233,7 @@ export class AudioEngine {
         fromM !== null || parsed.bend > 0 || parsed.vib || parsed.legato
           ? {
               slideSemis: fromM !== null ? fromM - m : 0,
+              slidePath: slidePathOffsets(parsed, effSt.sc, shift, effSt.oct) ?? undefined,
               bendSemis: parsed.bend,
               vib: parsed.vib,
               legato: parsed.legato,

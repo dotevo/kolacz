@@ -37,6 +37,7 @@ import {
 } from '../engine/scales';
 import { I18N, Lang } from '../i18n';
 import { NoteConvertPanel } from './NoteConvertPanel';
+import { DegConvertPanel } from './DegConvertPanel';
 
 interface NcursesPopoverProps {
   widget: InlineWidget;
@@ -566,6 +567,8 @@ export const NcursesPopover: React.FC<NcursesPopoverProps> = ({
   const title =
     widget.type === 'noteConv'
       ? t.noteConvTitle
+      : widget.type === 'degConv'
+      ? t.degConvTitle
       : widget.type === 'slider'
       ? `SLIDER ${widget.label}`
       : widget.type === 'numMethod'
@@ -575,6 +578,7 @@ export const NcursesPopover: React.FC<NcursesPopoverProps> = ({
   const isWideGen =
     widget.type === 'scale' ||
     widget.type === 'noteConv' ||
+    widget.type === 'degConv' ||
     widget.type === 'strum' ||
     widget.type === 'fnArp' ||
     widget.type === 'gallop' ||
@@ -639,6 +643,16 @@ export const NcursesPopover: React.FC<NcursesPopoverProps> = ({
 
       {/* Body */}
       <div className="p-2.5 space-y-2">
+        {widget.type === 'degConv' && (
+          <DegConvertPanel
+            key={widget.id + widget.body}
+            widget={widget}
+            lang={lang}
+            onApply={(replacement) =>
+              replaceWidgetRef.current(widget.type, widget.occIndex, () => replacement)
+            }
+          />
+        )}
         {widget.type === 'noteConv' && (
           <NoteConvertPanel
             key={widget.id + widget.body}

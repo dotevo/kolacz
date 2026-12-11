@@ -193,3 +193,62 @@ export function suggestScales(midis: number[], limit = 6): ScaleSuggestion[] {
 export function formatScaleLiteral(sc: ScaleChoice): string {
   return `.scale("${sc.root}", "${sc.mode}", ${sc.oct})`;
 }
+
+// ---------- deg -> note ----------
+
+const PC_NAMES = ['c', 'c#', 'd', 'd#', 'e', 'f', 'f#', 'g', 'g#', 'a', 'a#', 'b'];
+
+/** Note name with octave for a MIDI number, e.g. 57 -> "a3". */
+export function midiToNoteName(midi: number): string {
+  return PC_NAMES[((midi % 12) + 12) % 12] + (Math.floor(midi / 12) - 1);
+}
+
+/** MIDI note of a scale degree (inverse of midiToDeg for notes inside the scale). */
+export function degToMidi(deg: number, sc: ScaleChoice): number {
+  const iv = MODES[sc.mode] ?? MODES.minor;
+  const L = iv.length;
+  return scaleBase(sc.root, sc.oct) + 12 * Math.floor(deg / L) + iv[((deg % L) + L) % L];
+}
+
+export interface DegSpan {
+  start: number;
+  end: number;
+  deg: number;
+}
+
+/**
+ * Degree tokens in a mini-notation body: integers (optionally negative), including every part of a slide
+ * chain (`2/4/3`). Euclid arguments `(3,8)`, `{phonemes}`, and modifier numbers (`*2`, `@3`, `!2`, `:1`) are not degrees.
+ */
+export function findDegSpans(body: string): DegSpan[] {
+  const masked = body
+    .replace(/\{[^}]*\}/g, (m) => ' '.repeat(m.length))
+    .replace(/\([^)]*\)/g, (m) => ' '.repeat(m.length));
+  const out: DegSpan[] = [];
+  const atom = /[^\s\[\]<>{}(),|~]+/g;
+  let a: RegExpExecArray | null;
+  while ((a = atom.exec(masked))) {
+    const m = /^(-?\d+(?:\/-?\d+)*)(?![\d])/.exec(a[0]);
+    if (!m) continue;
+    const rest = a[0].slice(m[1].length);
+    // what follows the pitches must be articulation letters and / or modifiers, nothing else
+    if (!/^(?:[A-Za-z]\d?)*(?:[*@!?:%][\d.]*)*$/.test(rest)) continue;
+    const re = /-?\d+/g;
+    let p: RegExpExecArray | null;
+    while ((p = re.exec(m[1]))) {
+      out.push({ start: a.index + p.index, end: a.index + p.index + p[0].length, deg: +p[0] });
+    }
+  }
+  return out;
+}
+
+/** Replaces every degree by its note name in the chosen scale. */
+export function degBodyToNotes(body: string, sc: ScaleChoice): string {
+  let out = '';
+  let last = 0;
+  for (const sp of findDegSpans(body)) {
+    out += body.slice(last, sp.start) + midiToNoteName(degToMidi(sp.deg, sc));
+    last = sp.end;
+  }
+  return out + body.slice(last);
+}

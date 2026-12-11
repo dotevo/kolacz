@@ -6,6 +6,9 @@ import {
   ScaleChoice,
   autoOctave,
   convertBody,
+  degBodyToNotes,
+  findDegSpans,
+  midiToNoteName,
   findNoteSpans,
   midiToDeg,
   suggestScales,
@@ -145,6 +148,58 @@ $D: deg("0 2")
   const i = code.indexOf('note("a3 c4")');
   ok(findWidgetAtCursor(scanInlineWidgets(code), i + 2)?.type === 'noteConv', 'cursor on the keyword activates the popup');
   ok(findWidgetAtCursor(scanInlineWidgets(code), i + 8) === null, 'cursor inside the string does not');
+}
+
+// deg -> note
+{
+  const sc: ScaleChoice = { root: 'a', mode: 'minor', oct: 3 };
+  ok(midiToNoteName(57) === 'a3' && midiToNoteName(61) === 'c#4', 'midi -> note name');
+  ok(degBodyToNotes('0 2 4', sc) === 'a3 c4 e4', `basic: ${degBodyToNotes('0 2 4', sc)}`);
+  ok(degBodyToNotes('7 -1 14', sc) === 'a4 g3 a5', 'octave wrap, negative degrees');
+  ok(degBodyToNotes('[0 2]*2 <4 ~> 0@3 2?', sc) === '[a3 c4]*2 <e4 ~> a3@3 c4?', 'structure and modifiers survive');
+  ok(degBodyToNotes('0v 2D 4b2', sc) === 'a3v c4D e4b2', 'articulation suffixes survive');
+  ok(degBodyToNotes('2/4/3 0', sc) === 'c4/e4/d4 a3', 'slide chains convert every pitch');
+  ok(degBodyToNotes('0(3,8) 2{ma}', sc) === 'a3(3,8) c4{ma}', 'euclid args and phonemes are not degrees');
+  ok(findDegSpans('0*2 1:3').length === 2, 'modifier numbers are not degrees');
+  ok(findNoteSpans('a3/c4/e4 d4').length === 4, 'note -> deg sees every pitch of a slide chain');
+  ok(convertBody('a3/c4/e4', sc).body === '0/2/4', 'slide chain converts note -> deg');
+  // round trip with note -> deg
+  const body = 'a3 c4 e4 g4 a4';
+  const back = degBodyToNotes(convertBody(body, sc).body, sc);
+  ok(back === body, `round trip note->deg->note (${back})`);
+  // real DSL: same MIDI before and after
+  const A = evaluateCode('$T: deg("0 2 4 7").scale("a", "minor", 3).i("saw")');
+  const B = evaluateCode('$T: note("a3 c4 e4 a4").i("saw")');
+  const ev = (r: any) => r.tracks[0].resolveAtBar(0).pat!.allEvents(0).map((e: any) => e.tok).join(' ');
+  ok(!A.sections.some((x: any) => x.err) && !B.sections.some((x: any) => x.err), 'both evaluate');
+  const pa = ev(A).split(' ').map((tk: string) => noteTokenMidi(parseNoteToken(tk, 'deg')!, new Scale('a', 'minor', 3), 0, 0));
+  const pb = ev(B).split(' ').map((tk: string) => noteTokenMidi(parseNoteToken(tk, 'note')!, new Scale('a', 'minor', 3), 0, 0));
+  ok(pa.join() === pb.join(), `same pitches ${pa} vs ${pb}`);
+
+  // widget scan: literal scale is removed, chain kept
+  const code = [
+    '$A: deg("0 2 4")',
+    '  .i("piano")',
+    '  .scale("a", "minor", 3) // key',
+    '  .lpf(800)',
+    'const KEY = scale("c", "major", 4)',
+    '$B: d("0 4").scale(KEY).i("saw")',
+    '$C: deg("0 2")',
+    '$D: deg("1 2").scale(UNKNOWN)',
+  ].join('\n');
+  const ws = scanInlineWidgets(code).filter((w) => w.type === 'degConv') as any[];
+  ok(ws.length === 4, `4 degConv widgets (${ws.length})`);
+  const w0 = ws[0];
+  const next = code.slice(0, w0.start) + `note("${degBodyToNotes(w0.body, w0.scale)}")${w0.between}` + code.slice(w0.replaceEnd);
+  ok(!next.split('\n').slice(0, 4).join('\n').includes('.scale('), 'literal .scale() removed');
+  ok(next.includes('note("a3 c4 e4")\n  .i("piano")') && next.includes('// key\n  .lpf(800)'), 'rest of the chain intact:\n' + next);
+  ok(ws[1].scaleSource === 'const' && ws[1].scale.root === 'c' && ws[1].scale.mode === 'major' && ws[1].scale.oct === 4, 'const scale is resolved');
+  const n1 = code.slice(0, ws[1].start) + `n("${degBodyToNotes(ws[1].body, ws[1].scale)}")${ws[1].between}` + code.slice(ws[1].replaceEnd);
+  ok(n1.includes('$B: n("c4 g4").i("saw")'), 'd( becomes n( and .scale(KEY) is removed');
+  ok(ws[2].scale === null && ws[2].scaleSource === 'none', 'no scale -> not convertible');
+  ok(ws[3].scale === null, 'unknown const -> not convertible');
+  const i = code.indexOf('deg("0 2 4")');
+  ok(findWidgetAtCursor(scanInlineWidgets(code), i + 1)?.type === 'degConv', 'cursor on keyword activates');
 }
 
 if (fails) {

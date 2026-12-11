@@ -108,6 +108,26 @@ export type InlineWidget =
       replaceValueOnly?: boolean;
     }
   | {
+      // `deg("0 2 4").scale("a", "minor", 3)`: offers a conversion to `note("a3 c4 e4")` (drops the `.scale()`).
+      id: string;
+      occIndex: number;
+      type: 'degConv';
+      start: number;
+      /** End of the call itself (widget ranges must not overlap other widgets). */
+      end: number;
+      /** End of the range a conversion replaces: the removed `.scale(...)` when found, otherwise `end`. */
+      replaceEnd: number;
+      kwEnd: number;
+      line: number;
+      fnName: string;
+      body: string;
+      /** Chain text between the call and the removed `.scale(...)`; kept as it is. */
+      between: string;
+      /** The scale used by the chain; null when the chain has no (readable) `.scale()`. */
+      scale: { root: string; mode: string; oct: number } | null;
+      scaleSource: 'literal' | 'const' | 'none';
+    }
+  | {
       // `note("a3 c4")` / `n("...")`: offers a conversion to `deg("0 2").scale(...)`.
       id: string;
       occIndex: number;
@@ -560,13 +580,68 @@ export function scanInlineWidgets(code: string): InlineWidget[] {
     });
   }
 
+  // deg("...") calls that can be converted to note names
+  const degConvRe = /(?<![\w.$])(deg|d)\(\s*"([^"]*)"\s*\)/g;
+  while ((m = degConvRe.exec(code))) {
+    if (isCommentedOut(code, m.index)) continue;
+    const callEnd = m.index + m[0].length;
+    let chainEnd = code.indexOf('\n', callEnd);
+    if (chainEnd < 0) chainEnd = code.length;
+    while (chainEnd < code.length) {
+      const nl = code.indexOf('\n', chainEnd + 1);
+      const lineEnd = nl < 0 ? code.length : nl;
+      if (!code.slice(chainEnd + 1, lineEnd).trimStart().startsWith('.')) break;
+      chainEnd = lineEnd;
+    }
+    // comments blanked out, offsets preserved
+    const chain = code.slice(callEnd, chainEnd).replace(/\/\/.*$/gm, (c) => ' '.repeat(c.length));
+    let scale: { root: string; mode: string; oct: number } | null = null;
+    let source: 'literal' | 'const' | 'none' = 'none';
+    let rm: { index: number; length: number } | null = null;
+    const lit = /\s*\.scale\(\s*"([^"]+)"\s*,\s*"([^"]+)"(?:\s*,\s*(-?\d+))?\s*\)/.exec(chain);
+    if (lit) {
+      scale = { root: lit[1].toLowerCase(), mode: resolveMode(lit[2]), oct: lit[3] !== undefined ? +lit[3] : 3 };
+      source = 'literal';
+      rm = { index: lit.index, length: lit[0].length };
+    } else {
+      const cm = /\s*\.scale\(\s*([A-Za-z_$][\w$]*)\s*\)/.exec(chain);
+      if (cm) {
+        const decl = new RegExp(
+          '(?:const|let|var)\\s+' + cm[1].replace(/\$/g, '\\$') +
+            '\\s*=\\s*scale\\(\\s*"([^"]+)"\\s*,\\s*"([^"]+)"(?:\\s*,\\s*(-?\\d+))?\\s*\\)'
+        ).exec(code);
+        if (decl) {
+          scale = { root: decl[1].toLowerCase(), mode: resolveMode(decl[2]), oct: decl[3] !== undefined ? +decl[3] : 3 };
+          source = 'const';
+          rm = { index: cm.index, length: cm[0].length };
+        }
+      }
+    }
+    const occIndex = nextOcc('degConv');
+    widgets.push({
+      id: `degConv:${occIndex}`,
+      occIndex,
+      type: 'degConv',
+      start: m.index,
+      end: callEnd,
+      replaceEnd: rm ? callEnd + rm.index + rm.length : callEnd,
+      kwEnd: m.index + m[1].length + 1,
+      line: offsetToLine(code, m.index),
+      fnName: m[1],
+      body: m[2],
+      between: rm ? code.slice(callEnd, callEnd + rm.index) : '',
+      scale,
+      scaleSource: source,
+    });
+  }
+
   widgets.sort((a, b) => a.start - b.start);
   return widgets;
 }
 
 export function findWidgetAtCursor(widgets: InlineWidget[], cursor: number): InlineWidget | null {
   const hits = widgets.filter(
-    (w) => cursor >= w.start && cursor <= (w.type === 'noteConv' ? w.kwEnd : w.end)
+    (w) => cursor >= w.start && cursor <= (w.type === 'noteConv' || w.type === 'degConv' ? w.kwEnd : w.end)
   );
   if (hits.length === 0) return null;
   if (hits.length === 1) return hits[0];

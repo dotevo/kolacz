@@ -7,7 +7,10 @@ import {
   djNextBoundary,
   djShapeCurve,
   DJ_SHAPES,
+  djOverlay,
 } from '../src/engine/djConsole';
+import { djWidgetValue } from '../src/engine/djBadge';
+import { scanInlineWidgets } from '../src/engine/dslWidgets';
 import { DjAudioLike, DjController } from '../src/engine/djController';
 
 let fails = 0;
@@ -338,6 +341,39 @@ $GTR: chord("Am").i("guitar").amp("clean")`;
   a.playing = false;
   ctl.step();
   ok(dj.pendingCount() === 0 && near(dj.numAt('PAD', 'room', 0), 1), 'a change made while stopped applies at once');
+}
+
+// 9) The overlay must be visible to the UI: track panel (mute/solo/values) and code badges.
+{
+  const dj = new DjConsole();
+  dj.clock = { cyc: 0, barSec: 2, playing: false };
+  ok(djOverlay(dj, 'A', 0) === null, 'untouched track: no overlay');
+  dj.stageStep('A', 'mute', true, false);
+  const o = djOverlay(dj, 'A', 0)!;
+  ok(!!o && o.muted && o.silenced, 'DJ mute shows up in the overlay');
+  ok(djOverlay(dj, 'B', 0) === null, 'other track untouched');
+  dj.stageStep('B', 'solo', true, false);
+  const a = djOverlay(dj, 'A', 0)!;
+  const b = djOverlay(dj, 'B', 0)!;
+  ok(a.silenced && !b.silenced && b.solo, 'solo on B silences A and is flagged on B');
+  dj.stageNum('B', 'lpf', 900, 2000);
+  const b2 = djOverlay(dj, 'B', 0)!;
+  ok(near(b2.nums.lpf, 900), 'numeric value is visible');
+  ok(b2.sig !== b.sig, 'signature changes with the value (UI re-renders)');
+  ok(djOverlay(dj, 'B', 0)!.sig === b2.sig, 'signature is stable when nothing changed');
+  dj.stageStep('B', 'amp', 'metal', 'clean');
+  ok(djOverlay(dj, 'B', 0)!.steps.amp === 'metal', 'choice value is visible');
+
+  const code = '$B: n("c3").lpf(slider(2000, 100, 8000)).amp("clean").res(3)\nbpm(120)';
+  const ws = scanInlineWidgets(code);
+  const sl = ws.find((w) => w.type === 'slider')!;
+  ok(djWidgetValue(dj, 'B', sl, 0) === '900', 'slider badge shows the DJ value');
+  const ampW = ws.find((w) => w.type === 'amp');
+  if (ampW) ok(djWidgetValue(dj, 'B', ampW, 0) === 'metal', 'choice badge shows the DJ value');
+  ok(djWidgetValue(dj, 'A', sl, 0) === null, 'other tracks are unaffected');
+  dj.stageBpm(140, 120);
+  const bpmW = ws.find((w) => w.type === 'bpm');
+  if (bpmW) ok(djWidgetValue(dj, undefined, bpmW, 0) === '140', 'bpm badge shows the DJ tempo');
 }
 
 if (fails) {

@@ -8,6 +8,7 @@ import {
   scanTrackControls,
 } from '../engine/dsl';
 import { I18N, Lang } from '../i18n';
+import { DjConsole, DjOverlay, DJ_METHOD_ALIAS, djOverlay } from '../engine/djConsole';
 
 export type TrackControlAction =
   | { kind: 'setRatio'; ratio: number }
@@ -16,6 +17,7 @@ export type TrackControlAction =
   | { kind: 'toggleHide' };
 
 interface TrackInspectorProps {
+  dj?: DjConsole;
   sections: CodeSection[];
   tracks: Track[];
   keyShift: number;
@@ -61,6 +63,7 @@ interface TrackCardProps {
   scLabel: string;
   fxMask: number;
   muted: boolean;
+  djo: DjOverlay | null;
   keyShift: number;
   isSolo: boolean;
   soloActive: boolean;
@@ -74,6 +77,32 @@ interface TrackCardProps {
   onApplySlider: (secIndex: number, ctrl: TrackControlItem, clientX: number, el: HTMLDivElement) => void;
   onStepControl: (secIndex: number, ctrl: TrackControlItem, dir: number, fine?: boolean) => void;
   onToggleHideControl: (secIndex: number, ctrl: TrackControlItem) => void;
+}
+
+/** Re-reads the DJ overlay ~8x/s while it is doing anything; objects stay identical while nothing changes. */
+function useDjOverlays(dj: DjConsole | undefined, tracks: Track[]): Map<string, DjOverlay> {
+  const [, bump] = useState(0);
+  const cache = useRef(new Map<string, DjOverlay>());
+  const out = new Map<string, DjOverlay>();
+  if (dj) {
+    for (const tr of tracks) {
+      const o = djOverlay(dj, tr.name, dj.clock.cyc);
+      if (!o) continue;
+      const prev = cache.current.get(tr.name);
+      out.set(tr.name, prev && prev.sig === o.sig ? prev : o);
+    }
+  }
+  cache.current = out;
+  const active = !!dj && (out.size > 0 || dj.pendingCount() > 0);
+  useEffect(() => {
+    if (!dj) return;
+    const id = setInterval(() => {
+      const any = dj.pendingCount() > 0 || tracks.some((tr) => djOverlay(dj, tr.name, dj.clock.cyc) !== null);
+      if (any || active) bump((n) => n + 1);
+    }, 120);
+    return () => clearInterval(id);
+  }, [dj, tracks, active]);
+  return out;
 }
 
 const TrackCard = React.memo<TrackCardProps>(
@@ -95,6 +124,7 @@ const TrackCard = React.memo<TrackCardProps>(
     oct,
     sectionName,
     scLabel,
+    djo,
     keyShift,
     isSolo,
     soloActive,
@@ -113,16 +143,32 @@ const TrackCard = React.memo<TrackCardProps>(
     const degs = tr.kind === 'note' ? resolved.sc.degrees(oct, keyShift) : [];
     const visibleControls = allControls.filter((c) => !c.hidden);
     const hiddenControls = allControls.filter((c) => c.hidden);
-    const controlsToRender = showHidden
+    const baseControls = showHidden
       ? [...visibleControls, ...hiddenControls]
       : visibleControls;
+    const djKeys = new Set<string>();
+    const controlsToRender = djo
+      ? baseControls.map((c) => {
+          if (c.isDynamic) return c;
+          const key = DJ_METHOD_ALIAS[c.method] ?? c.method;
+          if (c.kind === 'number' && djo.nums[key] !== undefined) {
+            djKeys.add(`${c.method}:${c.occIndex}`);
+            return { ...c, val: djo.nums[key] };
+          }
+          if (c.kind === 'choice' && djo.steps[key] !== undefined) {
+            djKeys.add(`${c.method}:${c.occIndex}`);
+            return { ...c, strVal: djo.steps[key] };
+          }
+          return c;
+        })
+      : baseControls;
     const soloDimmed = soloActive && !isSolo;
     const needsScale = tr.needsScale();
 
     return (
       <div
         className={`border p-2 space-y-1.5 ${
-          tr.muted || soloDimmed
+          tr.muted || soloDimmed || djo?.silenced
             ? 'border-[#18291e] bg-[#040805] opacity-55'
             : isSolo
             ? 'border-[#ffb454] bg-[#0b0a04]'
@@ -148,11 +194,19 @@ const TrackCard = React.memo<TrackCardProps>(
             >
               {tr.muted ? t.muteLabel : t.onLabel}
             </button>
+            {djo && (djo.muted || djo.silenced) && (
+              <span
+                className="px-1 border border-[#7a3a8a] bg-[#1a0a20] text-[#e08cff] text-[9px] font-bold shrink-0"
+                title="DJ"
+              >
+                DJ {djo.muted ? '✕' : '·S'}
+              </span>
+            )}
             <button
               type="button"
               onClick={() => onToggleSolo(tr.name)}
               className={`px-2 lg:px-1.5 py-0.5 lg:py-0 border text-[10px] cursor-pointer shrink-0 font-bold ${
-                isSolo
+                isSolo || djo?.solo
                   ? 'border-[#ffb454] bg-[#ffb454] text-black'
                   : 'border-[#255c38] text-[#8b9d90] hover:border-[#ffb454] hover:text-[#ffb454]'
               }`}
@@ -214,7 +268,7 @@ const TrackCard = React.memo<TrackCardProps>(
               data-now-block={tr.block}
               className="text-[#ffb454] text-[10px] tabular-nums"
             >
-              {tr.muted ? t.mutedWord : needsScale ? '+ .scale()' : gatedOff ? t.restWord : '·'}
+              {tr.muted ? t.mutedWord : djo?.silenced ? 'DJ' : needsScale ? '+ .scale()' : gatedOff ? t.restWord : '·'}
             </span>
           </div>
         </div>
@@ -344,7 +398,9 @@ const TrackCard = React.memo<TrackCardProps>(
                       <button
                         type="button"
                         onClick={() => onStepControl(secIndex, ctrl, 1)}
-                        className="px-1 text-[#8be9fd] font-bold hover:text-[#3dff7a] cursor-pointer"
+                        className={`px-1 font-bold hover:text-[#3dff7a] cursor-pointer ${
+                          djKeys.has(stableKey) ? 'text-[#e08cff]' : 'text-[#8be9fd]'
+                        }`}
                         title={t.nextChoiceKeyTitle}
                       >
                         {ctrl.useConst ? ctrl.strVal.toUpperCase() : ctrl.strVal}
@@ -511,7 +567,12 @@ const TrackCard = React.memo<TrackCardProps>(
                     </div>
                   )}
 
-                  <span className="text-[#ffb454] tabular-nums w-[34px] text-right shrink-0">
+                  <span
+                    className={`tabular-nums w-[34px] text-right shrink-0 ${
+                      djKeys.has(stableKey) ? 'text-[#e08cff] font-bold' : 'text-[#ffb454]'
+                    }`}
+                    title={djKeys.has(stableKey) ? 'DJ' : undefined}
+                  >
                     {valLabel}
                   </span>
 
@@ -574,6 +635,7 @@ const TrackCard = React.memo<TrackCardProps>(
     a.scLabel === b.scLabel &&
     a.fxMask === b.fxMask &&
     a.muted === b.muted &&
+    (a.djo?.sig ?? '') === (b.djo?.sig ?? '') &&
     a.keyShift === b.keyShift &&
     a.isSolo === b.isSolo &&
     a.soloActive === b.soloActive &&
@@ -590,6 +652,7 @@ const TrackCard = React.memo<TrackCardProps>(
 );
 
 export const TrackInspector: React.FC<TrackInspectorProps> = React.memo(({
+  dj,
   sections,
   tracks,
   keyShift,
@@ -603,6 +666,7 @@ export const TrackInspector: React.FC<TrackInspectorProps> = React.memo(({
   onUpdateControl,
 }) => {
   const t = I18N[lang];
+  const djOverlays = useDjOverlays(dj, tracks);
   const [expandedHidden, setExpandedHidden] = useState<Record<number, boolean>>({});
   const dragRef = useRef<{
     secIndex: number;
@@ -815,6 +879,7 @@ export const TrackInspector: React.FC<TrackInspectorProps> = React.memo(({
               scLabel={scLabel}
               fxMask={fxMask}
               muted={tr.muted}
+              djo={djOverlays.get(tr.name) ?? null}
               keyShift={keyShift}
               isSolo={soloTracks.has(tr.name)}
               soloActive={soloActive}

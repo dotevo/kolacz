@@ -36,6 +36,7 @@ export interface HeaderBarProps {
   onAddTrack: () => void;
   onOpenTxt: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onSaveTxt: () => void;
+  onShare: () => void;
   onExportWav: () => void;
   onToggleRecord: () => void;
   onToggleJam: () => void;
@@ -80,6 +81,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
   onAddTrack,
   onOpenTxt,
   onSaveTxt,
+  onShare,
   onExportWav,
   onToggleRecord,
   onToggleJam,
@@ -206,6 +208,14 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
         title={t.saveTxtTitle}
       >
         {t.saveTxtLabel}
+      </button>
+      <button
+        type="button"
+        onClick={onShare}
+        className="px-2 py-1 lg:py-0.5 border border-[#255c38] text-[#8be9a8] hover:bg-[#3dff7a] hover:text-black whitespace-nowrap shrink-0 cursor-pointer"
+        title={t.shareTitle}
+      >
+        {t.shareLabel}
       </button>
 
       <button

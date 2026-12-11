@@ -2,6 +2,8 @@ import { ResolvedTrackState, StrumDir, Track, TrackParams } from './dsl';
 
 export interface NoteArticulation {
   slideSemis?: number;
+  /** Smooth glide through several pitches: semitone offsets from the final pitch (last entry is 0). */
+  slidePath?: number[];
   bendSemis?: number;
   vib?: boolean;
   legato?: boolean;

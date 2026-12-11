@@ -465,6 +465,11 @@ export interface ParsedNoteToken extends ParsedPitchRef {
   phoneme: string | null;
   chordQuality: string | null;
   slideFrom: ParsedPitchRef | null;
+  /**
+   * Every pitch before the last one in a slide chain (`2/4/3` -> refs of 2 and 4). `slideFrom` is the
+   * first of them; a chain of three or more pitches glides smoothly through all of them.
+   */
+  slidePath: ParsedPitchRef[] | null;
 }
 
 function normalizeParsedChordQuality(rawQ: string): string {
@@ -486,7 +491,7 @@ const CHORD_MODE_RE =
 function parseSinglePitch(
   raw: string,
   mode: ParseMode = 'any'
-): Omit<ParsedNoteToken, 'slideFrom' | 'phoneme'> | null {
+): Omit<ParsedNoteToken, 'slideFrom' | 'slidePath' | 'phoneme'> | null {
   const s = raw.trim();
   if (!s || mode === 'samp') return null;
   let deg: number | null = null;
@@ -568,25 +573,24 @@ export function parseNoteToken(rawTok: string, mode: ParseMode = 'any'): ParsedN
   if (!tok) return null;
   const phoneme = phonemes.length > 0 ? phonemes[phonemes.length - 1] : null;
 
-  const slashIdx = tok.indexOf('/');
-  if (slashIdx > 0 && slashIdx < tok.length - 1 && tok.indexOf('/', slashIdx + 1) === -1) {
-    const fromParsed = parseSinglePitch(tok.slice(0, slashIdx), mode);
-    const toParsed = parseSinglePitch(tok.slice(slashIdx + 1), mode);
-    if (!fromParsed || !toParsed) return null;
-    return {
-      ...toParsed,
-      phoneme,
-      slideFrom: {
-        deg: fromParsed.deg,
-        noteName: fromParsed.noteName,
-        oct: fromParsed.oct,
-        chordQuality: fromParsed.chordQuality,
-      },
-    };
+  // Slide chain: `a/b` slides into b, `a/b/c` glides a -> b -> c (any number of points).
+  if (tok.includes('/')) {
+    const parts = tok.split('/');
+    if (parts.length < 2 || parts.some((x) => x.length === 0)) return null;
+    const parsedParts = parts.map((x) => parseSinglePitch(x, mode));
+    if (parsedParts.some((x) => !x)) return null;
+    const toParsed = parsedParts[parsedParts.length - 1]!;
+    const refs: ParsedPitchRef[] = parsedParts.slice(0, -1).map((x) => ({
+      deg: x!.deg,
+      noteName: x!.noteName,
+      oct: x!.oct,
+      chordQuality: x!.chordQuality,
+    }));
+    return { ...toParsed, phoneme, slideFrom: refs[0], slidePath: refs };
   }
   const single = parseSinglePitch(tok, mode);
   if (!single) return null;
-  return { ...single, phoneme, slideFrom: null };
+  return { ...single, phoneme, slideFrom: null, slidePath: null };
 }
 
 export function pitchRefMidi(
@@ -627,4 +631,24 @@ export function slideFromMidi(
 ): number | null {
   if (!parsed.slideFrom) return null;
   return pitchRefMidi(parsed.slideFrom, sc, shift, octOffset);
+}
+
+/** Semitone offsets (relative to the final pitch, which is the last entry = 0) of a 3+ point slide chain. */
+export function slidePathOffsets(
+  parsed: ParsedNoteToken,
+  sc: Scale,
+  shift: number,
+  octOffset: number
+): number[] | null {
+  if (!parsed.slidePath || parsed.slidePath.length < 2) return null;
+  const end = pitchRefMidi(parsed, sc, shift, octOffset);
+  if (end === null) return null;
+  const pts: number[] = [];
+  for (const r of parsed.slidePath) {
+    const m = pitchRefMidi(r, sc, shift, octOffset);
+    if (m === null) return null;
+    pts.push(m - end);
+  }
+  pts.push(0);
+  return pts;
 }
